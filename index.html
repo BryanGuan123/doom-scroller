@@ -167,6 +167,15 @@ main{position:relative}
 #swap{margin-left:auto;display:inline-flex;align-items:center;height:44px;padding:0 13px;border:1px solid var(--edge);border-radius:6px;background:var(--ctl);font-weight:700;text-decoration:none}
 #swap+select{margin-left:0;flex:0 1 auto}
 .menu{gap:0}
+.mines{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:8px;padding:0 12px;border:1px solid var(--edge);border-radius:6px;background:var(--ctl);font-size:15px;font-weight:650;text-decoration:none}
+.mines span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mines b{font-weight:650;text-decoration:underline;text-underline-offset:.16em}
+.pickm h3{margin:6px 0 8px;font-size:15px;font-weight:650;color:var(--soft)}.pickm h3~h3{margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button,.bar button{min-height:44px;padding:0 13px;border:1px solid var(--edge);border-radius:6px;background:var(--ctl);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{position:sticky;bottom:-14px;display:flex;gap:7px;margin:auto -16px -14px;padding:14px 16px;background:var(--bg);border-top:1px solid var(--line)}
+.chips+.bar{margin-top:auto}.pickm .chips:nth-of-type(2){margin-bottom:16px}
+.bar button{min-height:48px}.bar button:disabled{opacity:.45;cursor:default}.menu .bar .go{flex:1;margin:0;background:var(--ink);color:var(--bg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sets{display:flex;gap:5px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none;flex:none}
 .sets button{flex:1 0 auto;min-height:44px;padding:0 9px;border:1px solid var(--edge);border-radius:6px;background:none;font-size:14px;font-weight:600;cursor:pointer}
 .sets button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -271,16 +280,16 @@ const count=()=>$('count').textContent=`${seen.size} of ${feed.length} read`;
 let pos=0,cur='',inMap=false,openMap,openQuiz,home='#',shown=null;
 const openOther=initOther({esc}),TABS=['tfeed','tmap','tquiz','tother','tset'];
 function route(){
-  const id=decodeURIComponent(location.hash.slice(1)),map=id==='map'||id.startsWith('map-'),oth=id==='other'||id.startsWith('other-'),set=id==='settings',quiz=id==='quiz'||id==='quiz-list',ql=id==='quiz-list',menu=id==='list',tab=map?'tmap':quiz?'tquiz':oth?'tother':set?'tset':'tfeed';
+  const id=decodeURIComponent(location.hash.slice(1)),map=id==='map'||id.startsWith('map-'),oth=id==='other'||id.startsWith('other-'),set=id==='settings',ql=id==='quiz-list',qm=id==='quiz-mines',quiz=id==='quiz'||ql||qm,menu=id==='list',tab=map?'tmap':quiz?'tquiz':oth?'tother':set?'tset':'tfeed';
   if(!inMap&&!cur)pos=all.scrollTop;
-  inMap=map||oth||set||quiz||menu;$('list').hidden=!menu;$('quiz').hidden=!quiz;openQuiz(ql?'list':quiz?'ask':'');$('settings').hidden=!set;$('mapv').hidden=$('item').hidden=!map;$('other').hidden=!oth;view.hidden=$('count').hidden=inMap;
+  inMap=map||oth||set||quiz||menu;$('list').hidden=!menu;$('quiz').hidden=!quiz;openQuiz(ql?'list':qm?'mines':quiz?'ask':'');$('settings').hidden=!set;$('mapv').hidden=$('item').hidden=!map;$('other').hidden=!oth;view.hidden=$('count').hidden=inMap;
   for(const t of TABS)t===tab?$(t).setAttribute('aria-current','page'):$(t).removeAttribute('aria-current');
   $(tab).href=location.hash||'#';
   const title=(name,back,label)=>{$('name').textContent=name;$('name').hidden=!!back;$('back').hidden=!back;if(back){$('back').href=back;$('back').textContent='‹ '+label}};
   if(oth){all.hidden=one.hidden=true;const h=location.hash;openOther(id.slice(6)).then(o=>{if(location.hash===h)title(o.name,o.back,o.backName)});return}
-  const [to,say]=ql?['#quiz','Quiz']:quiz?['#quiz-list','Questions']:menu?['#','Cards']:['#list','List'];$('swap').hidden=!(menu||quiz||id==='');$('swap').href=to;$('swap').textContent=say;if(menu||quiz||id==='')home='#'+id;
+  const [to,say]=ql||qm?['#quiz','Quiz']:quiz?['#quiz-list','Questions']:menu?['#','Cards']:['#list','List'];$('swap').hidden=!(menu||quiz||id==='');$('swap').href=to;$('swap').textContent=say;if(menu||quiz||id==='')home='#'+id;
   if(menu){all.hidden=one.hidden=true;title('All deals');return}
-  if(quiz){all.hidden=one.hidden=true;title(ql?'Questions':'Quiz');return}
+  if(quiz){all.hidden=one.hidden=true;title(ql?'Questions':qm?'Choose mines':'Quiz');return}
   if(set){all.hidden=one.hidden=true;title('Settings');return}
   title('Mining deals');
   if(map){all.hidden=one.hidden=$('back').hidden=true;$('name').hidden=false;openMap(id.slice(4));return}
