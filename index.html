@@ -112,6 +112,15 @@ main{position:relative}
 .read .by{margin:8px 0 28px;color:#5c564d}
 .read p{margin:0 0 1.3em}
 .poem span{display:block;padding-left:1.6em;text-indent:-1.6em}
+/* Chinese on the left, English on the right, one row per line: drag sideways to read the English in full. */
+.pair{margin:0 -20px 8px;padding:0 20px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:0 20px}
+.pair p:first-child span{scroll-snap-align:start}
+.pair::-webkit-scrollbar{display:none}
+.pair>div{display:grid;grid-template-columns:max-content max-content;column-gap:28px;align-items:baseline;width:max-content;padding-right:20px}
+.pair p{display:contents}
+.pair span{display:block;padding:0 0 .35em;text-indent:0;white-space:nowrap}
+.pair .gap span{padding-top:24px}
+.pair span+span{color:#5c564d;font-size:15px}
 .none{padding:32px 20px;font:500 18px/1.5 Archivo,Arial,sans-serif}
 </style>
 <section id="other" aria-label="Other" hidden></section></main>
