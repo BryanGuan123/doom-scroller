@@ -3,7 +3,7 @@
 // Saved for each question: b step, d when it is due, l last asked, r times right, w times wrong, m last missed, g the wrong answer given.
 export function initQuiz({D, P, ORE, esc, plain}) {
   const box = document.getElementById('quiz'), DAY = 864e5, GAP = [0, 1, 3, 7, 21, 60], REST = 3 * 36e5;
-  let mode = '', at = 0, bank, names, st = {}, day = {}, deck = null, show = 'missed', last = '', now, timer, shownAt = 0;
+  let mode = '', at = 0, bank, names, st = {}, day = {}, deck = null, show = 'missed', last = '', now, shownAt = 0;
   try { st = JSON.parse(localStorage.getItem('quiz') || '{}'); day = JSON.parse(localStorage.getItem('quizday') || '{}') } catch {}
   // Older saves had no history: give their misses the same rest and a place in the list.
   for (const x of Object.values(st)) if (!x.l) { x.l = x.b ? x.d - GAP[x.b] * DAY : x.d; if (!x.b) { x.w = 1; x.m = x.d; x.d += REST } else x.r = 1 }
@@ -37,7 +37,6 @@ export function initQuiz({D, P, ORE, esc, plain}) {
     draw();
   }
   function draw() {
-    clearTimeout(timer);
     box.style.removeProperty('--o'); box.className = '';
     box.innerHTML = `${score()}<div class="ask" aria-live="polite">${now.a ? '' : '<p class="kind">Which mine?</p>'}<h2>${esc(now.q)}</h2></div>
       <div class="opts${now.a ? ' four' : ''}">${now.opts.map((o, i) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('')}<button type="button" class="idk" data-i="-1">I don’t know</button></div>`;
@@ -57,12 +56,12 @@ export function initQuiz({D, P, ORE, esc, plain}) {
     box.querySelector('.score').outerHTML = score();
     box.querySelectorAll('.opts button').forEach(b => { const j = +b.dataset.i; b.disabled = true; b.classList.add(opts[j] === right ? 'yes' : j === i ? 'no' : 'off') });
     box.querySelector('.ask').insertAdjacentHTML('beforeend', `<p class="why"><b>${ok ? 'Right' : esc(right)}.</b> ${esc(now.why)}</p>` +
-      (ok ? '' : `<p class="act"><button type="button" class="go">Next question</button><a href="#deal-${esc(now.deal)}">Read the story</a></p>`));
-    if (ok) timer = setTimeout(ask, 2200); else box.querySelector('.why').scrollIntoView({block: 'nearest'});
+      `<p class="act"><button type="button" class="go">Next question</button><a href="#deal-${esc(now.deal)}">Read the story</a></p>`);
+    // The answer stays until the reader taps.
+    box.querySelector('.why').scrollIntoView({block: 'nearest'});
   }
   const missed = () => bank.filter(q => st[q.q]?.w).sort((a, b) => st[b.q].m - st[a.q].m);
   function menu() {
-    clearTimeout(timer);
     const sets = {missed: ['Missed', missed()], known: ['Known', bank.filter(q => st[q.q]?.b > 0)], fresh: ['Not asked', bank.filter(q => !st[q.q])], all: ['All', bank]};
     const list = sets[show][1], open = missed().filter(q => !st[q.q].b), none = {missed: 'No misses yet. Questions you get wrong will be listed here.', known: 'Nothing here yet. Questions you get right will be listed here.', fresh: 'You’ve been asked every question.'};
     const note = q => { const s = st[q.q]; if (!s) return 'Not asked yet'; const w = s.w ? `Missed ${s.w === 1 ? 'once' : s.w + ' times'}` : ''; return s.b ? (w ? w + ', right since' : 'Known') : w };
@@ -84,7 +83,7 @@ export function initQuiz({D, P, ORE, esc, plain}) {
   });
   return async to => {
     if (mode === 'list') at = box.scrollTop;
-    const was = mode; mode = to; clearTimeout(timer); if (now?.done) now = null;
+    const was = mode; mode = to; if (now?.done) now = null;
     if (!to) return;
     try {
       if (!bank) {
