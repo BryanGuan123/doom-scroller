@@ -1,5 +1,5 @@
 {
-  "howToUpdate": "The Other tab. A tree: an entry with items is a door that opens onto more entries, and an entry with text is something to read. Every id must be unique, lower case with hyphens. text is a list of stanzas or paragraphs; use \\n for line breaks in a poem. kind is poem or passage. This file is public: only add works that are out of copyright, or that the owner wrote. Optional fields: lang (e.g. zh-Hans), note, variants, translation (list of stanzas), summary (list of paragraphs), sources (list of objects with name and HTTPS url). For a text not cleared for public reproduction, externalText may be true with text: [] and the first source linking to the original.",
+  "howToUpdate": "The Other tab. A tree: an entry with items is a door that opens onto more entries, and an entry with text is something to read. Every id must be unique, lower case with hyphens. text is a list of stanzas or paragraphs; use \\n for line breaks in a poem. kind is poem or passage. Optional fields: lang (e.g. zh-Hans), note, variants, translation (list of stanzas), summary (list of paragraphs), sources (list of objects with name and HTTPS url).
   "items": [
     {
       "id": "literature",
