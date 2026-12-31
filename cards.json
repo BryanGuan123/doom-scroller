@@ -1,0 +1,358 @@
+{
+ "about": "Story cards for the shuffled feed. Every fact comes from the case study in Google Drive, which is the source of truth: correct it there first, then here. Names use [[party-id]] from deals.json. Order: the deal, the mine, why, the terms, the bet, what happened, the result, the lesson.",
+ "cards": {
+  "cobre-panama": [
+   {
+    "kind": "The deal",
+    "head": "[[franco-nevada]] paid US$1.356B for two streams covering the whole mine",
+    "points": [
+     "**2012:** US$1B for a stream on [[first-quantum]]'s 80%, which [[inmet]] owned at the time.",
+     "**2018:** US$356M for a second stream on the other 20%."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001456346/000110465912058881/a12-17442_2ex99d1.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001456346/000155837018000174/ex-99d1.htm"
+    ]
+   },
+   {
+    "kind": "The mine",
+    "head": "Huge, low grade and dependent on its own port and power station",
+    "points": [
+     "Open-pit copper porphyry, 120 km west of Panama City, [[panama]].",
+     "**At signing (2012):** 3.18 billion tonnes at 0.38% copper. Construction was just starting.",
+     "**2022, its last full year:** 350,438 tonnes of copper and 139,751 oz of gold, at US$1.56 a pound cash cost.",
+     "It could run for more than 35 years, but the plant, port and 300 MW power station can't move if the contract is lost."
+    ],
+    "source": [
+     "https://www.mining-technology.com/projects/cobrepanamacoppermin/",
+     "https://www.first-quantum.com/wp-content/uploads/2025/04/Q4-2023-FQM-Management-s-Discussion-Analysis-FINAL.pdf",
+     "https://minedocs.com/31/First-Quantum-AIF-12312025.pdf"
+    ]
+   },
+   {
+    "kind": "Why they did it",
+    "head": "One side needed building money, the other wanted decades of metal",
+    "points": [
+     "The mine cost about US$6.3B. The two streams covered about a fifth of that.",
+     "[[franco-nevada]] wanted gold and silver from one large mine without the running costs."
+    ],
+    "source": [
+     "https://www.newswire.ca/news-releases/franco-nevada-cobre-panama-update-694265481.html",
+     "https://www.sec.gov/Archives/edgar/data/0001456346/000110465912058881/a12-17442_2ex99d1.htm"
+    ]
+   },
+   {
+    "kind": "The terms",
+    "head": "The ounces follow copper shipped, not gold mined",
+    "points": [
+     "**First stream, per million lb of copper:** 120 oz of gold, falling to 81 oz after 808,000 oz, and 1,376 oz of silver, rising to 1,776 oz (2012 terms).",
+     "**[[franco-nevada]] pays:** US$418 for gold and US$6.27 for silver in 2018, up 1.5% a year.",
+     "**Second stream:** 30 oz of gold, later 20.25 oz, and 344 oz of silver, later 444 oz. [[franco-nevada]] pays 20% of the market price, later 50%.",
+     "On the first, [[franco-nevada]] keeps almost all of a price rise. On the second, 80%."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001456346/000110465912058881/a12-17442_2ex99d1.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001456346/000155837018000174/ex-99d1.htm",
+     "https://www.sec.gov/Archives/edgar/data/1456346/000155837019002489/fnv-20181231ex99259d04f.htm"
+    ]
+   },
+   {
+    "kind": "The protections",
+    "head": "They covered the company failing, not the country saying no",
+    "points": [
+     "[[first-quantum]] had to spend US$1B first. Then [[franco-nevada]] paid US$1 for every US$3 it spent.",
+     "Deliveries go up if the mill isn't expanded to 240,000 tonnes a day by year 10.",
+     "The security was a pledge of shares in the local mining company.",
+     "The filings we read show no refund if a government shuts the mine."
+    ],
+    "source": [
+     "https://globenewswire.com/fr/news-release/2015/10/05/1093385/0/en/First-Quantum-Minerals-and-Franco-Nevada-Corporation-Announce-Finalization-of-Terms-of-Precious-Metals-Stream-Agreement.html",
+     "https://www.sec.gov/Archives/edgar/data/0001456346/000110465912058881/a12-17442_2ex99d1.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001456346/000155837018000174/ex-99d1.htm"
+    ]
+   },
+   {
+    "kind": "The bet",
+    "head": "About 13 years of steady output to get US$1B back",
+    "points": [
+     "At 2012 prices, the first stream would earn about US$75M a year (estimate).",
+     "Court filings against the law behind the mine's contract dated back to 2009, three years before the stream was signed.",
+     "The mine delivered for a little over four years."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001456346/000110465912058881/a12-17442_2ex99d1.htm",
+     "https://minedocs.com/31/First-Quantum-AIF-12312025.pdf"
+    ]
+   },
+   {
+    "kind": "What went wrong",
+    "head": "The mine ran well, then lost its right to operate",
+    "points": [
+     "The Supreme Court ruled against the contract law in 2017. That became widely known only in September 2018, when US$1.33B had been paid.",
+     "[[panama]] approved a new contract in October 2023. Mass protests followed, the court struck it down in November, and the mine shut.",
+     "The stream wasn't the cause. In 2023 the mine earned US$1,418M before interest, tax and depreciation, over seven times what [[franco-nevada]] made from it."
+    ],
+    "source": [
+     "https://www.newswire.ca/news-releases/franco-nevada-cobre-panama-update-694265481.html",
+     "https://www.first-quantum.com/wp-content/uploads/2025/04/Q4-2023-FQM-Management-s-Discussion-Analysis-FINAL.pdf"
+    ]
+   },
+   {
+    "kind": "The result",
+    "head": "[[franco-nevada]] has recovered a little over half its money",
+    "points": [
+     "It put in US$1,356M and has got back about US$750M (estimate, before tax).",
+     "It wrote the stream down to zero in 2023, a loss of US$1,169M.",
+     "[[panama]] opened formal talks with [[first-quantum]] in November 2026. No restart date is set."
+    ],
+    "source": [
+     "https://s201.q4cdn.com/345177888/files/content_files/FNV_2026_Q3_Report.pdf",
+     "https://s201.q4cdn.com/345177888/files/doc_financials/2023/q4/9705_Franco-Nevada_2023_Annual_Report_Digital_Filing_Ph11.pdf",
+     "https://www.first-quantum.com/news/cobre-panama-update-commencement-of-formal-discussions-for-a-new-agreement/"
+    ]
+   },
+   {
+    "kind": "The lesson",
+    "head": "Check whether anyone is challenging the mine's contract",
+    "points": [
+     "Have local lawyers search the court files before you sign.",
+     "Make a clean result a condition of every payment, not just the first.",
+     "Ask what your security is worth if the state cancels the contract."
+    ],
+    "source": [
+     "https://minedocs.com/31/First-Quantum-AIF-12312025.pdf"
+    ]
+   }
+  ],
+  "red-back": [
+   {
+    "kind": "The deal",
+    "head": "[[kinross]] paid US$7.1B for [[red-back]], mainly to get [[tasiast]]",
+    "points": [
+     "It paid 1.778 [[kinross]] shares for each [[red-back]] share, plus warrants. That was a 21% premium.",
+     "[[red-back]]'s owners ended up with 37% of the combined company.",
+     "Three months earlier, [[kinross]] had bought 9.4% for US$583M in cash."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0000701818/000118811210001974/ex99-1.htm"
+    ]
+   },
+   {
+    "kind": "The mine",
+    "head": "A young mine on a 70 km gold trend, with only 8 km tested",
+    "points": [
+     "[[tasiast]] is an open-pit gold mine in north-western [[mauritania]], about 300 km north of the capital.",
+     "**At signing (2010):** producing since January 2008, with 205,000 to 215,000 oz forecast that year at about US$375 to US$400 an ounce.",
+     "**Reserves then:** 5.03M oz at 1.4 grams a tonne.",
+     "The site has no power grid, and water comes from wells 64 km away."
+    ],
+    "source": [
+     "https://s204.q4cdn.com/896213035/files/doc_presentations/2010/082510-kinross-friendly-combination-with-red-back-website.pdf",
+     "https://s204.q4cdn.com/896213035/files/doc_downloads/technical_reports/2019/Kinross-Tasiast-NI-43-101-Technical-Report-Oct-2019-FINAL.pdf"
+    ]
+   },
+   {
+    "kind": "Why they did it",
+    "head": "[[kinross]] wanted growth, [[red-back]] wanted a premium",
+    "points": [
+     "Analysts expected [[tasiast]] to reach about 1M oz a year by 2015, roughly five times its 2010 output.",
+     "[[red-back]]'s shareholders got the premium and a stake in a larger company with mines in more than one region."
+    ],
+    "source": [
+     "https://s204.q4cdn.com/896213035/files/doc_presentations/2010/082510-kinross-friendly-combination-with-red-back-website.pdf",
+     "https://www.sec.gov/Archives/edgar/data/0000701818/000118811210001974/ex99-1.htm"
+    ]
+   },
+   {
+    "kind": "The bet",
+    "head": "The known gold didn't justify the price",
+    "points": [
+     "[[kinross]] paid about US$980 per ounce of reserves, before mining costs (estimate). Gold was about US$1,190.",
+     "So the untested 62 km had to deliver: much more gold, at a good grade, with building costs under control.",
+     "It agreed the price before even an early study of the larger mine was done."
+    ],
+    "source": [
+     "https://s204.q4cdn.com/896213035/files/doc_presentations/2010/082510-kinross-friendly-combination-with-red-back-website.pdf",
+     "https://apps.usgs.gov/minerals-information-archives/gold/mis-201007-gold.pdf"
+    ]
+   },
+   {
+    "kind": "What went wrong",
+    "head": "[[kinross]] found more gold, but much of it was low grade",
+    "points": [
+     "[[tasiast]]'s reserves grew from 5.0M to 7.6M oz within months.",
+     "By January 2012, drilling showed a high-grade area surrounded by a large amount of low-grade rock.",
+     "That rock cost too much to process, so the large mill was never built."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0000701818/000104746911002981/a2202509zex-99_2.htm",
+     "https://www.sec.gov/Archives/edgar/data/0000701818/000118811212000095/ex99-1.htm"
+    ]
+   },
+   {
+    "kind": "Plan against result",
+    "head": "About a third of the gold, nine years late",
+    "points": [
+     "**Mill:** 60,000 tonnes a day planned, 24,000 built.",
+     "**Opening:** early 2014 planned, mid-2023 actual.",
+     "**Output:** 1.5M oz a year planned, 503,429 oz in 2025."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0000701818/000104746911002981/a2202509zex-99_2.htm",
+     "https://www.engineeringnews.co.za/article/kinross-boosts-quarterly-output-completes-mauritania-mine-expansion-2023-08-03",
+     "https://s204.q4cdn.com/896213035/files/doc_financials/2025/q4/2025-Q4-MD-A.pdf"
+    ]
+   },
+   {
+    "kind": "The result",
+    "head": "US$5.9B written off in two years",
+    "points": [
+     "[[kinross]] wrote off US$2.5B on [[tasiast]] for 2011 and US$3.4B for 2012. These are accounting losses, not cash payments.",
+     "[[red-back]]'s owners were paid in [[kinross]] shares, so those who kept them were exposed to the same losses.",
+     "The mine still runs. In 2025 it produced gold at US$884 an ounce."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0000701818/000118811212000095/ex99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/0000701818/000110465913026203/a13-7850_2ex99d3.htm",
+     "https://s204.q4cdn.com/896213035/files/doc_financials/2025/q4/2025-Q4-MD-A.pdf"
+    ]
+   },
+   {
+    "kind": "The lesson",
+    "head": "More ounces are not always better ounces",
+    "points": [
+     "Work out the price per ounce of reserves. If the reserves don't justify it, list what else has to go right.",
+     "Ask for the grade and processing method of the new ounces, not just the total.",
+     "If no study is finished, the buyer carries the cost and processing risk."
+    ],
+    "source": [
+     "https://s204.q4cdn.com/896213035/files/doc_presentations/2010/082510-kinross-friendly-combination-with-red-back-website.pdf",
+     "https://www.sec.gov/Archives/edgar/data/0000701818/000118811212000095/ex99-1.htm"
+    ]
+   }
+  ],
+  "fruta-del-norte": [
+   {
+    "kind": "The deal",
+    "head": "[[lundin-gold]] raised US$1.05B to build one mine",
+    "points": [
+     "**2017:** US$300M in gold-linked loans from [[orion]] and [[blackstone]].",
+     "**2018:** US$400M of new shares, bought by [[newcrest]], [[orion]] and the [[lundin-family]].",
+     "**2019:** US$350M drawn from seven banks."
+    ],
+    "source": [
+     "https://www.miningweekly.com/article/lundin-gold-reveals-450m-financing-package-for-fruta-del-norte-moves-first-production-forward-2017-05-30",
+     "https://ca.finance.yahoo.com/news/lundin-gold-announces-us-400-213000360.html",
+     "https://lundingold.com/news/lundin-gold-closes-us-350-million-senior-debt-faci-122581/"
+    ]
+   },
+   {
+    "kind": "The mine",
+    "head": "Very rich ore in a country with little large-scale mining",
+    "points": [
+     "Underground gold and silver in Zamora Chinchipe, southeast [[ecuador]].",
+     "**Before the money (2016):** 4.82M oz at 9.67 grams a tonne and a 13-year life. After-tax return of 15.7% at US$1,250 gold.",
+     "It also needed a new 22 km road and an 11 km power line.",
+     "**End of 2025:** 5.85M oz at 7.09 grams a tonne, more gold than when it started."
+    ],
+    "source": [
+     "https://lundingold.com/news/lundin-gold-announces-a-positive-feasibility-study-122542/",
+     "https://lundingold.com/site/assets/files/111735/lundin_gold_-_march_2026.pdf"
+    ]
+   },
+   {
+    "kind": "Why they did it",
+    "head": "[[lundin-gold]] had one asset and no income",
+    "points": [
+     "[[orion]] and [[blackstone]] wanted a high return for lending before the banks would.",
+     "[[newcrest]] paid US$250M for 27.1%, two board seats and exploration rights nearby.",
+     "[[ecuador]] got US$65M of royalties in advance, a 5% royalty and at least half of the mine's benefits."
+    ],
+    "source": [
+     "https://ca.finance.yahoo.com/news/lundin-gold-announces-us-400-213000360.html",
+     "https://ca.finance.yahoo.com/news/lundin-gold-completes-development-agreement-170940200.html"
+    ]
+   },
+   {
+    "kind": "The terms",
+    "head": "US$300M repaid in gold, not at a fixed interest rate",
+    "points": [
+     "**Prepay loan, US$150M:** 19 quarterly payments, each worth 11,500 oz of gold.",
+     "**Stream loan, US$150M:** 7.75% of the gold and all the silver, up to 350,000 oz and 6M oz. [[lundin-gold]] kept about US$400 an ounce of gold and US$4 of silver.",
+     "**Offtake:** the right to buy half the gold at market prices, up to 2.5M oz."
+    ],
+    "source": [
+     "https://www.miningweekly.com/article/lundin-gold-reveals-450m-financing-package-for-fruta-del-norte-moves-first-production-forward-2017-05-30",
+     "https://www.newcrest.com/sites/default/files/2020-04/200430_Newcrest%20acquires%20Fruta%20del%20Norte%20finance%20facilities%20-%20Market%20Release.pdf"
+    ]
+   },
+   {
+    "kind": "The bet",
+    "head": "Great ore in a country [[kinross]] had just left",
+    "points": [
+     "[[kinross]] paid about US$1B for the project, then left over a 70% windfall tax.",
+     "[[lundin-gold]] bought it for US$240M and got that tax delayed until it had earned back its building cost.",
+     "At US$1,250 gold, debt payments would take about 70% of the yearly cash, before bank interest and tax (estimate)."
+    ],
+    "source": [
+     "https://ibtimes.com/kinross-gold-walks-away-giant-ecuador-project-over-70-windfall-profits-tax-demand-1300601",
+     "https://ca.finance.yahoo.com/news/lundin-gold-completes-development-agreement-170940200.html",
+     "https://lundingold.com/news/lundin-gold-announces-a-positive-feasibility-study-122542/"
+    ]
+   },
+   {
+    "kind": "The order of the money",
+    "head": "The riskiest money went in first, the banks last",
+    "points": [
+     "Tax and royalty terms came first, then the funds, then shareholders, then the banks.",
+     "The banks paid nothing until the tunnels had reached the ore.",
+     "They also required a US$75M standby loan from a [[lundin-family]] company. It was never used."
+    ],
+    "source": [
+     "https://www.rohstoff-welt.de/news/323012--Lundin-Gold-Draws-on-Senior-Bank-Debt-and-Closes-Project-Cost-Overrun-Facility.html",
+     "https://lundingold.com/news/lundin-gold-closes-us-350-million-senior-debt-faci-122581/"
+    ]
+   },
+   {
+    "kind": "Plan against result",
+    "head": "48% more gold, at almost twice the price",
+    "points": [
+     "**Output:** 340,000 oz a year planned, 502,029 oz in 2024.",
+     "**Gold price:** US$1,250 assumed, US$2,462 received.",
+     "**Cost:** US$623 an ounce planned, US$875 in 2024.",
+     "It was finished on budget and ahead of schedule."
+    ],
+    "source": [
+     "https://lundingold.com/news/lundin-gold-announces-a-positive-feasibility-study-122542/",
+     "https://lundingold.com/site/assets/files/111335/2024_annual_report.pdf"
+    ]
+   },
+   {
+    "kind": "Who made money",
+    "head": "[[newcrest]] did better on the loans than the original lenders",
+    "points": [
+     "[[orion]] and [[blackstone]] sold them to [[newcrest]] for US$460M in 2020: 1.5 times their money, about 17% a year (estimate).",
+     "[[newcrest]], then [[newmont]], got back about US$885M: 1.9 times, about 25% a year (estimate).",
+     "The banks earned US$51M of interest on US$350M."
+    ],
+    "source": [
+     "https://www.newcrest.com/sites/default/files/2020-04/200430_Newcrest%20acquires%20Fruta%20del%20Norte%20finance%20facilities%20-%20Market%20Release.pdf",
+     "https://lundingold.com/site/assets/files/111335/2024_annual_report.pdf"
+    ]
+   },
+   {
+    "kind": "The lesson",
+    "head": "Gold-linked debt gets expensive when gold goes up",
+    "points": [
+     "[[lundin-gold]] paid about US$937M to clear US$300M of loans.",
+     "Before signing, run the repayments at twice today's metal price.",
+     "Check that the early money lasts until the banks will pay out."
+    ],
+    "source": [
+     "https://www.newcrest.com/sites/default/files/2020-04/200430_Newcrest%20acquires%20Fruta%20del%20Norte%20finance%20facilities%20-%20Market%20Release.pdf",
+     "https://lundingold.com/site/assets/files/111335/2024_annual_report.pdf"
+    ]
+   }
+  ]
+ }
+}

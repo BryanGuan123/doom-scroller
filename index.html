@@ -43,6 +43,14 @@ main{position:relative}
 .fact b{font-weight:800;white-space:nowrap}
 .fact a,.holders a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:.18em;text-decoration-color:color-mix(in srgb,currentColor 50%,transparent)}
 .before{display:block;margin-bottom:18px;font-size:16px;line-height:1.45;font-weight:400}
+.story h2{font-size:18px;font-stretch:85%;line-height:1.3}
+.story .date{margin:0;font-size:16px;font-weight:500}
+.story h3{margin:auto 0 0;padding-top:20px;max-width:20em;font-size:clamp(25px,4.2vw,42px);line-height:1.1;font-weight:850;font-stretch:78%;text-wrap:balance}
+.story h3 a{font-weight:inherit;text-decoration-thickness:2px;text-underline-offset:.12em;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+.points{margin:18px 0 auto;padding:0 0 20px 1.1em;display:grid;gap:11px;max-width:36em;font-size:clamp(16px,2vw,20px);line-height:1.42}
+.points a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:.18em;text-decoration-color:color-mix(in srgb,currentColor 50%,transparent)}
+.points b{font-weight:800}
+@media(max-width:600px){.story{grid-template-columns:minmax(0,1fr) 34px}}
 .holders{list-style:none;margin:auto 0;padding:20px 0;display:grid;gap:18px;max-width:38em;font-size:17px;line-height:1.42}
 .holders strong{display:block;font-size:22px;font-weight:800;font-stretch:85%}
 .about{margin:0 0 12px;font-size:15px;max-width:36em}
@@ -61,7 +69,7 @@ const $=i=>document.getElementById(i), all=$('all'), one=$('one'), view=$('view'
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // field, ink: gold, azurite, cinnabar, malachite, sulphur, amethyst, turquoise, bornite, galena
 const ORE=[['#e8b21c','#1d1503'],['#1c3f9e','#fff'],['#b92c1a','#fff'],['#0b5c49','#fff'],['#efe04c','#1d1a03'],['#56358a','#fff'],['#4cc4bb','#04211f'],['#98275f','#fff'],['#36424d','#fff']];
-let D,P,cards=[],seen=new Set();
+let D,P,T={},feed=[],cards=[],seen=new Set();
 try{seen=new Set(JSON.parse(localStorage.getItem('seen')||'[]'))}catch{}
 const plain=s=>s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(_,i,n)=>n||P[i]?.name||i);
 function rich(s){
@@ -69,19 +77,22 @@ function rich(s){
     const m=t.match(/^\[\[([^\]|]+)(?:\|([^\]]+))?\]\]$/);
     if(m)return P[m[1]]?`<a href="#${esc(m[1])}">${esc(m[2]||P[m[1]].name)}</a>`:esc(m[2]||m[1]);
     return esc(t).replace(/(?:US|C)\$[\d.,]*\d(?:[MB]\b)?/g,'<b>$&</b>');
-  }).join('');
+  }).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 }
 const up=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function build(){
   D.deals.forEach((d,di)=>{
+    const st=T[d.id]||[];
+    st.forEach((s,n)=>cards.push({key:d.id+'story'+s.kind,d,di,n,evs:st,story:s,feed:1,raw:s.head+' '+s.points.join(' '),source:s.source||[]}));
+    const old=st.length?0:1; // deals with story cards show dated events only in the full story
     const evs=d.timeline.flatMap(t=>t.events.map(e=>({...e,when:t.when})));
     evs.forEach((e,n)=>{
       const m=e.text.match(/^([A-Z][a-z]+(?: and [A-Z][a-z]+)?): /);
       const body=up(m?e.text.slice(m[0].length):e.text);
       const prev=/^In the same|^\[\[[^\]]+\]\] then /.test(body)&&n?evs[n-1].text:'';
-      cards.push({key:d.id+e.when+e.text.slice(0,50),d,di,n,evs,raw:e.text,date:(m?m[1]+' ':'')+e.when,body,prev,source:e.source||[]});
+      cards.push({key:d.id+e.when+e.text.slice(0,50),d,di,n,evs,feed:old,raw:e.text,date:(m?m[1]+' ':'')+e.when,body,prev,source:e.source||[]});
     });
-    if(d.streams?.length)cards.push({key:d.id+'streams',d,di,n:-1,evs,raw:d.streams.map(s=>`[[${s.party}]] `+s.text).join(' '),holders:d.streams,source:[]});
+    if(d.streams?.length)cards.push({key:d.id+'streams',d,di,n:-1,evs,feed:old,raw:d.streams.map(s=>`[[${s.party}]] `+s.text).join(' '),holders:d.streams,source:[]});
   });
 }
 // Drill core: one piece per event, oldest at the bottom, this card's piece carries the vein.
@@ -100,6 +111,7 @@ function core(c){
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return ''}};
 function html(c,solo){
   const [f,i]=ORE[c.di%ORE.length],src=c.source.filter(u=>/^https:\/\//.test(u));
+  if(c.story)return `<article class="card story" data-k="${esc(c.key)}" style="--f:${f};--i:${i}"><div class="txt"><h2>${esc(c.d.name)}</h2><p class="date">${esc(c.story.kind)}</p><h3>${rich(c.story.head)}</h3><ul class="points">${c.story.points.map(p=>`<li>${rich(p)}</li>`).join('')}</ul><div class="act">${solo==='deal'?'':`<a class="go" href="#deal-${esc(c.d.id)}">Full story</a>`}${src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</div></div><div class="core">${core(c)}</div></article>`;
   return `<article class="card" data-k="${esc(c.key)}" style="--f:${f};--i:${i}"><div class="txt"><h2>${esc(c.d.name)}</h2>`+
   (c.holders?`<p class="date">Who has held a stream</p><ul class="holders">${c.holders.map(s=>`<li><strong><a href="#${esc(s.party)}">${esc(P[s.party]?.name||s.party)}</a>${s.held==='now'?', still holds it':', past holder'}</strong>${rich(s.text)}</li>`).join('')}</ul>`
   :`<p class="date">${esc(c.date)}</p><p class="fact${c.body.length>190||c.prev?' long':''}">${c.prev?`<span class="before">Just before: ${rich(c.prev)}</span>`:''}${rich(c.body)}</p>`)+
@@ -112,8 +124,8 @@ function more(){
   let out='';
   for(let i=0;i<8;i++){
     if(!queue.length){
-      out+=`<section class="card end"><div><h2>That’s every deal</h2><p>You’ve read all ${cards.length} cards. A good place to stop. Scroll on and they start again in a new order.</p></div></section>`;
-      queue=shuffle(cards);
+      out+=`<section class="card end"><div><h2>That’s every deal</h2><p>You’ve read all ${feed.length} cards. A good place to stop. Scroll on and they start again in a new order.</p></div></section>`;
+      queue=shuffle(feed);
     }
     out+=html(queue.shift());
   }
@@ -121,20 +133,20 @@ function more(){
 }
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){
   const k=e.target.dataset.k;
-  if(k){if(seen.size>=cards.length)seen.clear();seen.add(k);try{localStorage.setItem('seen',JSON.stringify([...seen]))}catch{}count()}
+  if(k&&feed.some(c=>c.key===k)){if(seen.size>=feed.length)seen.clear();seen.add(k);try{localStorage.setItem('seen',JSON.stringify([...seen]))}catch{}count()}
   if(e.target.parentNode===all&&all.scrollHeight-all.scrollTop<all.clientHeight*4)more();
 }},{threshold:.55});
 const watch=el=>el.querySelectorAll('.card:not([data-w])').forEach(c=>{c.dataset.w=1;io.observe(c)});
-const count=()=>$('count').textContent=`${seen.size} of ${cards.length} read`;
+const count=()=>$('count').textContent=`${seen.size} of ${feed.length} read`;
 let pos=0,cur='';
 function route(){
   const id=decodeURIComponent(location.hash.slice(1)),deal=id.startsWith('deal-')&&D.deals.find(d=>d.id===id.slice(5)),p=!deal&&Object.hasOwn(P,id)&&P[id];
   if(!cur)pos=all.scrollTop;
   cur=deal||p?id:'';view.value=cur;$('back').hidden=!cur;$('name').hidden=!!cur;one.hidden=!cur;all.hidden=!!cur;
   if(!cur){all.scrollTop=pos;all.focus({preventScroll:true});return}
-  const yr=c=>c.n<0?9999:+c.evs[c.n].when;
+  const yr=c=>c.story?0:c.n<0?9999:+c.evs[c.n].when;
   const list=cards.filter(c=>deal?c.d===deal:c.raw.includes(`[[${id}]]`)||c.raw.includes(`[[${id}|`)||(c.n<0&&(c.d.intro.includes(`[[${id}]]`)||c.d.id===id))).sort((a,b)=>yr(a)-yr(b));
-  one.innerHTML=list.map(c=>html(c,deal?'deal':'')).join('')+`<section class="card end"><div><h2>End of ${esc((deal||p).name)}</h2><p>${list.length} cards, oldest first.</p><div class="act"><a class="go" href="#">Back to all deals</a></div></div></section>`;
+  one.innerHTML=list.map(c=>html(c,deal?'deal':'')).join('')+`<section class="card end"><div><h2>End of ${esc((deal||p).name)}</h2><p>${list.length} cards.</p><div class="act"><a class="go" href="#">Back to all deals</a></div></div></section>`;
   one.scrollTop=0;watch(one);one.focus({preventScroll:true});
 }
 view.onchange=()=>location.hash=view.value;
@@ -148,21 +160,21 @@ addEventListener('keydown',e=>{
   e.preventDefault();cs[at+step]?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 });
 try{
-  const r=await fetch('deals.json');if(!r.ok)throw 0;
-  const raw=await r.text();D=JSON.parse(raw);
-P=Object.fromEntries(D.parties.map(p=>[p.id,p]));build();
-  const keys=new Set(cards.map(c=>c.key));seen=new Set([...seen].filter(k=>keys.has(k)));if(seen.size===cards.length)seen.clear();
+  const load=async()=>Promise.all(['deals.json','cards.json'].map(async f=>{const r=await fetch(f);if(!r.ok)throw 0;return r.text()}));
+  const raw=await load();D=JSON.parse(raw[0]);T=JSON.parse(raw[1]).cards;
+P=Object.fromEntries(D.parties.map(p=>[p.id,p]));build();feed=cards.filter(c=>c.feed);
+  const keys=new Set(feed.map(c=>c.key));seen=new Set([...seen].filter(k=>keys.has(k)));if(seen.size===feed.length)seen.clear();
   const opt=(v,n)=>`<option value="${esc(v)}">${esc(n)}</option>`,az=(a,b)=>a.name.localeCompare(b.name);
   view.insertAdjacentHTML('beforeend',`<optgroup label="Full stories">${D.deals.map(d=>opt('deal-'+d.id,d.name)).join('')}</optgroup>`+[['financiers','Financiers'],['companies','Companies'],['countries','Countries']].map(([k,l])=>`<optgroup label="${l}">${D.parties.filter(p=>p.floor===k).sort(az).map(p=>opt(p.id,p.name)).join('')}</optgroup>`).join(''));
   // mines reached by tapping a name but not listed as a story still need a value to show
   view.insertAdjacentHTML('beforeend',`<optgroup label="Mines">${D.parties.filter(p=>p.floor==='mines').sort(az).map(p=>opt(p.id,p.name)).join('')}</optgroup>`);
-  queue=shuffle(cards.filter(c=>!seen.has(c.key)));
+  queue=shuffle(feed.filter(c=>!seen.has(c.key)));
   // Phones keep the app alive in the background: when it comes back after 30 minutes, pick up new deals.
   let left=0;
   document.addEventListener('visibilitychange',async()=>{
     if(document.hidden){left=Date.now();return}
     if(!left||Date.now()-left<18e5)return;
-    try{const n=await fetch('deals.json');if(n.ok&&await n.text()!==raw)location.reload()}catch{}
+    try{if((await load()).join()!==raw.join())location.reload()}catch{}
   });
   $('msg').remove();all.hidden=false;count();more();route();
 }catch(e){console.error(e);$('msg').textContent='The deals didn’t load. Check your connection, then close and reopen the app.'}
