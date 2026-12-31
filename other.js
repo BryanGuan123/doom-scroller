@@ -13,10 +13,13 @@ export function initOther({esc}) {
   const lines = s => s.split('\n');
   const paired = x => x.kind === 'poem' && x.text?.length && x.translation?.length === x.text.length && x.text.every((s, i) => lines(s).length === lines(x.translation[i]).length);
   const sideBySide = x => `<div class="pair" tabindex="0" role="region" aria-label="${esc(x.name)}, with English beside each line"><div>${x.text.map((s, i) => { const en = lines(x.translation[i]); return lines(s).map((l, n) => `<p class="${n || !i ? '' : 'gap'}"><span lang="${esc(x.lang || 'en')}">${esc(l)}</span><span lang="en">${esc(en[n])}</span></p>`).join(''); }).join('')}</div></div>`;
+  // Prose with a matching translation: the English sits under each paragraph.
+  const under = x => x.kind === 'prose' && x.translation?.length === x.text?.length;
+  const stacked = x => x.text.map((s, i) => `<p class="orig" lang="${esc(x.lang || 'en')}">${esc(s)}</p><p class="en" lang="en">${esc(x.translation[i])}</p>`).join('');
   const extras = x => {
     const note = x.note ? `<h3 style="font:700 17px/1.4 Archivo,Arial,sans-serif;margin:24px 0 8px">Background</h3><p>${esc(x.note)}</p>` : '';
     const variants = x.variants ? `<h3 style="font:700 17px/1.4 Archivo,Arial,sans-serif;margin:24px 0 8px">Text variants</h3><p>${esc(x.variants)}</p>` : '';
-    const translation = paired(x) && !x.externalText ? '' : folded('English translation', x.translation, x.kind === 'poem');
+    const translation = (paired(x) || under(x)) && !x.externalText ? '' : folded('English translation', x.translation, x.kind === 'poem');
     const summary = folded('English summary', x.summary);
     const sources = (x.sources || []).map(s => { const u = safeLink(s.url); return u ? `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(s.name || u)}</a></li>` : ''; }).filter(Boolean);
     const links = sources.length ? `<h3 style="font:700 17px/1.4 Archivo,Arial,sans-serif;margin:24px 0 8px">Sources</h3><ul style="padding-left:1.3em;overflow-wrap:anywhere">${sources.join('')}</ul>` : '';
@@ -26,7 +29,7 @@ export function initOther({esc}) {
   return async function open(id) {
     if (!tree) { try { const r = await fetch('other.json'); if (!r.ok) throw 0; tree = await r.json(); } catch { box.innerHTML = '<p class="none">This page didn’t load. Check your connection and try again.</p>'; return {name: 'Other'}; } }
     const path = (id && find(id)) || [], x = path.at(-1), up = path.at(-2);
-    if (x?.text) box.innerHTML = `<article class="read ${x.kind === 'poem' ? 'poem' : ''}"><h2>${esc(x.name)}</h2><p class="by">${esc(label(x))}</p>${x.externalText ? linkedText(x) : paired(x) ? sideBySide(x) : `<div lang="${esc(x.lang || 'en')}">${paragraphs(x.text, x.kind === 'poem')}</div>`}${extras(x)}</article>`;
+    if (x?.text) box.innerHTML = `<article class="read ${x.kind === 'poem' ? 'poem' : ''}"><h2>${esc(x.name)}</h2><p class="by">${esc(label(x))}</p>${x.externalText ? linkedText(x) : paired(x) ? sideBySide(x) : under(x) ? stacked(x) : `<div lang="${esc(x.lang || 'en')}">${paragraphs(x.text, x.kind === 'poem')}</div>`}${extras(x)}</article>`;
     else { const items = x ? x.items : tree.items; box.innerHTML = items.length ? `<nav class="doors" aria-label="${esc(x?.name || 'Other')}">${items.map((y, i) => `<a href="#other-${esc(y.id)}" style="background:${FIELDS[(i + path.length) % FIELDS.length]}"><b>${esc(y.name)}</b><span>${esc(label(y))}</span></a>`).join('')}</nav>` : '<p class="none">Nothing here yet.</p>'; }
     box.scrollTop = 0;
     return {name: x?.name || 'Other', back: x && (up ? '#other-' + up.id : '#other'), backName: up?.name || 'Other'};

@@ -1,5 +1,5 @@
 {
-  "howToUpdate": "The Other tab. A tree: an entry with items is a door that opens onto more entries, and an entry with text is something to read. Every id must be unique, lower case with hyphens. text is a list of stanzas or paragraphs; use \\n for line breaks in a poem. kind is poem or passage. Optional fields: lang (e.g. zh-Hans), note, variants, translation (list of stanzas), summary (list of paragraphs), sources (list of objects with name and HTTPS url).",
+  "howToUpdate": "The Other tab. A tree: an entry with items is a door that opens onto more entries, and an entry with text is something to read. Every id must be unique, lower case with hyphens. text is a list of stanzas or paragraphs; use \\n for line breaks in a poem. kind is poem, prose or passage. A translation with the same number of parts as text is shown beside each line (poem) or under each paragraph (prose). Optional fields: lang (e.g. zh-Hans), note, variants, translation (list of stanzas), summary (list of paragraphs), sources (list of objects with name and HTTPS url).",
   "items": [
     {
       "id": "literature",
@@ -248,6 +248,50 @@
               "translation": [
                 "I stand alone in the chill of autumn;\nthe Xiang River runs northward,\nat the tip of Orange Isle.\nSee the mountains all ablaze with red,\nthe forests dyed through and through;\nthe broad river gleams clear green,\na hundred boats race its current.\nEagles strike through the limitless sky,\nfish glide through the clear shallows;\nin the frosty air, living things vie for freedom.\nFilled with reflection before this immensity,\nI ask the boundless land:\nwho determines the rise and fall of nations?",
                 "I once came here with many companions.\nI recall those crowded, extraordinary years.\nWe were schoolmates in our youth,\nat the height of our brilliance and vigour;\nfull of a scholar's idealism,\nwe spoke and acted with unrestrained energy.\nWe debated the nation's affairs,\nwrote with impassioned fervour,\nand regarded the mighty lords of our day as mere dirt.\nDo you remember\nwhen we struck the waters in midstream,\nand the waves checked the speeding boats?"
+              ]
+            },
+            {
+              "id": "chu-shi-biao",
+              "name": "出师表",
+              "by": "诸葛亮",
+              "year": "227年",
+              "kind": "prose",
+              "lang": "zh-Hans",
+              "text": [
+                "先帝创业未半，而中道崩殂，今天下三分，益州疲弊，此诚危急存亡之秋也。然侍卫之臣，不懈于内；忠志之士，忘身于外者，盖追先帝之殊遇，欲报之于陛下也。",
+                "诚宜开张圣听，以光先帝遗德，恢弘志士之气；不宜妄自菲薄，引喻失义，以塞忠谏之路也。",
+                "宫中、府中，俱为一体，陟罚臧否，不宜异同。若有作奸犯科，及为忠善者，宜付有司，论其刑赏，以昭陛下平明之治；不宜偏私，使内外异法也。",
+                "侍中、侍郎郭攸之、费祎、董允等，此皆良实，志虑忠纯，是以先帝简拔以遗陛下。愚以为宫中之事，事无大小，悉以咨之，然后施行，必能裨补阙漏，有所广益。",
+                "将军向宠，性行淑均，晓畅军事，试用于昔日，先帝称之曰“能”，是以众议举宠为督。愚以为营中之事，悉以咨之，必能使行阵和睦，优劣得所。",
+                "亲贤臣，远小人，此先汉所以兴隆也；亲小人，远贤臣，此后汉所以倾颓也。先帝在时，每与臣论此事，未尝不叹息痛恨于桓、灵也！侍中、尚书、长史、参军，此悉贞良死节之臣，愿陛下亲之、信之，则汉室之隆，可计日而待也。",
+                "臣本布衣，躬耕于南阳，苟全性命于乱世，不求闻达于诸侯。先帝不以臣卑鄙，猥自枉屈，三顾臣于草庐之中，咨臣以当世之事，由是感激，遂许先帝以驱驰。后值倾覆，受任于败军之际，奉命于危难之间，尔来二十有一年矣。",
+                "先帝知臣谨慎，故临崩寄臣以大事也。受命以来，夙夜忧叹，恐托付不效，以伤先帝之明，故五月渡泸，深入不毛。今南方已定，兵甲已足，当奖率三军，北定中原，庶竭驽钝，攘除奸凶，兴复汉室，还于旧都。此臣所以报先帝而忠陛下之职分也。至于斟酌损益，进尽忠言，则攸之、祎、允之任也。",
+                "愿陛下托臣以讨贼兴复之效；不效，则治臣之罪，以告先帝之灵。若无兴德之言，则责攸之、祎、允等之慢，以彰其咎。陛下亦宜自谋，以咨诹善道，察纳雅言，深追先帝遗诏。臣不胜受恩感激。",
+                "今当远离，临表涕零，不知所言。"
+              ],
+              "translation": [
+                "The late Emperor had not finished half his great work when he died along the way. Now the realm is split in three, and our Yizhou is worn thin. This is truly the hour that decides whether we live or perish. Yet the ministers at your side do not slacken, and loyal men forget themselves in the field, because they remember how well the late Emperor treated them and wish to repay it to Your Majesty.",
+                "You should open your ears wide, to add light to the virtue he left behind and lift the spirits of men of purpose. Do not think too little of yourself, or reach for false comparisons, and so block the road of honest counsel.",
+                "The palace and the chancellor’s office are one body: reward and punishment, praise and blame, should not differ between them. If anyone does wrong and breaks the law, or serves loyally and well, let the proper officers decide the penalty or the reward, and so show how just and clear your rule is. Do not play favourites, with one law inside the palace and another outside.",
+                "Your palace attendants Guo Youzhi, Fei Yi and Dong Yun are good and honest men, loyal and pure in purpose. That is why the late Emperor chose them and left them to you. I believe every matter in the palace, great or small, should be put to them before it is carried out. They will mend what is missing, and much will be gained.",
+                "General Xiang Chong is fair and even in temper, and he understands war. When he was tried in earlier days, the late Emperor called him able, and so all agreed to make him commander. I believe every matter in the camps should be put to him. The ranks will then stand in harmony, and each man, strong or weak, will find his place.",
+                "Keep worthy ministers close and petty men far off: that is how the Former Han rose. Keep petty men close and worthy ministers far off: that is how the Later Han fell. When the late Emperor was alive, he and I often spoke of this, and never without sighing in bitter grief over the emperors Huan and Ling. Your palace attendants, the Secretary, the Chief Clerk and the Adjutant are all upright and true, ready to die for their duty. Keep them near and trust them, and you may count the days until the house of Han rises again.",
+                "I was once a man in plain cloth, ploughing my own fields in Nanyang, hoping only to keep my life in an age of chaos and seeking no name among the lords. The late Emperor did not despise my low station. He humbled himself to come in person, three times, to my thatched hut, and asked me about the affairs of the age. I was moved, and promised to ride in his service. Then came ruin. I took up my charge with the army beaten, and received my orders in the midst of danger. That was twenty-one years ago.",
+                "The late Emperor knew I was careful, and so, as he was dying, he entrusted me with the great task. Since that day I have worried and sighed, morning and night, afraid that I would fail his trust and cast doubt on his judgement. So in the fifth month I crossed the Lu River and went deep into barren country. Now the south is settled, and our arms and armour are ready. It is time to rally the armies and march north to win back the Central Plains. I hope to spend what dull strength I have in driving out the wicked, restoring the house of Han, and returning to the old capital. This is how I repay the late Emperor and do my duty to Your Majesty. To weigh what to keep and what to change, and to give you honest counsel in full: that is the charge of Guo Youzhi, Fei Yi and Dong Yun.",
+                "Give me, then, the task of striking down the rebels and restoring the Han. If I fail, punish me, and report it to the late Emperor’s spirit. If no words come to strengthen your virtue, blame Youzhi, Yi and Yun for their neglect, and let their fault be known. Your Majesty too should take thought, ask for good ways, weigh and accept good words, and hold deeply to the late Emperor’s last command. My gratitude for the favour I have received is more than I can bear.",
+                "Now I must go far away. As I face this memorial my tears fall, and I no longer know what I am saying."
+              ],
+              "note": "Zhuge Liang, chancellor of Shu Han, wrote this memorial to the young emperor Liu Chan in 227, before leading the army north against Wei. The “late Emperor” is Liu Bei, Liu Chan’s father, who died in 223 and left Zhuge Liang in charge of the state. The three visits to the thatched hut are how Liu Bei first recruited him. Huan and Ling were the late Han emperors blamed for the dynasty’s decline. The officials he names are the men he wants Liu Chan to rely on while he is away. A second memorial, 《后出师表》, is also attributed to him, but its authorship is disputed.",
+              "variants": "The ending also circulates as 临表涕泣 and 不知所云. Editions also differ between 平明之治 and 平明之理, 自谋 and 自课, and 疲弊 and 疲敝. The text here follows the Hong Kong Education Bureau’s reference version, changed to simplified characters.",
+              "sources": [
+                {
+                  "name": "原文：香港教育局《出师表》参考文本",
+                  "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/recommended-passages/ks4_09_text.pdf"
+                },
+                {
+                  "name": "异文：维基文库《出师表》",
+                  "url": "https://zh.wikisource.org/wiki/%E5%87%BA%E5%B8%AB%E8%A1%A8"
+                }
               ]
             }
           ]
