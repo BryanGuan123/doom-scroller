@@ -16,26 +16,26 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 @supports(height:100dvh){html,body{height:100dvh}}
-body{margin:0;color-scheme:dark;background:#16130f;color:#fff;font:16px/1.5 Archivo,"Arial Narrow",Arial,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+body{margin:0;color-scheme:dark;background:#16130f;color:#fff;font:16px/1.5 Archivo,"Arial Narrow",Arial,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
 a,button,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{display:flex;align-items:center;gap:12px;padding:calc(6px + env(safe-area-inset-top,0px)) max(16px,3vw) 6px;background:#16130f}
+header{min-height:calc(56px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px;padding:calc(6px + env(safe-area-inset-top,0px)) max(16px,3vw) 6px;background:#16130f}
 h1{margin:0;font-size:18px;font-weight:800;font-stretch:85%;white-space:nowrap}
 header select{margin-left:auto;height:44px;max-width:52vw;padding:0 12px;border:1px solid #6b6256;border-radius:6px;background:#2a251e;font-size:16px;text-overflow:ellipsis}
 #back{display:inline-flex;align-items:center;height:44px;padding:0 14px 0 0;font-weight:700;text-decoration:none;white-space:nowrap}
 #count{font-size:14px;color:#cfc6b8;white-space:nowrap}
 @media(max-width:480px){#count{display:none}}
 </style>
-<header><h1 id="name">Mining deals</h1><a id="back" href="#" hidden>‹ All deals</a><select id="view" aria-label="What to read"><option value="">All deals, shuffled</option></select><span id="count" role="status"></span></header>
+<header><h1 id="name">Mining deals</h1><a id="back" href="#" hidden>‹ All deals</a><select id="view" aria-label="What to read"><option value="">All deals, shuffled</option></select><select id="item" aria-label="Show on the map" hidden></select><span id="count" role="status"></span></header>
 <style>
 main{position:relative}
 .feed{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;outline-offset:-4px}
 .card{position:relative;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:var(--f);color:var(--i);display:grid;grid-template-columns:minmax(0,1fr) clamp(56px,24vw - 30px,290px);gap:clamp(16px,5vw,72px);padding-left:max(20px,calc((100% - 1160px)/2),5vw);padding-right:max(16px,calc((100% - 1160px)/2),5vw)}
-.txt{display:flex;flex-direction:column;padding:clamp(20px,5vh,56px) 0 calc(clamp(20px,5vh,56px) + env(safe-area-inset-bottom,0px))}
+.txt{display:flex;flex-direction:column;padding:clamp(20px,5vh,56px) 0 clamp(16px,3vh,40px)}
 .card h2{margin:0;font-size:clamp(34px,7vw,52px);line-height:1;font-weight:850;font-stretch:72%}
 .date{margin:6px 0 0;font-size:18px;font-weight:600}
 .fact{margin:auto 0;padding:24px 0;max-width:30em;font-size:clamp(20px,2.9vw,31px);line-height:1.34;font-weight:500;text-wrap:pretty}
@@ -63,8 +63,50 @@ main{position:relative}
 .end p{max-width:32em;font-size:20px}
 #msg{padding:40px 20px;font-size:18px}
 </style>
-<main><p id="msg">Loading your deals…</p><div class="feed" id="all" tabindex="0" aria-label="All deals" hidden></div><div class="feed" id="one" tabindex="0" aria-label="One story" hidden></div></main>
+<main><p id="msg">Loading your deals…</p>
+<div class="feed" id="all" tabindex="0" aria-label="All deals" hidden></div><div class="feed" id="one" tabindex="0" aria-label="One story" hidden></div>
+<style>
+#mapv{position:absolute;inset:0;display:grid;grid-template:auto minmax(0,1fr) minmax(130px,35%)/minmax(0,1fr)}
+#kinds{display:flex;gap:5px;overflow-x:auto;padding:4px max(12px,3vw) 8px;scrollbar-width:none}
+#kinds button{flex:1 0 auto;min-height:40px;padding:0 6px;border:1px solid #6b6256;border-radius:6px;background:none;font-size:14px;font-weight:600;cursor:pointer}
+#kinds button[aria-pressed=true]{background:#fff;color:#16130f;border-color:#fff}
+.mapw{position:relative}
+#mapbox{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;background:#17405a;touch-action:pan-x pan-y}
+#map{display:block;user-select:none;-webkit-user-select:none}
+#map text{font:600 12px Archivo,Arial,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#map .floor{font-size:14px;text-anchor:start;fill:#fff}
+.f0{fill:#48305f}.f1{fill:#663f12}.f2{fill:#34451f}.f3{fill:#17405a}
+.b0{fill:#cfaef0}.b1{fill:#f5bd7a}.b2{fill:#b5d488}.b3{fill:#7fc1e0}
+.bub{cursor:pointer;outline:none}.bub text{fill:#16130f}
+.bub.pick circle,.bub:focus-visible circle{stroke:#fff;stroke-width:4}
+.ln line{stroke:#fff;stroke-opacity:.45;stroke-width:1.4}.ln.on line{stroke-opacity:1;stroke-width:2.6}
+.ln line.hit{stroke-opacity:0;stroke-width:20;cursor:pointer}
+#map .dim{opacity:.16}
+.zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}
+.zoom button{width:44px;height:44px;border:0;border-radius:6px;background:#16130fd9;font-size:22px;cursor:pointer}
+#info{overflow-y:auto;overscroll-behavior:contain;padding:14px max(16px,3vw) 18px;background:#16130f;font-size:16px}
+#info h2{margin:0 0 6px;font-size:23px;line-height:1.15;font-weight:850;font-stretch:80%}
+#info h3{margin:16px 0 4px;font-size:18px}
+#info p{margin:2px 0 6px;color:#e6dfd3}
+#info ul{list-style:none;margin:0;padding:0}
+#info li{padding:10px 0;border-top:1px solid #4a433a}#info .one li{border:0;padding:0}#info .one b{display:none}
+.lk{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin-bottom:8px;font-size:15px}
+.lk a{display:inline-flex;align-items:center;min-height:40px}
+.lk .go{padding:0 14px;border-radius:6px;background:#fff;color:#16130f;font-weight:700;text-decoration:none}
+@media(min-width:860px){#mapv{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 380px}#kinds{grid-column:1/-1}#kinds button{flex:0 0 auto;padding:0 18px}}
+</style>
+<section id="mapv" aria-label="Deal map" hidden><div id="kinds" role="group" aria-label="Group the map by"></div>
+<div class="mapw"><div id="mapbox"><svg id="map" role="group" aria-label="Bubbles and lines"></svg></div><div class="zoom" id="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div></div>
+<div id="info" aria-live="polite"></div></section></main>
+<style>
+#tabs{display:grid;grid-template-columns:1fr 1fr;background:#16130f;border-top:1px solid #4a433a;padding-bottom:env(safe-area-inset-bottom,0px)}
+#tabs a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;font-weight:700;color:#b8ae9f;text-decoration:none}
+#tabs a[aria-current=page]{color:#fff;box-shadow:inset 0 3px #e8b21c}
+#tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+</style>
+<nav id="tabs" aria-label="Views"><a id="tfeed" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Feed</a><a id="tmap" href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6L6 17M12 6l6 11"/><circle cx="12" cy="6" r="3" fill="currentColor"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="18" r="3" fill="currentColor"/></svg>Map</a></nav>
 <script type="module">
+import {initMap} from "./map.js";
 const $=i=>document.getElementById(i), all=$('all'), one=$('one'), view=$('view');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // field, ink: gold, azurite, cinnabar, malachite, sulphur, amethyst, turquoise, bornite, galena
@@ -111,11 +153,11 @@ function core(c){
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return ''}};
 function html(c,solo){
   const [f,i]=ORE[c.di%ORE.length],src=c.source.filter(u=>/^https:\/\//.test(u));
-  if(c.story)return `<article class="card story" data-k="${esc(c.key)}" style="--f:${f};--i:${i}"><div class="txt"><h2>${esc(c.d.name)}</h2><p class="date">${esc(c.story.kind)}</p><h3>${rich(c.story.head)}</h3><ul class="points">${c.story.points.map(p=>`<li>${rich(p)}</li>`).join('')}</ul><div class="act">${solo==='deal'?'':`<a class="go" href="#deal-${esc(c.d.id)}">Full story</a>`}${src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</div></div><div class="core">${core(c)}</div></article>`;
+  if(c.story)return `<article class="card story" data-k="${esc(c.key)}" style="--f:${f};--i:${i}"><div class="txt"><h2>${esc(c.d.name)}</h2><p class="date">${esc(c.story.kind)}</p><h3>${rich(c.story.head)}</h3><ul class="points">${c.story.points.map(p=>`<li>${rich(p)}</li>`).join('')}</ul><div class="act">${solo==='deal'?'':`<a class="go" href="#deal-${esc(c.d.id)}">Full story</a>`}<a href="#map-deal-${esc(c.d.id)}">See on map</a>${src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</div></div><div class="core">${core(c)}</div></article>`;
   return `<article class="card" data-k="${esc(c.key)}" style="--f:${f};--i:${i}"><div class="txt"><h2>${esc(c.d.name)}</h2>`+
   (c.holders?`<p class="date">Who has held a stream</p><ul class="holders">${c.holders.map(s=>`<li><strong><a href="#${esc(s.party)}">${esc(P[s.party]?.name||s.party)}</a>${s.held==='now'?', still holds it':', past holder'}</strong>${rich(s.text)}</li>`).join('')}</ul>`
   :`<p class="date">${esc(c.date)}</p><p class="fact${c.body.length>190||c.prev?' long':''}">${c.prev?`<span class="before">Just before: ${rich(c.prev)}</span>`:''}${rich(c.body)}</p>`)+
-  `<p class="about">${rich(c.d.intro)}.</p><div class="act">${solo==='deal'?'':`<a class="go" href="#deal-${esc(c.d.id)}">Full story</a>`}${src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</div></div><div class="core">${core(c)}</div></article>`;
+  `<p class="about">${rich(c.d.intro)}.</p><div class="act">${solo==='deal'?'':`<a class="go" href="#deal-${esc(c.d.id)}">Full story</a>`}<a href="#map-deal-${esc(c.d.id)}">See on map</a>${src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</div></div><div class="core">${core(c)}</div></article>`;
 }
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
   for(let i=1;i<a.length;i++)if(a[i].d===a[i-1].d){const j=a.findIndex((c,k)=>k>i&&c.d!==a[i-1].d);if(j>0)[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -138,11 +180,16 @@ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){
 }},{threshold:.55});
 const watch=el=>el.querySelectorAll('.card:not([data-w])').forEach(c=>{c.dataset.w=1;io.observe(c)});
 const count=()=>$('count').textContent=`${seen.size} of ${feed.length} read`;
-let pos=0,cur='';
+let pos=0,cur='',inMap=false,openMap,shown=null;
 function route(){
-  const id=decodeURIComponent(location.hash.slice(1)),deal=id.startsWith('deal-')&&D.deals.find(d=>d.id===id.slice(5)),p=!deal&&Object.hasOwn(P,id)&&P[id];
-  if(!cur)pos=all.scrollTop;
-  cur=deal||p?id:'';view.value=cur;$('back').hidden=!cur;$('name').hidden=!!cur;one.hidden=!cur;all.hidden=!!cur;
+  const id=decodeURIComponent(location.hash.slice(1)),map=id==='map'||id.startsWith('map-');
+  if(!inMap&&!cur)pos=all.scrollTop;
+  inMap=map;$('mapv').hidden=!map;$('item').hidden=!map;view.hidden=$('count').hidden=map;
+  $(map?'tmap':'tfeed').setAttribute('aria-current','page');$(map?'tfeed':'tmap').removeAttribute('aria-current');
+  $(map?'tmap':'tfeed').href=location.hash||'#';
+  if(map){all.hidden=one.hidden=$('back').hidden=true;$('name').hidden=false;openMap(id.slice(4));return}
+  const deal=id.startsWith('deal-')&&D.deals.find(d=>d.id===id.slice(5)),p=!deal&&Object.hasOwn(P,id)&&P[id];
+  cur=deal||p?id:'';view.value=cur;$('back').hidden=!cur;$('name').hidden=!!cur;one.hidden=!cur;all.hidden=!!cur;if(cur&&cur===shown)return;shown=cur;
   if(!cur){all.scrollTop=pos;all.focus({preventScroll:true});return}
   const yr=c=>c.story?0:c.n<0?9999:+c.evs[c.n].when;
   const list=cards.filter(c=>deal?c.d===deal:c.raw.includes(`[[${id}]]`)||c.raw.includes(`[[${id}|`)||(c.n<0&&(c.d.intro.includes(`[[${id}]]`)||c.d.id===id))).sort((a,b)=>yr(a)-yr(b));
@@ -152,7 +199,7 @@ function route(){
 view.onchange=()=>location.hash=view.value;
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{
-  if(e.target===view||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(inMap||e.target===view||e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.key===' '&&e.target.closest?.('a'))return;
   const step=['ArrowDown','j',' ','PageDown'].includes(e.key)?1:['ArrowUp','k','PageUp'].includes(e.key)?-1:0;if(!step)return;
   const f=cur?one:all,cs=[...f.children],at=cs.findLastIndex(c=>c.offsetTop<=f.scrollTop+4),c=cs[at];
@@ -168,6 +215,7 @@ P=Object.fromEntries(D.parties.map(p=>[p.id,p]));build();feed=cards.filter(c=>c.
   view.insertAdjacentHTML('beforeend',`<optgroup label="Full stories">${D.deals.map(d=>opt('deal-'+d.id,d.name)).join('')}</optgroup>`+[['financiers','Financiers'],['companies','Companies'],['countries','Countries']].map(([k,l])=>`<optgroup label="${l}">${D.parties.filter(p=>p.floor===k).sort(az).map(p=>opt(p.id,p.name)).join('')}</optgroup>`).join(''));
   // mines reached by tapping a name but not listed as a story still need a value to show
   view.insertAdjacentHTML('beforeend',`<optgroup label="Mines">${D.parties.filter(p=>p.floor==='mines').sort(az).map(p=>opt(p.id,p.name)).join('')}</optgroup>`);
+  openMap=initMap({D,P,esc,rich,host});
   queue=shuffle(feed.filter(c=>!seen.has(c.key)));
   // Phones keep the app alive in the background: when it comes back after 30 minutes, pick up new deals.
   let left=0;

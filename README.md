@@ -4,4 +4,5 @@ A scrollable feed of mining deals that installs to a phone's Home Screen. Plain 
 
 - `deals.json` is the database. Its `howToUpdate` line explains the format. Changing this file is all it takes to add a deal.
 - `cards.json` holds the written story cards for the shuffled feed. Deals without story cards show their dated events instead.
+- `map.js` draws the map from `deals.json`.
 - `index.html` is the app, `sw.js` makes it work offline, `manifest.webmanifest` and the icons make it installable.
