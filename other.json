@@ -1,5 +1,5 @@
 {
-  "howToUpdate": "The Other tab. A tree: an entry with items is a door that opens onto more entries, and an entry with text is something to read. Every id must be unique, lower case with hyphens. text is a list of stanzas or paragraphs; use \\n for line breaks in a poem. kind is poem, prose or passage. A translation with the same number of parts as text is shown beside each line (poem) or under each paragraph (prose). Optional fields: lang (e.g. zh-Hans), note, variants, translation (list of stanzas), summary (list of paragraphs), sources (list of objects with name and HTTPS url).",
+  "howToUpdate": "The Other tab. A tree: an entry with items is a door that opens onto more entries, and an entry with text is something to read. Every id must be unique, lower case with hyphens. text is a list of stanzas or paragraphs; use \\n for line breaks in a poem. kind is poem, prose or passage. A translation with the same number of parts as text is shown beside each line (poem) or under each paragraph (prose). Optional fields: lang (e.g. zh-Hans), note, variants, translation (list of stanzas), summary (list of paragraphs), sources (list of objects with name and HTTPS url). textFile can replace text: it names a plain text file in the passages folder, where a blank line starts a new paragraph.",
   "items": [
     {
       "id": "literature",
@@ -423,7 +423,35 @@
         {
           "id": "passages",
           "name": "Passages from books",
-          "items": []
+          "items": [
+            {
+              "id": "passage-dure",
+              "name": "Father Paul Duré",
+              "by": "Hyperion, Dan Simmons",
+              "year": 1989,
+              "kind": "passage",
+              "lang": "en",
+              "textFile": "passages/dure.txt"
+            },
+            {
+              "id": "passage-merin-aspic",
+              "name": "Merin Aspic, the Consul’s grandfather",
+              "by": "Hyperion, Dan Simmons",
+              "year": 1989,
+              "kind": "passage",
+              "lang": "en",
+              "textFile": "passages/merin-aspic.txt"
+            },
+            {
+              "id": "passage-estraven",
+              "name": "Estraven",
+              "by": "The Left Hand of Darkness, Ursula K. Le Guin",
+              "year": 1969,
+              "kind": "passage",
+              "lang": "en",
+              "textFile": "passages/estraven.txt"
+            }
+          ]
         }
       ]
     }

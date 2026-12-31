@@ -29,6 +29,13 @@ export function initOther({esc}) {
   return async function open(id) {
     if (!tree) { try { const r = await fetch('other.json'); if (!r.ok) throw 0; tree = await r.json(); } catch { box.innerHTML = '<p class="none">This page didn’t load. Check your connection and try again.</p>'; return {name: 'Other'}; } }
     const path = (id && find(id)) || [], x = path.at(-1), up = path.at(-2);
+    // A passage kept in its own plain text file: a blank line starts a new paragraph.
+    if (x?.textFile && !x.text) {
+      const at = location.hash;
+      try { const r = await fetch(x.textFile); if (!r.ok) throw 0; x.text = (await r.text()).trim().split(/\r?\n\s*\n/).map(s => s.trim()).filter(Boolean); }
+      catch { if (location.hash === at) box.innerHTML = '<p class="none">This passage didn’t load. Check your connection and try again.</p>'; return {name: x.name, back: up ? '#other-' + up.id : '#other', backName: up?.name || 'Other'}; }
+      if (location.hash !== at) return open(decodeURIComponent(location.hash.slice(1)).replace(/^other-?/, ''));
+    }
     if (x?.text) box.innerHTML = `<article class="read ${x.kind === 'poem' ? 'poem' : ''}"><h2>${esc(x.name)}</h2><p class="by">${esc(label(x))}</p>${x.externalText ? linkedText(x) : paired(x) ? sideBySide(x) : under(x) ? stacked(x) : `<div lang="${esc(x.lang || 'en')}">${paragraphs(x.text, x.kind === 'poem')}</div>`}${extras(x)}</article>`;
     else { const items = x ? x.items : tree.items; box.innerHTML = items.length ? `<nav class="doors" aria-label="${esc(x?.name || 'Other')}">${items.map((y, i) => `<a href="#other-${esc(y.id)}" style="--o:${FIELDS[(i + path.length) % FIELDS.length]}"><b>${esc(y.name)}</b><span>${esc(label(y))}</span></a>`).join('')}</nav>` : '<p class="none">Nothing here yet.</p>'; }
     box.scrollTop = 0;
