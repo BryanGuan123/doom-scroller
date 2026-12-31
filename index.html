@@ -19,11 +19,13 @@ html,body{height:100%}
 body{margin:0;color-scheme:dark;background:#16130f;color:#fff;font:16px/1.5 Archivo,"Arial Narrow",Arial,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
 a,button,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:2px}
+/* Installed iPhone apps can report a short dvh, which leaves a gap under the tabs: use the full screen there. */
+@media (display-mode:standalone){html{height:100vh}body{position:fixed;top:0;left:0;right:0;height:100vh}}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{min-height:calc(56px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px;padding:calc(6px + env(safe-area-inset-top,0px)) max(16px,3vw) 6px;background:#16130f}
+header{min-height:calc(52px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px;padding:calc(4px + env(safe-area-inset-top,0px)) max(16px,3vw) 4px;background:#16130f}
 h1{margin:0;font-size:18px;font-weight:800;font-stretch:85%;white-space:nowrap}
 header select{margin-left:auto;height:44px;max-width:52vw;padding:0 12px;border:1px solid #6b6256;border-radius:6px;background:#2a251e;font-size:16px;text-overflow:ellipsis}
 #back{display:inline-flex;align-items:center;height:44px;padding:0 14px 0 0;font-weight:700;text-decoration:none;white-space:nowrap}
@@ -66,9 +68,9 @@ main{position:relative}
 <main><p id="msg">Loading your deals…</p>
 <div class="feed" id="all" tabindex="0" aria-label="All deals" hidden></div><div class="feed" id="one" tabindex="0" aria-label="One story" hidden></div>
 <style>
-#mapv{position:absolute;inset:0;display:grid;grid-template:auto minmax(0,1fr) minmax(130px,35%)/minmax(0,1fr)}
-#kinds{display:flex;gap:5px;overflow-x:auto;padding:4px max(12px,3vw) 8px;scrollbar-width:none}
-#kinds button{flex:1 0 auto;min-height:40px;padding:0 6px;border:1px solid #6b6256;border-radius:6px;background:none;font-size:14px;font-weight:600;cursor:pointer}
+#mapv{position:absolute;inset:0;display:grid;grid-template:auto minmax(0,1fr) fit-content(34%)/minmax(0,1fr)}
+#kinds{display:flex;gap:5px;overflow-x:auto;padding:0 max(12px,3vw) 6px;scrollbar-width:none}
+#kinds button{flex:1 0 auto;min-height:38px;padding:0 6px;border:1px solid #6b6256;border-radius:6px;background:none;font-size:14px;font-weight:600;cursor:pointer}
 #kinds button[aria-pressed=true]{background:#fff;color:#16130f;border-color:#fff}
 .mapw{position:relative}
 #mapbox{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;background:#17405a;touch-action:pan-x pan-y}
@@ -84,7 +86,7 @@ main{position:relative}
 #map .dim{opacity:.16}
 .zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}
 .zoom button{width:44px;height:44px;border:0;border-radius:6px;background:#16130fd9;font-size:22px;cursor:pointer}
-#info{overflow-y:auto;overscroll-behavior:contain;padding:14px max(16px,3vw) 18px;background:#16130f;font-size:16px}
+#info{overflow-y:auto;overscroll-behavior:contain;padding:10px max(16px,3vw) 10px;background:#16130f;font-size:16px}
 #info h2{margin:0 0 6px;font-size:23px;line-height:1.15;font-weight:850;font-stretch:80%}
 #info h3{margin:16px 0 4px;font-size:18px}
 #info p{margin:2px 0 6px;color:#e6dfd3}
@@ -99,8 +101,8 @@ main{position:relative}
 <div class="mapw"><div id="mapbox"><svg id="map" role="group" aria-label="Bubbles and lines"></svg></div><div class="zoom" id="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div></div>
 <div id="info" aria-live="polite"></div></section></main>
 <style>
-#tabs{display:grid;grid-template-columns:1fr 1fr;background:#16130f;border-top:1px solid #4a433a;padding-bottom:env(safe-area-inset-bottom,0px)}
-#tabs a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;font-weight:700;color:#b8ae9f;text-decoration:none}
+#tabs{display:grid;grid-template-columns:1fr 1fr;background:#16130f;border-top:1px solid #4a433a;padding-bottom:max(0px,calc(env(safe-area-inset-bottom,0px) - 20px))}
+#tabs a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-weight:700;color:#b8ae9f;text-decoration:none}
 #tabs a[aria-current=page]{color:#fff;box-shadow:inset 0 3px #e8b21c}
 #tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
 </style>

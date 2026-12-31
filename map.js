@@ -83,8 +83,8 @@ export function initMap({D, P, esc, rich, host}) {
       h = `<h2>${esc(p.name)}</h2>${s.p === focus ? '' : `<div class="lk"><a class="go" href="#map-${esc(s.p)}">See everyone linked to ${esc(p.name)}</a></div>`}<ul>${on.map(l => linkRow(l, other(l, s.p).name)).join('')}</ul>`;
     } else if (s) {
       const l = L[s.l]; on = [l]; h = `<h2>${esc(P[l.from].name)} and ${esc(P[l.to].name)}</h2><ul>${linkRow(l, l.ds.map(d => byId[d]?.name || d).join(', '))}</ul>`;
-    } else if (view === 'all') h = '<h2>Every deal</h2><p>Tap a bubble or a line to see who paid whom. Drag to move around and pinch to zoom.</p>';
-    else if (view === 'deal') h = `<h2>${esc(byId[focus].name)}</h2><ul class="one">${dealRow(byId[focus])}</ul><p>Tap a bubble or a line to see who paid whom.</p>`;
+    } else if (view === 'all') h = '<h2>Every deal</h2><p>Tap a bubble or line for details. Drag to move, pinch to zoom.</p>';
+    else if (view === 'deal') h = `<h2>${esc(byId[focus].name)}</h2><ul class="one">${dealRow(byId[focus])}</ul>`;
     else {
       const ds = [...dealsOf(focus)].map(d => byId[d]).filter(Boolean), direct = links.filter(l => touches(l, focus));
       const who = view === 'countries' || view === 'mines';
@@ -95,6 +95,8 @@ export function initMap({D, P, esc, rich, host}) {
     const hot = new Set(on?.map(l => l.i)), near = on && new Set(on.flatMap(l => [l.from, l.to])), soft = !s;
     svg.querySelectorAll('.ln').forEach(g => { const o = hot.has(+g.dataset.l); g.classList.toggle('on', o); g.classList.toggle('dim', !!on && !o && !soft); });
     svg.querySelectorAll('.bub').forEach(g => { const id = g.dataset.p; g.classList.toggle('pick', id === (s ? s.p : focus)); g.classList.toggle('dim', !!on && !soft && !near.has(id)); });
+    // The panel may have grown over the tapped bubble: bring it back into view.
+    if (s?.p) { const n = nodes.find(n => n.id === s.p), y = n && n.y * zoom, r = n && n.r * zoom + 8; if (n && y + r > box.scrollTop + box.clientHeight) box.scrollTop = y + r - box.clientHeight; }
   }
   const tap = e => { const b = e.target.closest('.bub'), l = e.target.closest('.ln'); show(b ? (sel?.p === b.dataset.p ? null : {p: b.dataset.p}) : l ? {l: +l.dataset.l} : null); };
   svg.addEventListener('click', tap);
@@ -126,8 +128,8 @@ export function initMap({D, P, esc, rich, host}) {
     last[view] = id;
     for (const b of kinds.children) b.setAttribute('aria-pressed', b.dataset.v === view);
     item.hidden = view === 'all'; $('zoom').hidden = view !== 'all'; item.innerHTML = items(view).map(([v, n]) => `<option value="${esc(v)}">${esc(n)}</option>`).join(''); item.value = id;
-    const key = id + box.clientWidth + 'x' + box.clientHeight;
-    if (key !== drawn) { info.innerHTML = ''; layout(); drawn = key; box.scrollTo(0, 0); show(null); }
+    const key = id + innerWidth + 'x' + innerHeight;
+    if (key !== drawn) { layout(); show(null); layout(); show(null); drawn = key; box.scrollTo(0, 0); }
   }
   const ro = new ResizeObserver(() => { if (box.clientWidth && Math.abs(box.clientWidth - W) > 1 && view !== 'all') { layout(); show(sel); } });
   ro.observe(box);
