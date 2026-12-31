@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-30",
+"updated": "2026-12-31",
 "howToUpdate": "To add a deal: add one line to deals, one line to parties for each new bubble (skip any that exist), and one line to links for each relationship. floor is financiers, companies, mines or countries. Leave out x and y: the page finds a free spot. Every mine needs a link to its country and to its current owner. past true draws a dashed line for a former owner. deals lists deal ids, comma separated. Money direction must be net and stated plainly: say who paid whom. source is a list of web addresses. Every link needs at least one that was opened and checked. Each deal also needs an intro and a timeline, which fill its side panel in date order: one entry per year, each with when and a list of events, and each event with text and source. Write names as [[party-id]] or [[party-id|other wording]] to colour them by type. Say how each payment was made: cash, shares, notes or gold. Each deal also needs streams, which fills the Group by streamer view: one entry per financier that holds or held a stream, with party, held (now or past) and text giving the dates and terms. Leave out royalties, loans and offtakes. Use an empty list if there was no stream. Then set updated.",
 "deals": [
 {"id": "eskay-creek", "name": "Eskay Creek", "intro": "Mine project in British Columbia, [[canada]], owned by [[skeena]]", "streams": [{"party": "versamet", "held": "now", "text": "Since April 2026: 3.52% of the mine's gold, bought from [[orion]] and [[blackstone]] for US$360M."}, {"party": "orion", "held": "past", "text": "June 2024 to April 2026: a US$200M gold stream, shared with [[blackstone]] from December 2024. [[skeena]] bought back two-thirds and [[versamet]] bought the rest."}, {"party": "blackstone", "held": "past", "text": "December 2024 to April 2026: half of the US$200M gold stream, taken on from [[orion]]. [[skeena]] bought back two-thirds and [[versamet]] bought the rest."}], "timeline": [
@@ -125,7 +125,22 @@
 {"text": "June: [[franco-nevada]] suspends its claim against [[panama]] after talks with the government.", "source": ["https://www.newswire.ca/en/releases/archive/June2025/18/c3349.html"]}]},
 {"when": "2026", "events": [
 {"text": "April: [[panama]] lets [[first-quantum]] process and sell ore already stored at [[cobre-panama]]. [[franco-nevada]] expects about 23,100 ounces of gold and 265,000 ounces of silver from it.", "source": ["https://www.sec.gov/Archives/edgar/data/0001456346/000110465926059511/fnv-20260331xex99d2.htm"]},
-{"text": "November: [[panama]] says it will start formal talks with [[first-quantum]] on a new agreement for the mine.", "source": ["https://www.first-quantum.com/news/cobre-panama-update-commencement-of-formal-discussions-for-a-new-agreement/"]}]}]}
+{"text": "November: [[panama]] says it will start formal talks with [[first-quantum]] on a new agreement for the mine.", "source": ["https://www.first-quantum.com/news/cobre-panama-update-commencement-of-formal-discussions-for-a-new-agreement/"]}]}]},
+{"id": "lumwana", "name": "Lumwana", "intro": "Copper mine in north-western [[zambia]], owned by [[barrick]] since 2011", "streams": [], "timeline": [
+{"when": "2011", "events": [
+{"text": "April: [[minmetals]] proposes C$7.00 in cash for each [[equinox-minerals]] share, about C$6.3B. [[barrick]] then agrees to pay C$8.15 a share, about C$7.3B, and [[minmetals]] withdraws.", "source": ["https://prnewswire.com/news-releases/minmetals-resources-limited-mmr-announces-intention-to-make-an-all-cash-takeover-offer-for-equinox-minerals-limited-equinox-119152914.html", "https://www.globenewswire.com/news-release/2011/04/25/1387813/0/en/Barrick-Announces-Agreement-to-Acquire-Equinox.html", "https://www.mmg.com/wp-content/uploads/attachments/20110426130205001194277_en.pdf"]},
+{"text": "June and July: [[barrick]] buys all of [[equinox-minerals]] for US$7.48B in cash and gets [[lumwana]] and [[jabal-sayid]]. It borrows US$6.5B of the money.", "source": ["https://sec.gov/Archives/edgar/data/756894/000119312511207557/dex991.htm"]}]},
+{"when": "2012", "events": [
+{"text": "July: [[barrick]] says [[equinox-minerals]] left too little waste rock removed at [[lumwana]], and cuts its forecast for the year.", "source": ["https://www.barrick.com/English/news/news-details/2012/Barrick-Announces-Second-Quarter-2012-Results/default.aspx"]}]},
+{"when": "2013", "events": [
+{"text": "Early in the year, [[barrick]] writes off US$3.8B after tax for 2012: US$3.0B on [[lumwana]] and US$0.8B of copper goodwill. It shelves the expansion.", "source": ["https://www.sec.gov/Archives/edgar/data/0000756894/000119312513131918/d502385dex994.htm"]}]},
+{"when": "2014", "events": [
+{"text": "December: [[maaden]] pays [[barrick]] US$216M in cash for half of [[jabal-sayid]].", "source": ["https://www.sec.gov/Archives/edgar/data/0000756894/000119312515109743/d896700dex994.htm"]},
+{"text": "December: [[zambia]] raises its royalty on open-pit mines from 6% to 20%, and [[barrick]] says it will suspend [[lumwana]].", "source": ["https://www.barrick.com/English/news/news-details/2014/Barrick-to-Suspend-Operations-at-Lumwana-Following-Passage-of-New-Mining-Royalty/default.aspx"]}]},
+{"when": "2015", "events": [
+{"text": "April: [[zambia]] says it will replace the 20% royalty with 9%. [[barrick]] keeps [[lumwana]] open.", "source": ["https://www.e-mj.com/news/africa/barrick-reverses-decision-to-suspend-lumwana-mining/"]}]},
+{"when": "2026", "events": [
+{"text": "By the end of September, [[barrick]] has spent US$795M of a US$2B expansion that would take [[lumwana]] to about 240,000 tonnes a year.", "source": ["https://s25.q4cdn.com/322814910/files/doc_financial/quarterly_results/2026/q3/Barrick_Q3_2026_MD-A.pdf"]}]}]}
 ],
 "parties": [
 {"id": "blackstone", "name": "Blackstone", "floor": "financiers", "x": 358, "y": 132},
@@ -173,7 +188,15 @@
 {"id": "inmet", "name": "Inmet", "floor": "companies"},
 {"id": "first-quantum", "name": "First Quantum", "floor": "companies"},
 {"id": "cobre-panama", "name": "Cobre Panamá", "floor": "mines"},
-{"id": "panama", "name": "Panama", "floor": "countries"}
+{"id": "panama", "name": "Panama", "floor": "countries"},
+{"id": "barrick", "name": "Barrick", "floor": "companies"},
+{"id": "equinox-minerals", "name": "Equinox Minerals", "floor": "companies"},
+{"id": "minmetals", "name": "Minmetals", "floor": "companies"},
+{"id": "maaden", "name": "Ma’aden", "floor": "companies"},
+{"id": "lumwana", "name": "Lumwana", "floor": "mines"},
+{"id": "jabal-sayid", "name": "Jabal Sayid", "floor": "mines"},
+{"id": "zambia", "name": "Zambia", "floor": "countries"},
+{"id": "saudi-arabia", "name": "Saudi Arabia", "floor": "countries"}
 ],
 
 "links": [
@@ -259,6 +282,17 @@
 {"from": "orion", "to": "newcrest", "deals": "fruta-del-norte", "text": "April 2020: Newcrest paid Orion and Blackstone US$460M in total for the Fruta del Norte loans and offtake.", "source": ["https://www.newcrest.com/sites/default/files/2020-04/200430_Newcrest%20acquires%20Fruta%20del%20Norte%20finance%20facilities%20-%20Market%20Release.pdf"]},
 {"from": "blackstone", "to": "newcrest", "deals": "fruta-del-norte", "text": "April 2020: Newcrest paid Blackstone and Orion US$460M in total for the Fruta del Norte loans and offtake.", "source": ["https://www.newcrest.com/sites/default/files/2020-04/200430_Newcrest%20acquires%20Fruta%20del%20Norte%20finance%20facilities%20-%20Market%20Release.pdf"]},
 {"from": "newmont", "to": "lundin-gold", "deals": "fruta-del-norte", "text": "Newmont owns 32% of Lundin Gold. June 2024: Lundin Gold paid Newmont US$330M to end the stream loan and offtake.", "source": ["https://www.sec.gov/Archives/edgar/data/0001164727/000116472726000043/nem-20260930.htm", "https://lundingold.com/site/assets/files/111335/2024_annual_report.pdf"]},
-{"from": "lunr", "to": "lundin-gold", "deals": "fruta-del-norte", "text": "May 2026: LunR bought a silver stream from Lundin Gold for 50.5 million LunR shares, valued at US$670M when announced.", "source": ["https://lundingold.com/news/lundin-gold-announces-670-million-silver-stream-f-122835/", "https://lundingold.com/site/assets/files/111855/q3_2026_shareholder_report.pdf"]}
+{"from": "lunr", "to": "lundin-gold", "deals": "fruta-del-norte", "text": "May 2026: LunR bought a silver stream from Lundin Gold for 50.5 million LunR shares, valued at US$670M when announced.", "source": ["https://lundingold.com/news/lundin-gold-announces-670-million-silver-stream-f-122835/", "https://lundingold.com/site/assets/files/111855/q3_2026_shareholder_report.pdf"]},
+{"from": "lumwana", "to": "zambia", "deals": "lumwana", "text": "Open-pit copper mine in north-western Zambia.", "source": ["https://s25.q4cdn.com/322814910/files/doc_downloads/lumwana/Barrick_Lumwana_TechnicalReport_20241231.pdf"]},
+{"from": "jabal-sayid", "to": "saudi-arabia", "deals": "lumwana", "text": "Copper mine in Saudi Arabia. It was still being built when Barrick bought it in 2011.", "source": ["https://www.sec.gov/Archives/edgar/data/0000756894/000119312514123835/d693534dex991.htm"]},
+{"from": "barrick", "to": "lumwana", "deals": "lumwana", "text": "Barrick has owned 100% since 2011.", "source": ["https://sec.gov/Archives/edgar/data/756894/000119312511207557/dex991.htm", "https://s25.q4cdn.com/322814910/files/doc_financial/quarterly_results/2026/q3/Barrick_Q3_2026_MD-A.pdf"]},
+{"from": "equinox-minerals", "to": "lumwana", "deals": "lumwana", "text": "Equinox Minerals built the mine and owned it until Barrick bought the company in 2011.", "source": ["https://s25.q4cdn.com/322814910/files/doc_downloads/lumwana/Barrick_Lumwana_TechnicalReport_20241231.pdf", "https://sec.gov/Archives/edgar/data/756894/000119312511207557/dex991.htm"], "past": true},
+{"from": "barrick", "to": "jabal-sayid", "deals": "lumwana", "text": "Barrick got the project with Equinox Minerals in 2011 and has owned half since December 2014.", "source": ["https://www.sec.gov/Archives/edgar/data/0000756894/000119312515109743/d896700dex994.htm", "https://s25.q4cdn.com/322814910/files/doc_financial/quarterly_results/2026/q3/Barrick_Q3_2026_MD-A.pdf"]},
+{"from": "maaden", "to": "jabal-sayid", "deals": "lumwana", "text": "Ma’aden has owned half since December 2014.", "source": ["https://www.sec.gov/Archives/edgar/data/0000756894/000119312515109743/d896700dex994.htm"]},
+{"from": "equinox-minerals", "to": "jabal-sayid", "deals": "lumwana", "text": "Equinox Minerals owned the project until Barrick bought the company in 2011.", "source": ["https://sec.gov/Archives/edgar/data/756894/000119312511207557/dex991.htm"], "past": true},
+{"from": "barrick", "to": "equinox-minerals", "deals": "lumwana", "text": "June and July 2011: Barrick bought the whole company for US$7.48B in cash, C$8.15 a share. This is not Equinox Gold, which owns Greenstone.", "source": ["https://sec.gov/Archives/edgar/data/756894/000119312511207557/dex991.htm", "https://www.globenewswire.com/news-release/2011/04/25/1387813/0/en/Barrick-Announces-Agreement-to-Acquire-Equinox.html"]},
+{"from": "minmetals", "to": "equinox-minerals", "deals": "lumwana", "text": "April 2011: Minmetals Resources proposed C$7.00 a share in cash, about C$6.3B. It withdrew when Barrick offered more, so no money changed hands.", "source": ["https://prnewswire.com/news-releases/minmetals-resources-limited-mmr-announces-intention-to-make-an-all-cash-takeover-offer-for-equinox-minerals-limited-equinox-119152914.html", "https://www.mmg.com/wp-content/uploads/attachments/20110426130205001194277_en.pdf"]},
+{"from": "maaden", "to": "barrick", "deals": "lumwana", "text": "Dec 2014: Ma’aden paid Barrick US$216M in cash for half of Jabal Sayid.", "source": ["https://www.sec.gov/Archives/edgar/data/0000756894/000119312515109743/d896700dex994.htm"]},
+{"from": "equinox-minerals", "to": "lundin-mining", "deals": "lumwana", "text": "2011: Equinox Minerals bid C$4.8B for Lundin Mining, then dropped the bid when it accepted Barrick’s offer.", "source": ["https://news.metal.com/newscontent/100017691/Equinox-Withdraws-Lumwana-Zambia-Copper-Mine-Lifespan-Estimate", "https://www.globenewswire.com/news-release/2011/04/25/1387813/0/en/Barrick-Announces-Agreement-to-Acquire-Equinox.html"]}
 ]
 }
