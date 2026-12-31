@@ -293,6 +293,130 @@
                   "url": "https://zh.wikisource.org/wiki/%E5%87%BA%E5%B8%AB%E8%A1%A8"
                 }
               ]
+            },
+            {
+              "id": "al-mutanabbi-my-heart-burns",
+              "name": "My Heart Burns",
+              "by": "Al-Mutanabbi",
+              "year": "10th century",
+              "kind": "poem",
+              "lang": "en",
+              "text": [
+                "My heart burns for one whose heart is cold;\nfor him my body and my fortunes ail.\nWhy hide a love that has worn me thin\nwhile nations claim to love Sayf al-Dawla?\nIf love of his bright face is what unites us,\nlet us share his favour as we love.",
+                "I have come to him with the swords sheathed;\nI have seen him when the swords were blood.\nHe was the finest of all God's creatures,\nand the finest thing in him was his character.",
+                "The enemy you sought fled: a victory,\nregret folded in it, blessings in the regret.\nDread of you stood in for you; awe of you\ndid what the bravest men cannot do.\nYou bound yourself, though none asked it,\nto let no land or mountain hide them.\nEach time an army turns from you and runs,\nmust ambition drive you down its tracks?\nYours is to rout them in every battle;\nno shame is yours if they run.\nDo you find no victory sweet but one\nwhere white blades and long hair clasp hands?",
+                "Most just of men, except in how you treat me:\nyou are the quarrel, my opponent, my judge.\nMay your true-seeing eyes be spared\nfrom taking swelling for good flesh.\nWhat good are a man's eyes in this world\nif light and darkness look the same to him?",
+                "All who are gathered in our hall will learn\nthat I am the best who ever walked on foot.\nI am the one whose art the blind have seen,\nwhose words have made the deaf hear.\nI sleep my fill, careless of my straying verses,\nwhile the world lies awake, disputing them.",
+                "My laughter led many a fool on in his folly\ntill a tearing hand reached him, and a mouth.\nWhen you see the lion's fangs laid bare,\ndo not suppose the lion is smiling.\nOne man's whole care was my life; I took his\non a swift horse whose back was sanctuary.\nHind legs like one leg, forelegs like one,\nhe did whatever hand and heel asked.\nWith a keen blade I went between two armies\nand struck while the waves of death crashed.",
+                "The horse, the night and the desert know me,\nand the sword, the spear, the paper and the pen.\nAlone in the wastes I kept with wild beasts\ntill the very hills and crags wondered.",
+                "You whom it is so hard for us to leave:\nafter you, whatever we find is nothing.\nHow well we would have earned your honour\nif you felt for us as we feel for you.\nIf what our envier said has pleased you,\nno wound that contents you can hurt.\nWe have known each other, if you honour that;\namong the wise, to have known is a bond.",
+                "How long you search for a fault in me, and fail!\nGod hates what you do, and so does honour.\nHow far my name is from blemish and decline!\nI am the Pleiades; they are grey hair and age.\nIf only the cloud that hurls me its thunder\nsent it to those who get its gentle rain!",
+                "Parting asks of me stage after stage\ntoo long for even the swiftest camels.\nIf they leave Dumayr behind on our right,\nthose I bid farewell will come to regret it.\nWhen you leave a people who had the power\nto keep you from going, it is they who have left.",
+                "The worst of lands is a place without a friend;\nthe worst a man can earn is what shames him;\nand the worst my hand ever caught is a catch\nshared alike by grey falcons and vultures.\nIn what speech do riff-raff recite to you,\npassing for poets, neither Arab nor foreign?",
+                "This is a reproach to you, yet it is love;\nit is set with pearls, yet they are words."
+              ],
+              "note": "Known in Arabic by its opening, Wa harra qalbahu. Al-Mutanabbi (915–965) spent about nine years at Aleppo as the poet of its emir, Sayf al-Dawla, whose title means Sword of the State. Rivals at court turned the emir against him, and this is his public reproach: part praise, part complaint, part boast, ending in a threat to leave. He did leave, for Egypt. The swelling taken for good flesh is a jab at the lesser poets the emir favoured. The horse whose back is sanctuary keeps its rider safe. Dumayr is a place on the road from Aleppo towards Egypt: once it is behind him, he has really gone.",
+              "variants": "The two Arabic texts compared here both have 38 couplets and differ only in small words. The English was translated for this app from the Arabic, one line for each half-line; the stanza breaks are added.",
+              "sources": [
+                {
+                  "name": "Arabic text: Wikisource",
+                  "url": "https://ar.wikisource.org/wiki/%D9%88%D8%A7_%D8%AD%D8%B1_%D9%82%D9%84%D8%A8%D8%A7%D9%87_%D9%85%D9%85%D9%86_%D9%82%D9%84%D8%A8%D9%87_%D8%B4%D8%A8%D9%85"
+                },
+                {
+                  "name": "Second Arabic text: Mawdoo3",
+                  "url": "https://mawdoo3.com/%D8%B4%D8%B1%D8%AD_%D9%82%D8%B5%D9%8A%D8%AF%D8%A9%3A_%D9%88%D8%A7%D8%AD%D8%B1_%D9%82%D9%84%D8%A8%D8%A7%D9%87"
+                },
+                {
+                  "name": "Occasion of the poem (Arabic): Sotor",
+                  "url": "https://sotor.com/%D8%AA%D8%AD%D9%84%D9%8A%D9%84-%D9%82%D8%B5%D9%8A%D8%AF%D8%A9-%D8%A7%D9%84%D9%85%D8%AA%D9%86%D8%A8%D9%8A-%D9%88%D8%A7%D8%AD%D8%B1-%D9%82%D9%84%D8%A8%D8%A7%D9%87/"
+                },
+                {
+                  "name": "Background: Al-Mutanabbi, Wikipedia",
+                  "url": "https://en.wikipedia.org/wiki/Al-Mutanabbi"
+                }
+              ]
+            },
+            {
+              "id": "al-mutanabbi-al-hadath",
+              "name": "Ode on the Reconquest of al-Hadath",
+              "by": "Al-Mutanabbi",
+              "year": "954",
+              "kind": "poem",
+              "lang": "en",
+              "text": [
+                "Resolve comes in the measure of the resolute,\nand noble deeds in the measure of the noble.\nSmall deeds look great in the eyes of the small;\ngreat deeds look small in the eyes of the great.",
+                "Sayf al-Dawla loads his army with his ambition,\nwhich vast hosts have failed to carry.\nHe asks of men what he finds in himself,\nand that is more than lions lay claim to.\nThe longest-lived of birds would die for his swords:\nthe desert's vultures, the young and the old.\nMade without talons, they would be no worse off,\nsince his blades were made, and their hilts.",
+                "Does al-Hadath the Red know its own colour?\nWhich of its two pourers was the clouds?\nBright clouds watered it before he came;\nwhen he drew near, skulls watered it.\nHe built it high while spear beat on spear\nand the waves of death crashed around it.\nA kind of madness was on it; by morning\nthe bodies of the slain hung on it for charms.",
+                "Time drove it off like prey; you brought it back\nto the faith by the spear, and Time was humbled.\nWhat you take from the Nights is gone for good;\nwhat they take from you they must repay.\nWhen your intent is a verb still in the future,\nit is past before a \"not\" can reach it.",
+                "How can Byzantines and Rus hope to raze it\nwhen spear-thrusts are its footings and pillars?\nThey took it to trial, the Fates for judges:\nno wronged one died, no wrongdoer lived.",
+                "They came at you trailing iron, as though\nthey rode by night on legless horses.\nThey flashed, and none could tell sword from man:\ntheir clothes and turbans were the same stuff.\nAn army treading the earth's east and west,\nits rumble in the ears of Orion.\nEvery tongue and nation gathered in it;\nonly interpreters could make them understood.\nWhat an hour, whose fire melted the dross!\nNothing was left but keen blades and lions.\nWhat could not cut mail and spears was broken;\nthe horsemen who would not clash fled.",
+                "You stood, when no one standing could doubt death,\nas if in Death's eyelid while he slept.\nThe champions passed you, wounded and in rout,\nand your face was shining, your mouth smiling.\nYou went past the measure of courage and reason,\ntill some said you know the unseen.",
+                "You pressed their two wings hard against the heart;\nsmall feathers died under it, and great,\nwith a blow that met skulls, victory absent,\nand reached throats, victory arriving.\nYou scorned the spears and threw them down,\ntill sword seemed to be cursing spear.\nWhoever seeks a great conquest,\nits keys are the light, white, cutting swords.",
+                "You scattered them over all al-Uhaydib\nas coins are scattered over a bride.\nYour horses trampled the nests on the peaks,\nand food lay thick about the nests.\nThe eagles' chicks thought you brought their mothers;\nit was your strong, purebred mares.\nWhen they slipped, you walked them on their bellies,\nas speckled snakes slide over the ground.",
+                "Must this Domesticus advance every day,\nhis nape blaming his face for coming on?\nMust he taste the lion to know his smell,\nwhen even cattle know the smell?\nThe Emir's crushing charges have taken\nhis son, his in-law and his in-law's son.\nHe fled the blades thanking his friends,\nwhose heads and wrists had kept them busy.\nHe understands the swords' voice among them,\nthough swords speak a foreign tongue.\nHe is glad of what you took, and no fool:\nwho escapes you plundered has won plunder.",
+                "You are no king who defeats his equal;\nyou are the One God's faith, routing the many.\nHe honours all Adnan, not Rabi'a alone;\nthe world boasts of him, not just the border forts.",
+                "Praise is yours for pearls whose words are mine:\nyou are the giver, and I string them.\nYour gifts gallop with me into battle;\nI am not blamed, and you have no regrets,\non every horse that flies to it on its feet\nwhen the war cries fall on its ears.",
+                "O sword that is never sheathed,\nthat none can doubt or be shielded from:\njoy to the skull-blows, to glory, to the heights,\nto all who hope in you, to Islam: you are safe!\nWhy should the Merciful not guard your edges,\nwhen by you he forever splits enemy skulls?"
+              ],
+              "note": "Known in Arabic by its opening, Ala qadri ahli al-azm. In 954 Sayf al-Dawla, emir of Aleppo, beat a Byzantine army at the frontier fortress of al-Hadath, which the Byzantines had levelled a few years before, and rebuilt it. One old account says the poem was recited there the same day. The Domesticus is the Byzantine commander, Bardas Phocas. The fort is red with blood, and the dead hang on it like charms worn against madness. The vultures would die for the emir’s swords because the swords feed them. The verb is a grammar joke: he acts before anyone can say no. The wings and heart are parts of the enemy army. Al-Uhaydib is a mountain. Adnan stands for the northern Arabs, and Rabi‘a is the emir’s own branch of them.",
+              "variants": "Both Arabic texts have 46 couplets. The Wikisource copy has slips in couplets 12 and 16, so the second text is followed there. In couplet 21 one has “horsemen” and the other “champions”. The English was translated for this app from the Arabic, one line for each half-line; the stanza breaks are added.",
+              "sources": [
+                {
+                  "name": "Arabic text: Wikisource",
+                  "url": "https://ar.wikisource.org/wiki/%D8%B9%D9%84%D9%89_%D9%82%D8%AF%D8%B1_%D8%A3%D9%87%D9%84_%D8%A7%D9%84%D8%B9%D8%B2%D9%85_%D8%AA%D8%A3%D8%AA%D9%8A_%D8%A7%D9%84%D8%B9%D8%B2%D8%A7%D8%A6%D9%85"
+                },
+                {
+                  "name": "Second Arabic text: Mawdoo3",
+                  "url": "https://mawdoo3.com/%D8%B4%D8%B1%D8%AD_%D9%82%D8%B5%D9%8A%D8%AF%D8%A9%3A_%D8%B9%D9%84%D9%89_%D9%82%D8%AF%D8%B1_%D8%A3%D9%87%D9%84_%D8%A7%D9%84%D8%B9%D8%B2%D9%85"
+                },
+                {
+                  "name": "History: Encyclopedia.com",
+                  "url": "https://encyclopedia.com/arts/culture-magazines/ode-reconquest-al-hadath"
+                },
+                {
+                  "name": "Line notes (Arabic): Aldiwan",
+                  "url": "https://www.aldiwan.net/poem10524.html"
+                }
+              ]
+            },
+            {
+              "id": "al-mutanabbi-eid",
+              "name": "Eid, in What State Have You Come Back?",
+              "by": "Al-Mutanabbi",
+              "year": "c. 962",
+              "kind": "poem",
+              "lang": "en",
+              "text": [
+                "Eid, in what state have you come back, Eid?\nWith what is past, or with something new?\nAs for those I love, the desert lies between us;\nI wish deserts on deserts lay between us two.",
+                "But for ambition I would not cross all this\non a hard, lean camel or a long-necked mare,\nand sweeter than my sword to hold in my arms\nwould be slender girls with a gleam like its own.\nTime has left nothing of my heart or my liver\nfor an eye or a throat to enslave.",
+                "My two cupbearers, is that wine in your cups,\nor is it care and sleeplessness in your cups?\nAm I a rock? Why does nothing move me,\nnot this wine and not these songs?\nWhen I want the dark-red wine, clear, I find it,\nand the one my soul loves is missing.",
+                "What the world has dealt me! And strangest,\nI am envied for the very thing I lament.\nNo rich man's hand or steward rests like mine:\nI am wealthy, and my wealth is promises.",
+                "I have lodged with liars whose guest\nis kept from his supper and kept from leaving.\nOther men are generous with their hands; these\nwith their tongues. Perish they and their gifts!\nDeath takes no soul from among them\nwithout a stick in his hand, for the stench,\neach one slack at the belly's string, and burst,\ncounted neither with men nor with women.",
+                "Whenever a wicked slave murders his master\nor betrays him, must Egypt smooth his way?\nThe eunuch is imam of the runaways there;\nthe free man is enslaved, the slave worshipped.\nEgypt's watchmen slept through its foxes,\nwhich are gorged, and the grapes never run out.",
+                "The slave is no brother to a good free man,\nthough he were born in a free man's clothes.\nBuy no slave without a stick to go with him;\nslaves are filthy and bring ill luck.\nI never thought I would live to see a time\nwhen a slave wrongs me and is praised for it,\nnor imagined that real men had vanished\nand this Father of Whiteness existed,\nand that this black man with the pierced lip\nwould be obeyed by these cowardly hirelings.",
+                "Hungry, he eats my food and holds me here\nso men will say: how great, how sought after!\nA man whom a pregnant slave-girl manages\nis wronged, hot-eyed, sick at heart.\nWhat a pass! And what a man, to accept it!\nFor this the long-necked Mahri camels were made.\nAt such times death is sweet to its drinker;\nin humiliation, death is sugared wine.",
+                "Who ever taught the gelded black man a noble act?\nHis white people, or his kingly forefathers?\nOr his ear, bleeding in the slave-dealer's hand?\nOr his price, refused at two coppers?\nOf all base men little Kafur is most excused\nfor his baseness, and some excuses are rebukes:\nfor if white stallions are incapable\nof a handsome deed, what of black eunuchs?"
+              ],
+              "note": "The second half is racist abuse, translated as it stands. Its target is Kafur, the Black eunuch and former slave who had risen to rule Egypt. Known in Arabic by its opening, Eidun bi-ayyati hal. After leaving Aleppo, al-Mutanabbi praised Kafur in the hope of being made a governor. The post never came. He is said to have written this on the Day of Arafah, the eve of Eid al-Adha, in the Islamic year 350 (January 962), a day before he slipped out of Egypt, though some accounts put his departure around 960. “Father of Whiteness” is a sneer at Kafur’s colour. The foxes are those who plunder Egypt while its guardians sleep. Mahri camels were prized for speed: they are his way out.",
+              "variants": "The Wikisource copy has 29 couplets. The second text has 30, adding the one about the pregnant slave-girl, which is included here. It also has “a dog wrongs me” where Wikisource has “a slave wrongs me”, “weep over” for “lament”, and “to lie with” for “to hold in my arms”. The English was translated for this app from the Arabic, one line for each half-line; the stanza breaks are added.",
+              "sources": [
+                {
+                  "name": "Arabic text: Wikisource",
+                  "url": "https://ar.wikisource.org/wiki/%D8%B9%D9%8A%D8%AF_%D8%A8%D8%A3%D9%8A%D8%A9_%D8%AD%D8%A7%D9%84_%D8%B9%D8%AF%D8%AA_%D9%8A%D8%A7_%D8%B9%D9%8A%D8%AF"
+                },
+                {
+                  "name": "Second Arabic text: Mawdoo3",
+                  "url": "https://mawdoo3.com/%D8%B4%D8%B1%D8%AD_%D9%82%D8%B5%D9%8A%D8%AF%D8%A9_%D8%A7%D9%84%D9%85%D8%AA%D9%86%D8%A8%D9%8A%3A_%D8%B9%D9%8A%D8%AF_%D8%A8%D8%A3%D9%8A%D8%A9_%D8%AD%D8%A7%D9%84_%D8%B9%D8%AF%D8%AA_%D9%8A%D8%A7_%D8%B9%D9%8A%D8%AF"
+                },
+                {
+                  "name": "Occasion of the poem (Arabic): Sabq",
+                  "url": "https://sabq.org/article/%D8%A8%D8%A3%D9%8A%D9%91%D8%A9-%D8%AD%D8%A7%D9%84-%D8%B9%D8%AF%D8%AA-%D9%8A%D8%A7-%D8%B9%D9%8A%D8%AF-%D9%86%D8%B1%D8%AF%D8%AF%D9%87%D8%A7-%D9%83%D9%84-%D8%B9%D8%A7%D9%85-%D9%84%D9%83%D9%86-%D9%82%D8%B5%D8%AA%D9%87%D8%A7-%D8%A7%D9%84%D8%AD%D9%82%D9%8A%D9%82%D9%8A%D8%A9-%D9%84%D8%A7-%D9%8A%D8%B9%D8%B1%D9%81%D9%87%D8%A7-%D9%83%D8%AB%D9%8A%D8%B1%D9%88%D9%86"
+                },
+                {
+                  "name": "Background: Al-Mutanabbi, Wikipedia",
+                  "url": "https://en.wikipedia.org/wiki/Al-Mutanabbi"
+                }
+              ]
             }
           ]
         },
