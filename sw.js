@@ -1,6 +1,6 @@
 // Newest version when online, last saved version when offline or slow.
-const C = 'mining-deals-v10';
-const FILES = ['./', 'deals.json', 'cards.json', 'map.js', 'other.js', 'other.json', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png'];
+const C = 'mining-deals-v11';
+const FILES = ['./', 'deals.json', 'cards.json', 'map.js', 'other.js', 'other.json', 'quiz.js', 'quiz.json', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('mining-deals-') && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));

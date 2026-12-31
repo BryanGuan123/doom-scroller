@@ -6,4 +6,5 @@ A scrollable feed of mining deals that installs to a phone's Home Screen. Plain 
 - `cards.json` holds the written story cards for the shuffled feed. Deals without story cards show their dated events instead.
 - `map.js` draws the map from `deals.json`.
 - `other.json` holds the Other tab: doors that open onto more doors or something to read. `other.js` draws it.
+- `quiz.json` holds the Quiz tab’s questions, and its `about` line explains the format. `quiz.js` asks them and decides when each one returns. A deal with no questions is quizzed from its timeline.
 - `index.html` is the app and holds the light and dark colours (top of the first style block) and the Settings tab, `sw.js` makes it work offline, `manifest.webmanifest` and the icons make it installable.
