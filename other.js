@@ -1,5 +1,5 @@
 // The Other tab. Draws whatever tree other.json holds: doors open onto more doors, or onto something to read.
-const FIELDS = ['#6b2d3c', '#22505c', '#5a4a1f', '#403a6b', '#7a3f1d', '#2f4d33'];
+const FIELDS = ['#c2385f', '#1787a3', '#d9a21b', '#5b4fc9', '#d9641e', '#349152'];
 export function initOther({esc}) {
   const box = document.getElementById('other'); let tree = null;
   const find = (id, items = tree.items, path = []) => { for (const x of items) { if (x.id === id) return [...path, x]; const p = x.items && find(id, x.items, [...path, x]); if (p) return p; } return null; };
@@ -7,8 +7,8 @@ export function initOther({esc}) {
   const label = x => x.items ? (n => n ? `${n} to read` : 'Nothing here yet')(pieces(x)) : [x.by, x.year].filter(Boolean).join(', ');
   const paragraphs = (text, lines) => text.map(s => `<p>${lines ? s.split('\n').map(l => `<span>${esc(l) || '&nbsp;'}</span>`).join('') : esc(s)}</p>`).join('');
   const safeLink = url => { try { const u = new URL(url); return u.protocol === 'https:' ? u.href : null; } catch { return null; } };
-  const folded = (title, text, lines = false) => text?.length ? `<details style="margin:24px 0;border-top:1px solid #cfc6b8;border-bottom:1px solid #cfc6b8"><summary style="min-height:44px;padding:11px 0;cursor:pointer;font:700 17px/1.4 Archivo,Arial,sans-serif">${esc(title)}</summary>${paragraphs(text, lines)}</details>` : '';
-  const linkedText = x => { const u = safeLink(x.sources?.[0]?.url); return u ? `<p><a href="${esc(u)}" target="_blank" rel="noopener noreferrer" style="font-weight:600;display:inline-flex;align-items:center;min-height:44px">Read the original Chinese text</a></p><p style="font-size:15px;color:#5c564d">The original is linked rather than reproduced here.</p>` : ''; };
+  const folded = (title, text, lines = false) => text?.length ? `<details style="margin:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><summary style="min-height:44px;padding:11px 0;cursor:pointer;font:700 17px/1.4 Archivo,Arial,sans-serif">${esc(title)}</summary>${paragraphs(text, lines)}</details>` : '';
+  const linkedText = x => { const u = safeLink(x.sources?.[0]?.url); return u ? `<p><a href="${esc(u)}" target="_blank" rel="noopener noreferrer" style="font-weight:600;display:inline-flex;align-items:center;min-height:44px">Read the original Chinese text</a></p><p style="font-size:15px;color:var(--soft)">The original is linked rather than reproduced here.</p>` : ''; };
   // A poem whose translation matches it line for line is shown side by side; anything else keeps the fold-out translation.
   const lines = s => s.split('\n');
   const paired = x => x.kind === 'poem' && x.text?.length && x.translation?.length === x.text.length && x.text.every((s, i) => lines(s).length === lines(x.translation[i]).length);
@@ -30,7 +30,7 @@ export function initOther({esc}) {
     if (!tree) { try { const r = await fetch('other.json'); if (!r.ok) throw 0; tree = await r.json(); } catch { box.innerHTML = '<p class="none">This page didn’t load. Check your connection and try again.</p>'; return {name: 'Other'}; } }
     const path = (id && find(id)) || [], x = path.at(-1), up = path.at(-2);
     if (x?.text) box.innerHTML = `<article class="read ${x.kind === 'poem' ? 'poem' : ''}"><h2>${esc(x.name)}</h2><p class="by">${esc(label(x))}</p>${x.externalText ? linkedText(x) : paired(x) ? sideBySide(x) : under(x) ? stacked(x) : `<div lang="${esc(x.lang || 'en')}">${paragraphs(x.text, x.kind === 'poem')}</div>`}${extras(x)}</article>`;
-    else { const items = x ? x.items : tree.items; box.innerHTML = items.length ? `<nav class="doors" aria-label="${esc(x?.name || 'Other')}">${items.map((y, i) => `<a href="#other-${esc(y.id)}" style="background:${FIELDS[(i + path.length) % FIELDS.length]}"><b>${esc(y.name)}</b><span>${esc(label(y))}</span></a>`).join('')}</nav>` : '<p class="none">Nothing here yet.</p>'; }
+    else { const items = x ? x.items : tree.items; box.innerHTML = items.length ? `<nav class="doors" aria-label="${esc(x?.name || 'Other')}">${items.map((y, i) => `<a href="#other-${esc(y.id)}" style="--o:${FIELDS[(i + path.length) % FIELDS.length]}"><b>${esc(y.name)}</b><span>${esc(label(y))}</span></a>`).join('')}</nav>` : '<p class="none">Nothing here yet.</p>'; }
     box.scrollTop = 0;
     return {name: x?.name || 'Other', back: x && (up ? '#other-' + up.id : '#other'), backName: up?.name || 'Other'};
   };

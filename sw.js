@@ -1,5 +1,5 @@
 // Newest version when online, last saved version when offline or slow.
-const C = 'mining-deals-v9';
+const C = 'mining-deals-v10';
 const FILES = ['./', 'deals.json', 'cards.json', 'map.js', 'other.js', 'other.json', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(

@@ -4,7 +4,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<meta name="theme-color" content="#16130f">
+<meta name="theme-color" content="#fbfaf8">
+<script>
+// Light unless the Settings switch says dark. Runs before anything is drawn, so the wrong colours never flash.
+function setTheme(dark){document.documentElement.dataset.theme=dark?'dark':'light';document.querySelector('meta[name=theme-color]').content=dark?'#16130f':'#fbfaf8'}
+try{setTheme(localStorage.getItem('theme')==='dark')}catch{setTheme(false)}
+</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mining deals">
@@ -12,11 +17,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Literata:opsz,wght@7..72,400..700&display=swap">
 <style>
-/* One mineral colour per mine, edge to edge; the drill core is the picture: newest rock on top. Fixed palette in both themes. */
+/* One mineral colour per mine (--o), as a pale tint under dark text, or a deep shade under light text in dark mode. The drill core is the picture: newest rock on top. */
+:root{color-scheme:light;--bg:#fbfaf8;--ink:#1c1a17;--soft:#5c564d;--line:#d9d3c8;--ctl:#fff;--edge:#8a8174;--base:#fff;--mix:17%;
+--f0:#f0e8f8;--f1:#fbeedd;--f2:#eaf3dd;--f3:#e0eff7}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16130f;--ink:#f6f2ea;--soft:#b8ae9f;--line:#4a433a;--ctl:#2a251e;--edge:#6b6256;--base:#16130f;--mix:30%;
+--f0:#33243f;--f1:#432c10;--f2:#273318;--f3:#143041}
+.card,.doors a{background:color-mix(in srgb,var(--o,var(--bg)) var(--mix),var(--base));color:var(--ink)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 @supports(height:100dvh){html,body{height:100dvh}}
-body{margin:0;color-scheme:dark;background:#16130f;color:#fff;font:16px/1.5 Archivo,"Arial Narrow",Arial,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Arial Narrow",Arial,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
 a,button,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:2px}
 /* Installed iPhone apps can report a short dvh, which leaves a gap under the tabs: use the full screen there. */
@@ -25,18 +35,20 @@ a,button,select{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{min-height:calc(52px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px;padding:calc(4px + env(safe-area-inset-top,0px)) max(16px,3vw) 4px;background:#16130f}
+header{min-height:calc(52px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px;padding:calc(4px + env(safe-area-inset-top,0px)) max(16px,3vw) 4px;background:var(--bg)}
+/* The installed iPhone app draws a white clock and battery over the page, so the strip behind them stays dark. */
+header::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#16130f}
 h1{margin:0;font-size:18px;font-weight:800;font-stretch:85%;white-space:nowrap}
-header select{margin-left:auto;height:44px;max-width:52vw;padding:0 12px;border:1px solid #6b6256;border-radius:6px;background:#2a251e;font-size:16px;text-overflow:ellipsis}
+header select{margin-left:auto;height:44px;max-width:52vw;padding:0 12px;border:1px solid var(--edge);border-radius:6px;background:var(--ctl);font-size:16px;text-overflow:ellipsis}
 #back{display:inline-flex;align-items:center;height:44px;padding:0 14px 0 0;font-weight:700;text-decoration:none;white-space:nowrap}
-#count{font-size:14px;color:#cfc6b8;white-space:nowrap}
+#count{font-size:14px;color:var(--soft);white-space:nowrap}
 @media(max-width:480px){#count{display:none}}
 </style>
 <header><h1 id="name">Mining deals</h1><a id="back" href="#" hidden>‹ All deals</a><select id="view" aria-label="What to read"><option value="">All deals, shuffled</option></select><select id="item" aria-label="Show on the map" hidden></select><span id="count" role="status"></span></header>
 <style>
 main{position:relative}
 .feed{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;outline-offset:-4px}
-.card{position:relative;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:var(--f);color:var(--i);display:grid;grid-template-columns:minmax(0,1fr) clamp(56px,24vw - 30px,290px);gap:clamp(16px,5vw,72px);padding-left:max(20px,calc((100% - 1160px)/2),5vw);padding-right:max(16px,calc((100% - 1160px)/2),5vw)}
+.card{position:relative;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,1fr) clamp(56px,24vw - 30px,290px);gap:clamp(16px,5vw,72px);padding-left:max(20px,calc((100% - 1160px)/2),5vw);padding-right:max(16px,calc((100% - 1160px)/2),5vw)}
 .txt{display:flex;flex-direction:column;padding:clamp(20px,5vh,56px) 0 clamp(16px,3vh,40px)}
 .card h2{margin:0;font-size:clamp(34px,7vw,52px);line-height:1;font-weight:850;font-stretch:72%}
 .date{margin:6px 0 0;font-size:18px;font-weight:600}
@@ -58,10 +70,10 @@ main{position:relative}
 .about{margin:0 0 12px;font-size:15px;max-width:36em}
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:15px}
 .act a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
-.act .go{padding:0 18px;border-radius:6px;background:var(--i);color:var(--f);font-weight:700;text-decoration:none}
+.act .go{padding:0 18px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
 .core{position:relative}
 .core svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.end{align-content:center;grid-template-columns:minmax(0,1fr);--f:#16130f;--i:#fff}
+.end{align-content:center;grid-template-columns:minmax(0,1fr);background:var(--bg)}
 .end p{max-width:32em;font-size:20px}
 #msg{padding:40px 20px;font-size:18px}
 </style>
@@ -70,31 +82,31 @@ main{position:relative}
 <style>
 #mapv{position:absolute;inset:0;display:grid;grid-template:auto minmax(0,1fr) fit-content(34%)/minmax(0,1fr)}
 #kinds{display:flex;gap:5px;overflow-x:auto;padding:0 max(12px,3vw) 6px;scrollbar-width:none}
-#kinds button{flex:1 0 auto;min-height:38px;padding:0 6px;border:1px solid #6b6256;border-radius:6px;background:none;font-size:14px;font-weight:600;cursor:pointer}
-#kinds button[aria-pressed=true]{background:#fff;color:#16130f;border-color:#fff}
+#kinds button{flex:1 0 auto;min-height:38px;padding:0 6px;border:1px solid var(--edge);border-radius:6px;background:none;font-size:14px;font-weight:600;cursor:pointer}
+#kinds button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .mapw{position:relative}
-#mapbox{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;background:#17405a;touch-action:pan-x pan-y}
+#mapbox{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;background:var(--f3);touch-action:pan-x pan-y}
 #map{display:block;user-select:none;-webkit-user-select:none}
 #map text{font:600 12px Archivo,Arial,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-#map .floor{font-size:14px;text-anchor:start;fill:#fff}
-.f0{fill:#48305f}.f1{fill:#663f12}.f2{fill:#34451f}.f3{fill:#17405a}
+#map .floor{font-size:14px;text-anchor:start;fill:var(--ink)}
+.f0{fill:var(--f0)}.f1{fill:var(--f1)}.f2{fill:var(--f2)}.f3{fill:var(--f3)}
 .b0{fill:#cfaef0}.b1{fill:#f5bd7a}.b2{fill:#b5d488}.b3{fill:#7fc1e0}
 .bub{cursor:pointer;outline:none}.bub text{fill:#16130f}
-.bub.pick circle,.bub:focus-visible circle{stroke:#fff;stroke-width:4}
-.ln line{stroke:#fff;stroke-opacity:.45;stroke-width:1.4}.ln.on line{stroke-opacity:1;stroke-width:2.6}
+.bub.pick circle,.bub:focus-visible circle{stroke:var(--ink);stroke-width:4}
+.ln line{stroke:var(--ink);stroke-opacity:.45;stroke-width:1.4}.ln.on line{stroke-opacity:1;stroke-width:2.6}
 .ln line.hit{stroke-opacity:0;stroke-width:20;cursor:pointer}
 #map .dim{opacity:.16}
 .zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}
-.zoom button{width:44px;height:44px;border:0;border-radius:6px;background:#16130fd9;font-size:22px;cursor:pointer}
-#info{overflow-y:auto;overscroll-behavior:contain;padding:10px max(16px,3vw) 10px;background:#16130f;font-size:16px}
+.zoom button{width:44px;height:44px;border:0;border-radius:6px;background:var(--bg);box-shadow:0 0 0 1px var(--edge);font-size:22px;cursor:pointer}
+#info{overflow-y:auto;overscroll-behavior:contain;padding:10px max(16px,3vw) 10px;background:var(--bg);font-size:16px}
 #info h2{margin:0 0 6px;font-size:23px;line-height:1.15;font-weight:850;font-stretch:80%}
 #info h3{margin:16px 0 4px;font-size:18px}
-#info p{margin:2px 0 6px;color:#e6dfd3}
+#info p{margin:2px 0 6px;color:var(--soft)}
 #info ul{list-style:none;margin:0;padding:0}
-#info li{padding:10px 0;border-top:1px solid #4a433a}#info .one li{border:0;padding:0}#info .one b{display:none}
+#info li{padding:10px 0;border-top:1px solid var(--line)}#info .one li{border:0;padding:0}#info .one b{display:none}
 .lk{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin-bottom:8px;font-size:15px}
 .lk a{display:inline-flex;align-items:center;min-height:40px}
-.lk .go{padding:0 14px;border-radius:6px;background:#fff;color:#16130f;font-weight:700;text-decoration:none}
+.lk .go{padding:0 14px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
 @media(min-width:860px){#mapv{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 380px}#kinds{grid-column:1/-1}#kinds button{flex:0 0 auto;padding:0 18px}}
 </style>
 <section id="mapv" aria-label="Deal map" hidden><div id="kinds" role="group" aria-label="Group the map by"></div>
@@ -103,17 +115,17 @@ main{position:relative}
 <style>
 #other{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;font-family:Literata,Georgia,serif}
 .doors{min-height:100%;display:flex;flex-direction:column}
-.doors a{flex:1 0 116px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:20px max(20px,5vw);color:#fff;text-decoration:none}
+.doors a{flex:1 0 116px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:20px max(20px,5vw);text-decoration:none}
 .doors b{font-size:clamp(30px,8vw,46px);line-height:1.1;font-weight:600}
 .doors span,.read .by{font:500 16px/1.4 Archivo,Arial,sans-serif}
 .doors a:focus-visible{outline-offset:-5px}
-.read{min-height:100%;padding:32px max(20px,calc((100% - 34em)/2)) 48px;background:#fbfaf7;color:#1c1a17;font-size:18px;line-height:1.65}
+.read{min-height:100%;padding:32px max(20px,calc((100% - 34em)/2)) 48px;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.65}
 .read h2{margin:0;font-size:clamp(30px,7vw,42px);line-height:1.1;font-weight:600}
-.read .by{margin:8px 0 28px;color:#5c564d}
+.read .by{margin:8px 0 28px;color:var(--soft)}
 .read p{margin:0 0 1.3em}
 .poem span{display:block;padding-left:1.6em;text-indent:-1.6em}
 /* Chinese on the left, English on the right, one row per line: drag sideways to read the English in full. */
-.read .orig{margin:0 0 .5em;font-size:19px;line-height:1.8}.read .en{margin:0 0 1.9em;color:#5c564d;font-size:16px;line-height:1.6}
+.read .orig{margin:0 0 .5em;font-size:19px;line-height:1.8}.read .en{margin:0 0 1.9em;color:var(--soft);font-size:16px;line-height:1.6}
 .pair{margin:0 -20px 8px;padding:0 20px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:0 20px}
 .pair p:first-child span{scroll-snap-align:start}
 .pair::-webkit-scrollbar{display:none}
@@ -121,24 +133,33 @@ main{position:relative}
 .pair p{display:contents}
 .pair span{display:block;padding:0 0 .35em;text-indent:0;white-space:nowrap}
 .pair .gap span{padding-top:24px}
-.pair span+span{color:#5c564d;font-size:15px}
+.pair span+span{color:var(--soft);font-size:15px}
+#settings{position:absolute;inset:0;overflow-y:auto;padding:20px max(20px,calc((100% - 34em)/2))}
+#settings label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 20px;min-height:64px;cursor:pointer}
+#settings b{font-size:18px}
+#settings small{grid-row:2;font-size:15px;color:var(--soft)}
+#settings input{grid-area:1/2/3/3;appearance:none;-webkit-appearance:none;margin:0;width:56px;height:34px;padding:3px;border-radius:17px;background:var(--edge);cursor:pointer}
+#settings input::before{content:"";display:block;width:28px;height:28px;border-radius:50%;background:#fff;transition:transform .15s}
+#settings input:checked{background:#a87a00}#settings input:checked::before{transform:translateX(22px)}
+#settings input:focus-visible{outline-color:var(--ink)}
 .none{padding:32px 20px;font:500 18px/1.5 Archivo,Arial,sans-serif}
 </style>
-<section id="other" aria-label="Other" hidden></section></main>
+<section id="other" aria-label="Other" hidden></section>
+<section id="settings" aria-label="Settings" hidden><label><b>Dark mode</b><small>Light text on dark backgrounds</small><input id="dark" type="checkbox" role="switch"></label></section></main>
 <style>
-#tabs{display:grid;grid-template-columns:1fr 1fr 1fr;background:#16130f;border-top:1px solid #4a433a;padding-bottom:max(0px,calc(env(safe-area-inset-bottom,0px) - 20px))}
-#tabs a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-weight:700;color:#b8ae9f;text-decoration:none}
-#tabs a[aria-current=page]{color:#fff;box-shadow:inset 0 3px #e8b21c}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:max(0px,calc(env(safe-area-inset-bottom,0px) - 20px))}
+#tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;padding-top:4px;font-size:13px;line-height:1.3;font-weight:700;color:var(--soft);text-decoration:none}
+#tabs a[aria-current=page]{color:var(--ink);box-shadow:inset 0 3px #e8b21c}
 #tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
 </style>
-<nav id="tabs" aria-label="Views"><a id="tfeed" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Feed</a><a id="tmap" href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6L6 17M12 6l6 11"/><circle cx="12" cy="6" r="3" fill="currentColor"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="18" r="3" fill="currentColor"/></svg>Map</a><a id="tother" href="#other"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M2 21h20"/><circle cx="15" cy="12.5" r="1.4" fill="currentColor"/></svg>Other</a></nav>
+<nav id="tabs" aria-label="Views"><a id="tfeed" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Feed</a><a id="tmap" href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6L6 17M12 6l6 11"/><circle cx="12" cy="6" r="3" fill="currentColor"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="18" r="3" fill="currentColor"/></svg>Map</a><a id="tother" href="#other"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M2 21h20"/><circle cx="15" cy="12.5" r="1.4" fill="currentColor"/></svg>Other</a><a id="tset" href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg>Settings</a></nav>
 <script type="module">
 import {initMap} from "./map.js";
 import {initOther} from "./other.js";
 const $=i=>document.getElementById(i), all=$('all'), one=$('one'), view=$('view');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-// field, ink: gold, azurite, cinnabar, malachite, sulphur, amethyst, turquoise, bornite, galena
-const ORE=[['#e8b21c','#1d1503'],['#1c3f9e','#fff'],['#b92c1a','#fff'],['#0b5c49','#fff'],['#efe04c','#1d1a03'],['#56358a','#fff'],['#4cc4bb','#04211f'],['#98275f','#fff'],['#36424d','#fff']];
+// gold, azurite, cinnabar, malachite, sulphur, amethyst, turquoise, bornite, galena
+const ORE=['#e8b21c','#1c3f9e','#b92c1a','#0b5c49','#efe04c','#56358a','#4cc4bb','#98275f','#36424d'];
 let D,P,T={},feed=[],cards=[],seen=new Set();
 try{seen=new Set(JSON.parse(localStorage.getItem('seen')||'[]'))}catch{}
 const plain=s=>s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(_,i,n)=>n||P[i]?.name||i);
@@ -180,9 +201,9 @@ function core(c){
 }
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return ''}};
 function html(c,solo){
-  const [f,i]=ORE[c.di%ORE.length],src=c.source.filter(u=>/^https:\/\//.test(u));
-  if(c.story)return `<article class="card story" data-k="${esc(c.key)}" style="--f:${f};--i:${i}"><div class="txt"><h2>${esc(c.d.name)}</h2><p class="date">${esc(c.story.kind)}</p><h3>${rich(c.story.head)}</h3><ul class="points">${c.story.points.map(p=>`<li>${rich(p)}</li>`).join('')}</ul><div class="act">${solo==='deal'?'':`<a class="go" href="#deal-${esc(c.d.id)}">Full story</a>`}<a href="#map-deal-${esc(c.d.id)}">See on map</a>${src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</div></div><div class="core">${core(c)}</div></article>`;
-  return `<article class="card" data-k="${esc(c.key)}" style="--f:${f};--i:${i}"><div class="txt"><h2>${esc(c.d.name)}</h2>`+
+  const o=ORE[c.di%ORE.length],src=c.source.filter(u=>/^https:\/\//.test(u));
+  if(c.story)return `<article class="card story" data-k="${esc(c.key)}" style="--o:${o}"><div class="txt"><h2>${esc(c.d.name)}</h2><p class="date">${esc(c.story.kind)}</p><h3>${rich(c.story.head)}</h3><ul class="points">${c.story.points.map(p=>`<li>${rich(p)}</li>`).join('')}</ul><div class="act">${solo==='deal'?'':`<a class="go" href="#deal-${esc(c.d.id)}">Full story</a>`}<a href="#map-deal-${esc(c.d.id)}">See on map</a>${src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</div></div><div class="core">${core(c)}</div></article>`;
+  return `<article class="card" data-k="${esc(c.key)}" style="--o:${o}"><div class="txt"><h2>${esc(c.d.name)}</h2>`+
   (c.holders?`<p class="date">Who has held a stream</p><ul class="holders">${c.holders.map(s=>`<li><strong><a href="#${esc(s.party)}">${esc(P[s.party]?.name||s.party)}</a>${s.held==='now'?', still holds it':', past holder'}</strong>${rich(s.text)}</li>`).join('')}</ul>`
   :`<p class="date">${esc(c.date)}</p><p class="fact${c.body.length>190||c.prev?' long':''}">${c.prev?`<span class="before">Just before: ${rich(c.prev)}</span>`:''}${rich(c.body)}</p>`)+
   `<p class="about">${rich(c.d.intro)}.</p><div class="act">${solo==='deal'?'':`<a class="go" href="#deal-${esc(c.d.id)}">Full story</a>`}<a href="#map-deal-${esc(c.d.id)}">See on map</a>${src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</div></div><div class="core">${core(c)}</div></article>`;
@@ -209,15 +230,16 @@ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){
 const watch=el=>el.querySelectorAll('.card:not([data-w])').forEach(c=>{c.dataset.w=1;io.observe(c)});
 const count=()=>$('count').textContent=`${seen.size} of ${feed.length} read`;
 let pos=0,cur='',inMap=false,openMap,shown=null;
-const openOther=initOther({esc}),TABS=['tfeed','tmap','tother'];
+const openOther=initOther({esc}),TABS=['tfeed','tmap','tother','tset'];
 function route(){
-  const id=decodeURIComponent(location.hash.slice(1)),map=id==='map'||id.startsWith('map-'),oth=id==='other'||id.startsWith('other-'),tab=map?'tmap':oth?'tother':'tfeed';
+  const id=decodeURIComponent(location.hash.slice(1)),map=id==='map'||id.startsWith('map-'),oth=id==='other'||id.startsWith('other-'),set=id==='settings',tab=map?'tmap':oth?'tother':set?'tset':'tfeed';
   if(!inMap&&!cur)pos=all.scrollTop;
-  inMap=map||oth;$('mapv').hidden=$('item').hidden=!map;$('other').hidden=!oth;view.hidden=$('count').hidden=inMap;
+  inMap=map||oth||set;$('settings').hidden=!set;$('mapv').hidden=$('item').hidden=!map;$('other').hidden=!oth;view.hidden=$('count').hidden=inMap;
   for(const t of TABS)t===tab?$(t).setAttribute('aria-current','page'):$(t).removeAttribute('aria-current');
   $(tab).href=location.hash||'#';
   const title=(name,back,label)=>{$('name').textContent=name;$('name').hidden=!!back;$('back').hidden=!back;if(back){$('back').href=back;$('back').textContent='‹ '+label}};
   if(oth){all.hidden=one.hidden=true;const h=location.hash;openOther(id.slice(6)).then(o=>{if(location.hash===h)title(o.name,o.back,o.backName)});return}
+  if(set){all.hidden=one.hidden=true;title('Settings');return}
   title('Mining deals');
   if(map){all.hidden=one.hidden=$('back').hidden=true;$('name').hidden=false;openMap(id.slice(4));return}
   const deal=id.startsWith('deal-')&&D.deals.find(d=>d.id===id.slice(5)),p=!deal&&Object.hasOwn(P,id)&&P[id];
@@ -228,6 +250,8 @@ function route(){
   one.innerHTML=list.map(c=>html(c,deal?'deal':'')).join('')+`<section class="card end"><div><h2>End of ${esc((deal||p).name)}</h2><p>${list.length} cards.</p><div class="act"><a class="go" href="#">Back to all deals</a></div></div></section>`;
   one.scrollTop=0;watch(one);one.focus({preventScroll:true});
 }
+$('dark').checked=document.documentElement.dataset.theme==='dark';
+$('dark').onchange=e=>{setTheme(e.target.checked);try{localStorage.setItem('theme',e.target.checked?'dark':'light')}catch{}};
 view.onchange=()=>location.hash=view.value;
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{

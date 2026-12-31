@@ -6,4 +6,4 @@ A scrollable feed of mining deals that installs to a phone's Home Screen. Plain 
 - `cards.json` holds the written story cards for the shuffled feed. Deals without story cards show their dated events instead.
 - `map.js` draws the map from `deals.json`.
 - `other.json` holds the Other tab: doors that open onto more doors or something to read. `other.js` draws it.
-- `index.html` is the app, `sw.js` makes it work offline, `manifest.webmanifest` and the icons make it installable.
+- `index.html` is the app and holds the light and dark colours (top of the first style block) and the Settings tab, `sw.js` makes it work offline, `manifest.webmanifest` and the icons make it installable.
