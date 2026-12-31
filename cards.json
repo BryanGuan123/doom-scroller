@@ -1,126 +1,562 @@
 {
  "about": "Story cards for the shuffled feed. Every fact comes from the case study in Google Drive, which is the source of truth: correct it there first, then here. Names use [[party-id]] from deals.json. Order: the deal, the mine, why, the terms, the bet, what happened, the result, the lesson.",
  "cards": {
-  "cobre-panama": [
+  "eskay-creek": [
    {
     "kind": "The deal",
-    "head": "[[franco-nevada]] paid US$1.356B for two streams covering the whole mine",
+    "head": "[[orion]] offered [[skeena]] US$750M to rebuild a closed mine",
     "points": [
-     "**2012:** US$1B for a stream on [[first-quantum]]'s 80%, which [[inmet]] owned at the time.",
-     "**2018:** US$356M for a second stream on the other 20%."
+     "**June 2024:** a US$350M loan, a US$200M gold stream, US$100M for new shares and US$100M for cost overruns.",
+     "**December 2024:** [[blackstone]] took on half of [[orion]]'s position.",
+     "**April 2026:** they sold what was left of the stream to [[versamet]] for US$360M, before the mine had produced any gold."
     ],
     "source": [
-     "https://www.sec.gov/Archives/edgar/data/0001456346/000110465912058881/a12-17442_2ex99d1.htm",
-     "https://www.sec.gov/Archives/edgar/data/0001456346/000155837018000174/ex-99d1.htm"
+     "https://www.sec.gov/Archives/edgar/data/1713748/000110465924074606/tm2418169d1_ex99-1.htm",
+     "https://www.newswire.ca/news-releases/orion-mine-finance-announces-financing-transactions-with-skeena-resources-limited-811745299.html",
+     "https://www.sec.gov/Archives/edgar/data/2080073/000110465926039721/tm2611080d1_ex99-1.htm"
     ]
    },
    {
     "kind": "The mine",
-    "head": "Huge, low grade and dependent on its own port and power station",
+    "head": "A rich former mine, being reopened as an open pit",
     "points": [
-     "Open-pit copper porphyry, 120 km west of Panama City, [[panama]].",
-     "**At signing (2012):** 3.18 billion tonnes at 0.38% copper. Construction was just starting.",
-     "**2022, its last full year:** 350,438 tonnes of copper and 139,751 oz of gold, at US$1.56 a pound cash cost.",
-     "It could run for more than 35 years, but the plant, port and 300 MW power station can't move if the contract is lost."
+     "[[eskay-creek]] is in northwest British Columbia, [[canada]]. It ran from 1994 to 2008.",
+     "**At signing (2023 study):** 3.3M oz of gold and 88M oz of silver, at 2.6 and 68.7 grams a tonne. Not yet fully permitted.",
+     "**The plan:** over 300,000 oz of gold a year for five years, at US$684 per gold-equivalent ounce.",
+     "**October 2026:** over 80% built. The budget is US$659M, up from US$560M."
     ],
     "source": [
-     "https://www.mining-technology.com/projects/cobrepanamacoppermin/",
-     "https://www.first-quantum.com/wp-content/uploads/2025/04/Q4-2023-FQM-Management-s-Discussion-Analysis-FINAL.pdf",
-     "https://minedocs.com/31/First-Quantum-AIF-12312025.pdf"
+     "https://www.sec.gov/Archives/edgar/data/2080073/000110465926039721/tm2611080d1_ex99-1.htm",
+     "https://www.globenewswire.com/news-release/2026/03/31/3265497/0/en/skeena-gold-silver-confirms-eskay-creek-reaches-49-completion-provides-project-update-initial-production-remains-on-schedule-for-q2-2027.html",
+     "https://www.sec.gov/Archives/edgar/data/0002080073/000110465926125256/tm2629241d1_ex99-5.htm"
     ]
    },
    {
     "kind": "Why they did it",
-    "head": "One side needed building money, the other wanted decades of metal",
+    "head": "[[skeena]] wanted the money before its final permits",
     "points": [
-     "The mine cost about US$6.3B. The two streams covered about a fifth of that.",
-     "[[franco-nevada]] wanted gold and silver from one large mine without the running costs."
+     "The package funded the whole build early, so [[skeena]] could keep to its schedule.",
+     "[[orion]] wanted a high return for taking the permit and building risk. It then shared that risk with [[blackstone]]."
     ],
     "source": [
-     "https://www.newswire.ca/news-releases/franco-nevada-cobre-panama-update-694265481.html",
-     "https://www.sec.gov/Archives/edgar/data/0001456346/000110465912058881/a12-17442_2ex99d1.htm"
+     "https://www.sec.gov/Archives/edgar/data/1713748/000110465924074606/tm2418169d1_ex99-1.htm",
+     "https://www.newswire.ca/news-releases/orion-mine-finance-announces-financing-transactions-with-skeena-resources-limited-811745299.html"
     ]
    },
    {
     "kind": "The terms",
-    "head": "The ounces follow copper shipped, not gold mined",
+    "head": "A stream on 10.55% of the gold, and a loan at a base rate plus 7.75%",
     "points": [
-     "**First stream, per million lb of copper:** 120 oz of gold, falling to 81 oz after 808,000 oz, and 1,376 oz of silver, rising to 1,776 oz (2012 terms).",
-     "**[[franco-nevada]] pays:** US$418 for gold and US$6.27 for silver in 2018, up 1.5% a year.",
-     "**Second stream:** 30 oz of gold, later 20.25 oz, and 344 oz of silver, later 444 oz. [[franco-nevada]] pays 20% of the market price, later 50%.",
-     "On the first, [[franco-nevada]] keeps almost all of a price rise. On the second, 80%."
+     "**Stream:** US$200M for 10.55% of the gold for the life of the mine. [[orion]] pays 10% of the gold price.",
+     "**Buyback:** [[skeena]] could buy back two-thirds, at a price that gave [[orion]] 18% a year.",
+     "**Loan:** US$350M over 5.75 years. [[skeena]] paid 1% a year to keep it available and never drew it."
     ],
     "source": [
-     "https://www.sec.gov/Archives/edgar/data/0001456346/000110465912058881/a12-17442_2ex99d1.htm",
-     "https://www.sec.gov/Archives/edgar/data/0001456346/000155837018000174/ex-99d1.htm",
-     "https://www.sec.gov/Archives/edgar/data/1456346/000155837019002489/fnv-20181231ex99259d04f.htm"
-    ]
-   },
-   {
-    "kind": "The protections",
-    "head": "They covered the company failing, not the country saying no",
-    "points": [
-     "[[first-quantum]] had to spend US$1B first. Then [[franco-nevada]] paid US$1 for every US$3 it spent.",
-     "Deliveries go up if the mill isn't expanded to 240,000 tonnes a day by year 10.",
-     "The security was a pledge of shares in the local mining company.",
-     "The filings we read show no refund if a government shuts the mine."
-    ],
-    "source": [
-     "https://globenewswire.com/fr/news-release/2015/10/05/1093385/0/en/First-Quantum-Minerals-and-Franco-Nevada-Corporation-Announce-Finalization-of-Terms-of-Precious-Metals-Stream-Agreement.html",
-     "https://www.sec.gov/Archives/edgar/data/0001456346/000110465912058881/a12-17442_2ex99d1.htm",
-     "https://www.sec.gov/Archives/edgar/data/0001456346/000155837018000174/ex-99d1.htm"
+     "https://www.sec.gov/Archives/edgar/data/1713748/000110465924074606/tm2418169d1_ex99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/1713748/000117184326002365/exh_991.htm"
     ]
    },
    {
     "kind": "The bet",
-    "head": "About 13 years of steady output to get US$1B back",
+    "head": "[[versamet]] needs about nine years to earn back US$360M",
     "points": [
-     "At 2012 prices, the first stream would earn about US$75M a year (estimate).",
-     "Court filings against the law behind the mine's contract dated back to 2009, three years before the stream was signed.",
-     "The mine delivered for a little over four years."
+     "It bought 3.52% of [[eskay-creek]]'s gold, which it expects to be over 10,000 oz a year at first.",
+     "It pays 10% of the gold price. At US$4,400 gold, that is about US$40M a year (estimate).",
+     "It has some protection if the mine opens late or produces less than planned."
     ],
     "source": [
-     "https://www.sec.gov/Archives/edgar/data/0001456346/000110465912058881/a12-17442_2ex99d1.htm",
-     "https://minedocs.com/31/First-Quantum-AIF-12312025.pdf"
+     "https://www.sec.gov/Archives/edgar/data/2080073/000110465926039721/tm2611080d1_ex99-1.htm"
     ]
    },
    {
-    "kind": "What went wrong",
-    "head": "The mine ran well, then lost its right to operate",
+    "kind": "What happened",
+    "head": "Permits arrived, and cheaper money followed",
     "points": [
-     "The Supreme Court ruled against the contract law in 2017. That became widely known only in September 2018, when US$1.33B had been paid.",
-     "[[panama]] approved a new contract in October 2023. Mass protests followed, the court struck it down in November, and the mine shut.",
-     "The stream wasn't the cause. In 2023 the mine earned US$1,418M before interest, tax and depreciation, over seven times what [[franco-nevada]] made from it."
+     "By early 2026 [[skeena]] had its final permits, and the mine was about half built.",
+     "In April 2026 it issued US$750M of notes at a fixed 8.5% and cancelled the loan.",
+     "It paid [[orion]] and [[blackstone]] US$184M to cut their stream from 10.55% to 3.52% of the gold."
     ],
     "source": [
-     "https://www.newswire.ca/news-releases/franco-nevada-cobre-panama-update-694265481.html",
-     "https://www.first-quantum.com/wp-content/uploads/2025/04/Q4-2023-FQM-Management-s-Discussion-Analysis-FINAL.pdf"
+     "https://www.sec.gov/Archives/edgar/data/1713748/000117184326002365/exh_991.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001713748/000110465926096000/ske-20260813xex99d2.htm",
+     "https://www.globenewswire.com/news-release/2026/03/31/3265497/0/en/skeena-gold-silver-confirms-eskay-creek-reaches-49-completion-provides-project-update-initial-production-remains-on-schedule-for-q2-2027.html"
     ]
    },
    {
-    "kind": "The result",
-    "head": "[[franco-nevada]] has recovered a little over half its money",
+    "kind": "Who made money",
+    "head": "[[orion]] and [[blackstone]] turned US$200M into US$544M",
     "points": [
-     "It put in US$1,356M and has got back about US$750M (estimate, before tax).",
-     "It wrote the stream down to zero in 2023, a loss of US$1,169M.",
-     "[[panama]] opened formal talks with [[first-quantum]] in November 2026. No restart date is set."
+     "**Two-thirds of the [[eskay-creek]] stream:** bought back for US$184M, about 1.4 times their money (estimate).",
+     "**The last third:** sold for US$360M, about 5.4 times (estimate).",
+     "Together that is 2.7 times, in under two years. It leaves out their [[skeena]] shares."
     ],
     "source": [
-     "https://s201.q4cdn.com/345177888/files/content_files/FNV_2026_Q3_Report.pdf",
-     "https://s201.q4cdn.com/345177888/files/doc_financials/2023/q4/9705_Franco-Nevada_2023_Annual_Report_Digital_Filing_Ph11.pdf",
-     "https://www.first-quantum.com/news/cobre-panama-update-commencement-of-formal-discussions-for-a-new-agreement/"
+     "https://www.sec.gov/Archives/edgar/data/1713748/000117184326002365/exh_991.htm",
+     "https://www.sec.gov/Archives/edgar/data/2080073/000110465926039721/tm2611080d1_ex99-1.htm"
     ]
    },
    {
     "kind": "The lesson",
-    "head": "Check whether anyone is challenging the mine's contract",
+    "head": "Ask how much of a stream you can buy back, and at what price",
     "points": [
-     "Have local lawyers search the court files before you sign.",
-     "Make a clean result a condition of every payment, not just the first.",
-     "Ask what your security is worth if the state cancels the contract."
+     "[[skeena]] could buy back two-thirds at a fixed return. The last third had no such right and sold for almost twice as much as the rest.",
+     "Early money is expensive. Ask for the right to replace it once permits are granted.",
+     "A loan costs the same if gold doubles. A stream doesn't."
     ],
     "source": [
-     "https://minedocs.com/31/First-Quantum-AIF-12312025.pdf"
+     "https://www.sec.gov/Archives/edgar/data/1713748/000110465924074606/tm2418169d1_ex99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/1713748/000117184326002365/exh_991.htm",
+     "https://www.sec.gov/Archives/edgar/data/2080073/000110465926039721/tm2611080d1_ex99-1.htm"
+    ]
+   }
+  ],
+  "brucejack": [
+   {
+    "kind": "The deal",
+    "head": "[[orion]] and [[blackstone]] put up US$540M to build [[brucejack]]",
+    "points": [
+     "In September 2015 they gave [[pretium]] a US$350M loan, US$150M for a stream and US$40M for new shares.",
+     "They also got an offtake: the right to buy the first 7.1M oz of gold at market-linked prices.",
+     "The mine opened in July 2017. By the end of 2019 [[pretium]] had paid to clear all of it."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001508844/000119983515000430/exhibit_99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001508844/000110465918021321/a17-28511_140f.htm"
+    ]
+   },
+   {
+    "kind": "The mine",
+    "head": "Very high-grade gold that is hard to predict",
+    "points": [
+     "[[brucejack]] is an underground mine in northern British Columbia, [[canada]].",
+     "**At signing (2014 study):** the main zone held 6.9M oz at 15.7 grams a tonne. The plan was 504,000 oz a year for eight years, at US$448 an ounce.",
+     "**2025:** 231,000 oz. [[newmont]] has owned it since 2023."
+    ],
+    "source": [
+     "https://www.globenewswire.com/news-release/2014/06/20/1356431/0/en/Pretium-Resources-Inc-Updated-Feasibility-Study-for-Brucejack-Project-Confirms-Positive-Economics.html",
+     "https://s24.q4cdn.com/382246808/files/doc_earnings/2025/q4/generic/Newmont-Q4-2025-Operating-Statistics_Final.pdf"
+    ]
+   },
+   {
+    "kind": "Why they did it",
+    "head": "[[pretium]] needed US$747M and wanted to issue few shares",
+    "points": [
+     "It had no income to pay for [[brucejack]] itself.",
+     "[[orion]] and [[blackstone]] wanted a fixed return on most of their money, plus more if gold rose or the mine did well."
+    ],
+    "source": [
+     "https://www.globenewswire.com/news-release/2014/06/20/1356431/0/en/Pretium-Resources-Inc-Updated-Feasibility-Study-for-Brucejack-Project-Confirms-Positive-Economics.html",
+     "https://www.sec.gov/Archives/edgar/data/0001508844/000119983515000430/exhibit_99-1.htm"
+    ]
+   },
+   {
+    "kind": "The terms",
+    "head": "A loan at 7.5%, and a stream with a price to leave",
+    "points": [
+     "**Loan:** US$350M at 7.5%, due December 2018. A one-year extension cost 2.5%.",
+     "**Stream:** US$150M for 8% of [[brucejack]]'s gold and silver from 2020, at US$400 and US$4 an ounce.",
+     "**Exit:** [[pretium]] could cancel the stream for US$237M in 2018 or US$272M in 2019."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001508844/000119983515000430/exhibit_99-1.htm"
+    ]
+   },
+   {
+    "kind": "The bet",
+    "head": "The ore had to hold as much gold as the study said",
+    "points": [
+     "The [[brucejack]] study showed a 28.5% return at US$1,100 gold, so [[pretium]] could afford expensive money.",
+     "The lenders gained either way. If [[pretium]] cancelled the stream in 2018, they earned about 15% a year (estimate). If not, they could buy 8% of the gold at US$400 an ounce."
+    ],
+    "source": [
+     "https://www.globenewswire.com/news-release/2014/06/20/1356431/0/en/Pretium-Resources-Inc-Updated-Feasibility-Study-for-Brucejack-Project-Confirms-Positive-Economics.html",
+     "https://www.sec.gov/Archives/edgar/data/0001508844/000119983515000430/exhibit_99-1.htm"
+    ]
+   },
+   {
+    "kind": "Plan against result",
+    "head": "The early ore held only 75% to 80% of the expected gold",
+    "points": [
+     "**Build cost:** US$747M planned, US$828M actual.",
+     "**Opening:** 2017, as planned.",
+     "**Output:** 504,000 oz a year planned, 376,012 oz in 2018 and 354,405 oz in 2019.",
+     "Some of [[brucejack]]'s early ore came from areas with less drilling."
+    ],
+    "source": [
+     "https://www.globenewswire.com/news-release/2014/06/20/1356431/0/en/Pretium-Resources-Inc-Updated-Feasibility-Study-for-Brucejack-Project-Confirms-Positive-Economics.html",
+     "https://www.sec.gov/Archives/edgar/data/0001508844/000110465918021321/a17-28511_140f.htm",
+     "https://capedge.com/filing/1508844/0001654954-19-001715/6K/file/2"
+    ]
+   },
+   {
+    "kind": "Who made money",
+    "head": "[[pretium]] paid US$742M to clear US$500M",
+    "points": [
+     "**Loan:** US$423M back on US$350M, about 8% a year (estimate).",
+     "**Stream:** US$237M back on US$150M, about 15% a year (estimate). [[osisko]] got half, because it had bought [[orion]]'s share in 2017.",
+     "**Offtake:** US$82M to end it, though it had brought [[pretium]] no cash."
+    ],
+    "source": [
+     "https://capedge.com/filing/1508844/0001654954-19-001715/6K/file/2",
+     "https://www.sec.gov/Archives/edgar/data/1508844/000119983520000012/ex99-2.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001627272/000106299318005095/exhibit99-1.htm"
+    ]
+   },
+   {
+    "kind": "The lesson",
+    "head": "Add up the cost of ending every contract",
+    "points": [
+     "The [[brucejack]] loan charged 7.5%, but the loan, stream and offtake together cost about 15% a year (estimate).",
+     "Check which payments fall due together. The loan and the cheapest stream exit both landed in December 2018, about 18 months after opening.",
+     "Ask how well drilled the first ore is. It repays the lenders."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001508844/000119983515000430/exhibit_99-1.htm",
+     "https://capedge.com/filing/1508844/0001654954-19-001715/6K/file/2",
+     "https://www.sec.gov/Archives/edgar/data/0001508844/000110465918021321/a17-28511_140f.htm"
+    ]
+   }
+  ],
+  "goose": [
+   {
+    "kind": "The deal",
+    "head": "[[sabina]] raised US$520M, then [[b2gold]] bought it before the mine was built",
+    "points": [
+     "**February 2022:** [[orion]] and [[wheaton]] agreed to fund [[goose]] with a loan, a gold prepay, a stream and new shares.",
+     "**April 2023:** [[b2gold]] bought [[sabina]] for [[b2gold]] shares worth US$925M, then paid to end most of that financing."
+    ],
+    "source": [
+     "https://www.torys.com/work/2022/02/840324dc-b416-4d41-9909-297ff63c7fab",
+     "https://www.sec.gov/Archives/edgar/data/1429937/000142993723000006/exhibit992-63023.htm"
+    ]
+   },
+   {
+    "kind": "The mine",
+    "head": "High-grade gold in the Arctic, supplied by ship and ice road",
+    "points": [
+     "[[goose]] is in Nunavut, [[canada]], 520 km northeast of Yellowknife. The 163 km ice road opens from about February to May.",
+     "**At signing (2021 study):** 3.6M oz at 5.97 grams a tonne. The plan was 287,000 oz a year for five years at US$775 an ounce.",
+     "**First nine months of 2026:** 95,739 oz, at an all-in cost of US$4,148 an ounce."
+    ],
+    "source": [
+     "https://www.b2gold.com/operations-projects/producing/goose-mine-canada/default.aspx",
+     "https://www.tipranks.com/news/press-releases/b2gold-corp-announces-acquisition-of-sabina-gold-silver-corp",
+     "https://www.sec.gov/Archives/edgar/data/0001429937/000142993726000012/exhibit992-93026.htm"
+    ]
+   },
+   {
+    "kind": "Why they did it",
+    "head": "[[sabina]] had no income and a US$466M mine to build",
+    "points": [
+     "The package covered the whole build without a bank.",
+     "[[orion]] wanted interest, gold and shares in one deal. [[wheaton]] wanted a long-life gold stream in [[canada]].",
+     "[[b2gold]] later wanted a high-grade, permitted project and less dependence on its other mines."
+    ],
+    "source": [
+     "https://www.miningnorth.com/news/sabina-gold-silver-announces-comprehensive-us520-million-financing-package-for-goose-mine-at-back-river/",
+     "https://www.torys.com/work/2022/02/840324dc-b416-4d41-9909-297ff63c7fab",
+     "https://investingnews.com/b2gold-corp-announces-acquisition-of-sabina-gold-silver-corp/"
+    ]
+   },
+   {
+    "kind": "The terms",
+    "head": "Four kinds of money, plus a right to buy all the gold",
+    "points": [
+     "**[[orion]]:** a US$225M loan at a base rate plus 5% to 8%, and US$75M for 108,750 oz delivered over 15 quarters.",
+     "**[[wheaton]]:** US$125M for 4.15% of the gold, falling to 2.15% after 130,000 oz and 1.5% after 200,000 oz. It pays 18% of the gold price, later 22%.",
+     "**Offtake:** [[orion]] could buy all the gold, up to 5M oz, at about 99% of market price.",
+     "**Shares:** US$95M at C$1.30."
+    ],
+    "source": [
+     "https://www.miningnorth.com/news/sabina-gold-silver-announces-comprehensive-us520-million-financing-package-for-goose-mine-at-back-river/",
+     "https://www.torys.com/work/2022/02/840324dc-b416-4d41-9909-297ff63c7fab"
+    ]
+   },
+   {
+    "kind": "The bet",
+    "head": "That [[sabina]] could build its first mine in the Arctic, on budget",
+    "points": [
+     "At US$1,600 gold, [[goose]] would leave about US$237M a year before tax (estimate). That would cover the build in about two years.",
+     "The unknown was cost. One short shipping season and one ice road a year reach the site."
+    ],
+    "source": [
+     "https://www.nasdaq.com/press-release/sabina-gold-silver-announces-updated-feasibility-study-on-goose-property-at-the-back",
+     "https://www.miningnorth.com/news/sabina-gold-silver-announces-comprehensive-us520-million-financing-package-for-goose-mine-at-back-river/"
+    ]
+   },
+   {
+    "kind": "The exit",
+    "head": "[[b2gold]] paid US$112M to clear most of the financing",
+    "points": [
+     "**[[orion]]:** US$63M to end the offtake, and about US$3M to end the loan and prepay.",
+     "**[[wheaton]]:** US$46M to buy back a third of the stream. It keeps the rest, now 2.78% of [[goose]]'s gold, falling in steps to about 1%."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/1429937/000142993723000006/exhibit992-63023.htm"
+    ]
+   },
+   {
+    "kind": "Plan against result",
+    "head": "Two and a half times the cost, and a slow start",
+    "points": [
+     "**Build cost:** C$610M planned, about C$1,540M actual.",
+     "**Output:** 287,000 oz a year planned early on, 170,000 to 200,000 oz expected in 2026.",
+     "**Why:** [[goose]]'s crushers can't keep up, and a fire damaged them in 2026. They averaged 3,200 tonnes a day in late October, against a design of 4,000."
+    ],
+    "source": [
+     "https://www.nasdaq.com/press-release/sabina-gold-silver-announces-updated-feasibility-study-on-goose-property-at-the-back",
+     "https://www.sec.gov/Archives/edgar/data/1429937/000117184325001790/exh_991.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001429937/000142993726000012/exhibit992-93026.htm"
+    ]
+   },
+   {
+    "kind": "Who made money",
+    "head": "[[orion]] gained by leaving before the mine was built",
+    "points": [
+     "**[[orion]]'s [[sabina]] shares:** bought at C$1.30 and worth about C$2.21 when [[b2gold]] took over, about 1.7 times (estimate).",
+     "**[[wheaton]]:** about 1.1 times on the third it sold back. It still holds the rest.",
+     "**[[b2gold]]:** too early to say. It paid US$925M in shares, then took on the higher build cost."
+    ],
+    "source": [
+     "https://www.torys.com/work/2022/02/840324dc-b416-4d41-9909-297ff63c7fab",
+     "https://www.sec.gov/Archives/edgar/data/1429937/000142993723000006/exhibit992-63023.htm",
+     "https://investingnews.com/b2gold-corp-announces-acquisition-of-sabina-gold-silver-corp/"
+    ]
+   },
+   {
+    "kind": "The lesson",
+    "head": "Check what every contract costs if the company is sold",
+    "points": [
+     "The offtake brought [[sabina]] no cash, but cost [[b2gold]] US$63M to remove.",
+     "Change-of-control rights covered only a third of the stream and half of the offtake.",
+     "For a remote mine, ask what one missed shipping season would cost."
+    ],
+    "source": [
+     "https://www.miningnorth.com/news/sabina-gold-silver-announces-comprehensive-us520-million-financing-package-for-goose-mine-at-back-river/",
+     "https://www.sec.gov/Archives/edgar/data/1429937/000142993723000006/exhibit992-63023.htm"
+    ]
+   }
+  ],
+  "greenstone": [
+   {
+    "kind": "The deal",
+    "head": "[[equinox]] bought all of [[greenstone]] in three steps",
+    "points": [
+     "**January 2021:** [[orion]] bought [[centerra]]'s 50% for about US$210M in cash.",
+     "**April 2021:** [[equinox]] bought [[premier]], which owned the other 50%, for shares worth about US$400M. It then bought 10% from [[orion]] for US$51M.",
+     "**May 2024:** [[equinox]] bought [[orion]]'s last 40% for US$995M."
+    ],
+    "source": [
+     "https://www.torys.com/work/2021/01/fe386abc-d7c2-4e48-b444-aadbdbbe4e36",
+     "https://www.sec.gov/Archives/edgar/data/1756607/000127956921001533/ex991.htm",
+     "https://www.sec.gov/Archives/edgar/data/1756607/000119312524107335/d826317dex991.htm"
+    ]
+   },
+   {
+    "kind": "The mine",
+    "head": "A very large, low-grade open pit next to a highway",
+    "points": [
+     "[[greenstone]] is in Geraldton, Ontario, [[canada]].",
+     "**At purchase (2020 study):** 5.54M oz at 1.27 grams a tonne. The plan was 414,000 oz a year for five years at US$618 an ounce.",
+     "**2025:** 223,843 oz at US$1,824 an ounce. Reserves are now 5.33M oz at 0.93 grams a tonne."
+    ],
+    "source": [
+     "https://www.newswire.ca/news-releases/premier-files-hardrock-technical-report-880547621.html",
+     "https://www.equinoxgold.com/wp-content/uploads/2026/03/2026-03-Greenstone-Tech-Report.pdf",
+     "https://www.equinoxgold.com/our-mines/greenstone-gold-mine/"
+    ]
+   },
+   {
+    "kind": "Why they did it",
+    "head": "The two owners disagreed about building the mine",
+    "points": [
+     "[[premier]] wanted to build. [[centerra]]'s subsidiary argued in court that the 2019 study didn't meet the agreed test.",
+     "[[orion]] ended the deadlock by buying [[centerra]] out. It wanted to own part of a large mine, not lend to it.",
+     "[[equinox]] wanted a large, long-life mine in [[canada]]."
+    ],
+    "source": [
+     "https://newswire.ca/news-releases/premier-defends-and-counterclaims-in-response-to-centerra-lawsuit-820119644.html",
+     "https://www.torys.com/work/2021/01/fe386abc-d7c2-4e48-b444-aadbdbbe4e36"
+    ]
+   },
+   {
+    "kind": "The terms",
+    "head": "US$745M in cash and 42M shares for the last 40%",
+    "points": [
+     "**Price:** US$995M, counting the [[equinox]] shares at US$250M.",
+     "**Funding:** [[equinox]] borrowed US$500M and sold US$260M of new shares.",
+     "**Earlier help:** in 2023 [[versamet]], then called Sandbox, paid [[equinox]] US$52.5M for monthly gold from [[greenstone]], up to 63,000 oz. It also pays 20% of the gold price."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/1756607/000119312524107335/d826317dex991.htm",
+     "https://versamet.com/news/sandbox-royalties-announces-us100-million-of-fully-funded-acquisitions/"
+    ]
+   },
+   {
+    "kind": "The bet",
+    "head": "[[equinox]] paid about US$6,200 for each yearly ounce",
+    "points": [
+     "It paid US$995M for an expected 160,000 oz a year from [[greenstone]].",
+     "If each ounce earned US$1,000, that would take about six years to pay back (estimate).",
+     "At 2025 output it would take about 11 years (estimate). A higher gold price has made up part of the gap."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/1756607/000119312524107335/d826317dex991.htm",
+     "https://www.equinoxgold.com/our-mines/greenstone-gold-mine/"
+    ]
+   },
+   {
+    "kind": "Plan against result",
+    "head": "The mine opened on schedule, then ran at about half its plan",
+    "points": [
+     "**Output:** 414,000 oz a year planned, 223,843 oz in 2025.",
+     "**Mill:** peaked at 24,000 tonnes a day in 2025, against a design of 27,000.",
+     "**Gold recovered:** 91.2% planned, 84% in 2025.",
+     "**Long term:** 358,000 oz a year planned, now about 320,000 for ten years."
+    ],
+    "source": [
+     "https://www.newswire.ca/news-releases/premier-files-hardrock-technical-report-880547621.html",
+     "https://www.equinoxgold.com/wp-content/uploads/2026/03/2026-03-Greenstone-Tech-Report.pdf",
+     "https://www.equinoxgold.com/our-mines/greenstone-gold-mine/"
+    ]
+   },
+   {
+    "kind": "Who made money",
+    "head": "[[orion]] sold just as [[greenstone]] opened",
+    "points": [
+     "It paid about US$210M for its half, and about US$490M for its share of the build (estimate).",
+     "It received US$1,046M from [[equinox]], about 1.3 to 1.5 times its money (estimate).",
+     "[[centerra]] left with about US$210M, and up to US$75M more if milestones were met."
+    ],
+    "source": [
+     "https://www.torys.com/work/2021/01/fe386abc-d7c2-4e48-b444-aadbdbbe4e36",
+     "https://www.torys.com/work/2021/04/110d4742-6716-4371-a801-34acee460094",
+     "https://www.sec.gov/Archives/edgar/data/1756607/000119312524107335/d826317dex991.htm"
+    ]
+   },
+   {
+    "kind": "The lesson",
+    "head": "Ask why the seller is leaving now",
+    "points": [
+     "[[orion]] sold at first gold, before the hard part of starting up. Price the deal at 60% of planned output as well.",
+     "The reserve grade at [[greenstone]] fell from 1.27 to 0.93 grams a tonne once the mine had its own results. Ask for close-spaced drilling.",
+     "With two equal partners, check who decides whether to build."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/1756607/000119312524107335/d826317dex991.htm",
+     "https://www.equinoxgold.com/wp-content/uploads/2026/03/2026-03-Greenstone-Tech-Report.pdf",
+     "https://newswire.ca/news-releases/premier-defends-and-counterclaims-in-response-to-centerra-lawsuit-820119644.html"
+    ]
+   }
+  ],
+  "san-dimas": [
+   {
+    "kind": "The deal",
+    "head": "[[wheaton]] has bought metal from [[san-dimas]] since 2004, under four owners",
+    "points": [
+     "**2004:** [[wheaton]] paid [[wheaton-river]] C$46M in cash and 108M of its own shares for 25 years of silver from [[san-dimas]] and other Mexican mines, at up to US$3.90 an ounce.",
+     "**2010:** the terms changed when [[primero]] bought the mine from [[goldcorp]].",
+     "**2018:** a smaller stream, paid in gold, replaced it when [[first-majestic]] bought [[primero]]."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000117625605000147/ex991aifv82004final.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001455886/000106299318001744/form20f.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000132340418000022/wpm6kexhibit99-2.htm"
+    ]
+   },
+   {
+    "kind": "The mine",
+    "head": "An old silver and gold district that keeps finding ore",
+    "points": [
+     "[[san-dimas]] is on the border of Durango and Sinaloa, [[mexico]]. It has been mined underground since 1757.",
+     "**Before the 2010 sale:** 113,000 oz of gold and 5.1M oz of silver a year.",
+     "**2025:** 55,724 oz of gold and 5.4M oz of silver.",
+     "Strikes stopped the mine in 2017 and again in September 2026."
+    ],
+    "source": [
+     "https://www.rohstoff-welt.de/news/94176--Primero-Mining-Corp.-Announces-Completion-of-San-Dimas-Acquisition.html",
+     "https://www.sec.gov/Archives/edgar/data/1308648/000162828026009480/ag-2025q4mdaxex992.htm",
+     "https://www.globenewswire.com/news-release/2026/12/16/3422415/0/en/first-majestic-announces-acquisition-of-endeavour-silver-to-create-the-leading-primary-silver-producer.html"
+    ]
+   },
+   {
+    "kind": "Why they did it",
+    "head": "The first seller owned most of the buyer",
+    "points": [
+     "[[wheaton-river]] owned about 65% of [[wheaton]], so it kept a large share of the profit on silver it sold cheaply.",
+     "[[goldcorp]] took over [[wheaton-river]] in 2005 and sold the [[wheaton]] shares in 2008 for C$1.6B.",
+     "[[primero]] got the mine and the stream in 2010, but none of those shares."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000117625605000147/ex991aifv82004final.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001142746/000090956705000475/t15779exv99wxayx4yxccy.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000095014209000451/ex99-2form_40f.htm"
+    ]
+   },
+   {
+    "kind": "The terms",
+    "head": "How the stream changed for [[primero]] and [[first-majestic]]",
+    "points": [
+     "**[[primero]], after four years:** [[wheaton]] got the first 6M oz of silver a year and half of the rest, at US$4.04 an ounce, rising 1% a year.",
+     "**[[first-majestic]], since 2018:** [[wheaton]] gets 25% of the mine's gold and silver, all delivered as gold, at US$600 an ounce."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001455886/000106299318001744/form20f.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000132340418000022/wpm6kexhibit99-2.htm"
+    ]
+   },
+   {
+    "kind": "The bet",
+    "head": "[[primero]] counted on the gold to carry the mine",
+    "points": [
+     "It paid US$510M for [[san-dimas]] in 2010, but had to sell most of the silver at a low fixed price.",
+     "In 2017 it received US$4.30 an ounce for silver that [[wheaton]] resold for US$16.83."
+    ],
+    "source": [
+     "https://www.rohstoff-welt.de/news/94176--Primero-Mining-Corp.-Announces-Completion-of-San-Dimas-Acquisition.html",
+     "https://www.sec.gov/Archives/edgar/data/1323404/000119312519094594/d691511dex992.htm"
+    ]
+   },
+   {
+    "kind": "What went wrong",
+    "head": "The stream took more cash than [[primero]] made",
+    "points": [
+     "In 2017 [[wheaton]] made about US$49M on [[san-dimas]] silver. [[primero]]'s whole business generated US$23M of operating cash.",
+     "[[primero]] had asked for better terms in 2013. Four years of talks produced nothing.",
+     "After a strike in 2017 it put itself up for review, and [[first-majestic]] bought it in 2018 for C$0.30 a share."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/1323404/000119312519094594/d691511dex992.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001455886/000106299318001271/exhibit99-3.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001455886/000106299318001744/form20f.htm"
+    ]
+   },
+   {
+    "kind": "Who made money",
+    "head": "[[wheaton]] has made about nine times its money",
+    "points": [
+     "It paid US$190M for the silver streams and has received about US$1,769M in all (estimate).",
+     "Easing the terms in 2018 cost it no new money. [[first-majestic]] gave it US$151M in shares, and [[goldcorp]] paid it US$10M to end a guarantee.",
+     "The new stream had brought in another US$478M by September 2026."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000119312518108830/d560602dex991.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000132340418000022/wpm6kexhibit99-2.htm",
+     "https://s203.q4cdn.com/976005377/files/content_files/Q3-2026-MD_A-Final.pdf"
+    ]
+   },
+   {
+    "kind": "The lesson",
+    "head": "Ask whether the next owner could afford the stream",
+    "points": [
+     "The [[san-dimas]] stream worked for an owner that held shares in [[wheaton]]. It didn't work for one that held none.",
+     "Compare the streamer's profit with the operator's cash flow. In 2017 [[wheaton]] made about twice what [[primero]] did.",
+     "Weigh the cost of easing terms early against the cost of the operator failing."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000117625605000147/ex991aifv82004final.htm",
+     "https://www.sec.gov/Archives/edgar/data/1323404/000119312519094594/d691511dex992.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001455886/000106299318001271/exhibit99-3.htm"
     ]
    }
   ],
@@ -228,6 +664,126 @@
     "source": [
      "https://s204.q4cdn.com/896213035/files/doc_presentations/2010/082510-kinross-friendly-combination-with-red-back-website.pdf",
      "https://www.sec.gov/Archives/edgar/data/0000701818/000118811212000095/ex99-1.htm"
+    ]
+   }
+  ],
+  "madsen": [
+   {
+    "kind": "The deal",
+    "head": "[[sprott]] funded [[pure-gold]] to reopen [[madsen]], and it failed in two years",
+    "points": [
+     "In August 2019 [[sprott]] agreed to a US$65M loan and US$25M for a gold stream.",
+     "[[madsen]] poured its first gold in December 2020 and shut in October 2022.",
+     "[[west-red-lake]] bought [[pure-gold]] out of court protection in June 2023."
+    ],
+    "source": [
+     "https://www.globenewswire.com/news-release/2019/08/07/1898192/0/en/Pure-Gold-Secures-US-90-Million-Construction-Finance-Package-and-Announces-Construction-Decision-for-Madsen-Red-Lake-Mine.html?print=1",
+     "https://cdncases.alixpartners.com/docs/default-source/insolvency-case-documents/pure-gold-/ccaa-proceedings/motion-materials/petition-to-the-court-dated-october-31-2022.pdf?sfvrsn=d1e47a8d_3",
+     "https://westredlakegold.com/west-red-lake-gold-mines-completes-acquisition-of-madsen-gold-project-and-appoints-tony-makuch-to-board-of-directors/"
+    ]
+   },
+   {
+    "kind": "The mine",
+    "head": "An old mine with a mill in place, and narrow ore",
+    "points": [
+     "[[madsen]] is an underground gold mine at Red Lake, Ontario, [[canada]].",
+     "**At signing (2019 study):** about 1.0M oz at 9.0 grams a tonne. The plan was about 80,000 oz a year for 12 years, at US$787 an ounce.",
+     "**2025 study:** 478,000 oz at 8.16 grams a tonne, and seven years of output."
+    ],
+    "source": [
+     "https://www.globenewswire.com/news-release/2019/02/11/1716438/0/en/Pure-Gold-Announces-Positive-Feasibility-Study-for-the-Madsen-Red-Lake-Gold-Deposit.html",
+     "https://www.globenewswire.com/news-release/2025/01/07/3005611/0/en/West-Red-Lake-Gold-Announces-Positive-Pre-Feasibility-Study-Results-for-Madsen-Gold-Mine-with-315M-After-Tax-NPV-and-70M-Average-Annual-Free-Cash-Flow.html"
+    ]
+   },
+   {
+    "kind": "Why they did it",
+    "head": "It looked like a cheap restart",
+    "points": [
+     "[[pure-gold]]'s study put the build at C$95M for a mine worth C$247M after tax.",
+     "[[sprott]] wanted interest plus a share of the gold, with first claim on [[madsen]] if things went wrong."
+    ],
+    "source": [
+     "https://www.globenewswire.com/news-release/2019/02/11/1716438/0/en/Pure-Gold-Announces-Positive-Feasibility-Study-for-the-Madsen-Red-Lake-Gold-Deposit.html",
+     "https://cdncases.alixpartners.com/docs/default-source/insolvency-case-documents/pure-gold-/ccaa-proceedings/motion-materials/affidavit-of-chris-haubrich-sworn-october-30-2022.pdf?sfvrsn=b6128bc6_3"
+    ]
+   },
+   {
+    "kind": "The terms",
+    "head": "A loan, a stream and a small charge on every ounce",
+    "points": [
+     "**Loan:** US$65M over seven years, at 5.50% to 6.75% above a base rate.",
+     "**Stream:** US$25M for 5% of [[madsen]]'s gold, falling to 2.5% after 50,000 oz. [[sprott]] paid 30% of the gold price.",
+     "**Production payment:** about US$4M up front, for US$10 on each of the first 500,000 oz."
+    ],
+    "source": [
+     "https://www.globenewswire.com/news-release/2019/08/07/1898192/0/en/Pure-Gold-Secures-US-90-Million-Construction-Finance-Package-and-Announces-Construction-Decision-for-Madsen-Red-Lake-Mine.html?print=1",
+     "https://cdncases.alixpartners.com/docs/default-source/insolvency-case-documents/pure-gold-/ccaa-proceedings/motion-materials/affidavit-of-chris-haubrich-sworn-october-30-2022.pdf?sfvrsn=b6128bc6_3"
+    ]
+   },
+   {
+    "kind": "The bet",
+    "head": "That miners could deliver 9 grams a tonne",
+    "points": [
+     "The study assumed only 10% waste rock would get mixed into [[madsen]]'s ore, a demanding target in narrow veins.",
+     "In 2022 the mine needed about 6 grams a tonne to cover its site costs (estimate). In 2021 it had averaged 4.2."
+    ],
+    "source": [
+     "https://www.globenewswire.com/news-release/2019/02/11/1716438/0/en/Pure-Gold-Announces-Positive-Feasibility-Study-for-the-Madsen-Red-Lake-Gold-Deposit.html",
+     "https://netnewsledger.com/?p=154837",
+     "https://www.globenewswire.com/news-release/2022/03/31/2413388/0/en/puregold-reports-fourth-quarter-and-annual-2021-operating-and-financial-results.html"
+    ]
+   },
+   {
+    "kind": "What went wrong",
+    "head": "The mill worked, but the ore was too poor",
+    "points": [
+     "[[pure-gold]] started the mill before enough good areas were ready, so it filled it with low-grade rock.",
+     "**March 2021, the first warning:** 2.8 grams a tonne, against 7.0 planned for the year. [[sprott]] lent more, on easier terms.",
+     "By the best month, August 2022, the cash was nearly gone."
+    ],
+    "source": [
+     "https://www.globenewswire.com/news-release/2021/03/31/2202962/0/en/PureGold-Milling-Facility-Achieves-Design-Capacity-Additional-Liquidity-Secured-as-PureGold-Mine-Continues-Ramping-Up.html",
+     "https://www.globenewswire.com/news-release/2022/03/31/2413388/0/en/puregold-reports-fourth-quarter-and-annual-2021-operating-and-financial-results.html",
+     "https://www.juniorminingnetwork.com/junior-miner-news/press-releases/776-tsx-venture/pgm/127699-puregold-announces-record-gold-production-in-august-reaffirms-q3-2022-guidance.html"
+    ]
+   },
+   {
+    "kind": "Who made money",
+    "head": "[[sprott]] recovered about 30% of what it put in",
+    "points": [
+     "It advanced about US$133M and got back assets worth about US$37M to US$44M (estimate).",
+     "Shareholders who had put in about C$191M since March 2019 lost all of it.",
+     "[[sprott]] sold its 1% royalty on [[madsen]] to [[summit]] in 2025 for US$7.9M in cash, plus US$2M if output reaches a target."
+    ],
+    "source": [
+     "https://cdncases.alixpartners.com/docs/default-source/insolvency-case-documents/pure-gold-/ccaa-proceedings/motion-materials/affidavit-of-chris-haubrich-sworn-october-30-2022.pdf?sfvrsn=b6128bc6_3",
+     "https://cdncases.alixpartners.com/docs/default-source/insolvency-case-documents/pure-gold-/ccaa-proceedings/reports/pure-gold---sixth-monitor's-report---final.pdf?sfvrsn=fa101e90_4",
+     "https://www.summit-royalties.com/news-releases/news-release-details/summit-royalties-completes-go-public-transaction"
+    ]
+   },
+   {
+    "kind": "Where it stands",
+    "head": "[[madsen]] is running again, helped by the gold price",
+    "points": [
+     "In the first nine months of 2026 the ore averaged 3.9 grams a tonne, against 8.2 in [[west-red-lake]]'s study.",
+     "In the third quarter each ounce cost US$3,899 to produce and sustain, and sold for US$4,428."
+    ],
+    "source": [
+     "https://westredlakegold.com/west-red-lake-gold-reports-q3-2026-production-and-continued-operational-momentum-at-the-madsen-mine/",
+     "https://www.globenewswire.com/news-release/2026/11/27/3411498/0/en/west-red-lake-gold-reports-q3-2026-financial-results-and-continued-positive-free-cash-flow.html"
+    ]
+   },
+   {
+    "kind": "The lesson",
+    "head": "\"Fully funded\" should include a bad first year",
+    "points": [
+     "[[pure-gold]]'s US$90M package covered the build, but not a year of low grades. Ask how long the company survives at half the planned grade.",
+     "Ask how many months of ore are drilled, opened and ready before the mill starts.",
+     "At the first miss, ask for proof that the grade problem is understood before lending more."
+    ],
+    "source": [
+     "https://www.globenewswire.com/news-release/2019/08/07/1898192/0/en/Pure-Gold-Secures-US-90-Million-Construction-Finance-Package-and-Announces-Construction-Decision-for-Madsen-Red-Lake-Mine.html?print=1",
+     "https://www.globenewswire.com/news-release/2021/03/31/2202962/0/en/PureGold-Milling-Facility-Achieves-Design-Capacity-Additional-Liquidity-Secured-as-PureGold-Mine-Continues-Ramping-Up.html"
     ]
    }
   ],
@@ -351,6 +907,129 @@
     "source": [
      "https://www.newcrest.com/sites/default/files/2020-04/200430_Newcrest%20acquires%20Fruta%20del%20Norte%20finance%20facilities%20-%20Market%20Release.pdf",
      "https://lundingold.com/site/assets/files/111335/2024_annual_report.pdf"
+    ]
+   }
+  ],
+  "cobre-panama": [
+   {
+    "kind": "The deal",
+    "head": "[[franco-nevada]] paid US$1.356B for two streams covering the whole mine",
+    "points": [
+     "**2012:** US$1B for a stream on [[first-quantum]]'s 80%, which [[inmet]] owned at the time.",
+     "**2018:** US$356M for a second stream on the other 20%."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001456346/000110465912058881/a12-17442_2ex99d1.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001456346/000155837018000174/ex-99d1.htm"
+    ]
+   },
+   {
+    "kind": "The mine",
+    "head": "Huge, low grade and dependent on its own port and power station",
+    "points": [
+     "Open-pit copper porphyry, 120 km west of Panama City, [[panama]].",
+     "**At signing (2012):** 3.18 billion tonnes at 0.38% copper. Construction was just starting.",
+     "**2022, its last full year:** 350,438 tonnes of copper and 139,751 oz of gold, at US$1.56 a pound cash cost.",
+     "It could run for more than 35 years, but the plant, port and 300 MW power station can't move if the contract is lost."
+    ],
+    "source": [
+     "https://www.mining-technology.com/projects/cobrepanamacoppermin/",
+     "https://www.first-quantum.com/wp-content/uploads/2025/04/Q4-2023-FQM-Management-s-Discussion-Analysis-FINAL.pdf",
+     "https://minedocs.com/31/First-Quantum-AIF-12312025.pdf"
+    ]
+   },
+   {
+    "kind": "Why they did it",
+    "head": "One side needed building money, the other wanted decades of metal",
+    "points": [
+     "The mine cost about US$6.3B. The two streams covered about a fifth of that.",
+     "[[franco-nevada]] wanted gold and silver from one large mine without the running costs."
+    ],
+    "source": [
+     "https://www.newswire.ca/news-releases/franco-nevada-cobre-panama-update-694265481.html",
+     "https://www.sec.gov/Archives/edgar/data/0001456346/000110465912058881/a12-17442_2ex99d1.htm"
+    ]
+   },
+   {
+    "kind": "The terms",
+    "head": "The ounces follow copper shipped, not gold mined",
+    "points": [
+     "**First stream, per million lb of copper:** 120 oz of gold, falling to 81 oz after 808,000 oz, and 1,376 oz of silver, rising to 1,776 oz after 9.84M oz.",
+     "**[[franco-nevada]] pays:** US$418 for gold and US$6.27 for silver in 2018, up 1.5% a year.",
+     "**Second stream:** 30 oz of gold, later 20.25 oz, and 344 oz of silver, later 444 oz. [[franco-nevada]] pays 20% of the market price, later 50%.",
+     "On the first, [[franco-nevada]] keeps almost all of a price rise. On the second, 80%."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001456346/000110465912058881/a12-17442_2ex99d1.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001456346/000155837018000174/ex-99d1.htm",
+     "https://www.sec.gov/Archives/edgar/data/1456346/000155837019002489/fnv-20181231ex99259d04f.htm"
+    ]
+   },
+   {
+    "kind": "The protections",
+    "head": "They covered the company failing, not the country saying no",
+    "points": [
+     "[[first-quantum]] had to spend US$1B first. Then [[franco-nevada]] paid US$1 for every US$3 it spent.",
+     "Deliveries go up if the mill isn't expanded to 240,000 tonnes a day by year 10.",
+     "The security was a pledge of shares in the local mining company.",
+     "The filings we read show no refund if a government shuts the mine."
+    ],
+    "source": [
+     "https://globenewswire.com/fr/news-release/2015/10/05/1093385/0/en/First-Quantum-Minerals-and-Franco-Nevada-Corporation-Announce-Finalization-of-Terms-of-Precious-Metals-Stream-Agreement.html",
+     "https://www.sec.gov/Archives/edgar/data/0001456346/000110465912058881/a12-17442_2ex99d1.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001456346/000155837018000174/ex-99d1.htm"
+    ]
+   },
+   {
+    "kind": "The bet",
+    "head": "About 13 years of steady output to get US$1B back",
+    "points": [
+     "At 2012 prices, the first stream would earn about US$75M a year (estimate).",
+     "Court filings against the law behind the mine's contract dated back to 2009, three years before the stream was signed.",
+     "The mine delivered for a little over four years."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001456346/000110465912058881/a12-17442_2ex99d1.htm",
+     "https://minedocs.com/31/First-Quantum-AIF-12312025.pdf"
+    ]
+   },
+   {
+    "kind": "What went wrong",
+    "head": "The mine ran well, then lost its right to operate",
+    "points": [
+     "The Supreme Court ruled against the contract law in 2017. That became widely known only in September 2018, when US$1.33B had been paid.",
+     "[[panama]] approved a new contract in October 2023. Mass protests followed, the court struck it down in November, and the mine shut.",
+     "The stream wasn't the cause. In 2023 the mine earned US$1,418M before interest, tax and depreciation, over seven times what [[franco-nevada]] made from it."
+    ],
+    "source": [
+     "https://www.newswire.ca/news-releases/franco-nevada-cobre-panama-update-694265481.html",
+     "https://www.first-quantum.com/wp-content/uploads/2025/04/Q4-2023-FQM-Management-s-Discussion-Analysis-FINAL.pdf"
+    ]
+   },
+   {
+    "kind": "The result",
+    "head": "[[franco-nevada]] has recovered a little over half its money",
+    "points": [
+     "It put in US$1,356M and has got back about US$750M (estimate, before tax).",
+     "It wrote the stream down to zero in 2023, a loss of US$1,169M.",
+     "[[panama]] opened formal talks with [[first-quantum]] in November 2026. No restart date is set."
+    ],
+    "source": [
+     "https://s201.q4cdn.com/345177888/files/content_files/FNV_2026_Q3_Report.pdf",
+     "https://s201.q4cdn.com/345177888/files/doc_financials/2023/q4/9705_Franco-Nevada_2023_Annual_Report_Digital_Filing_Ph11.pdf",
+     "https://www.first-quantum.com/news/cobre-panama-update-commencement-of-formal-discussions-for-a-new-agreement/"
+    ]
+   },
+   {
+    "kind": "The lesson",
+    "head": "Check whether anyone is challenging the mine's contract",
+    "points": [
+     "Have local lawyers search the court files before you sign.",
+     "Make a clean result a condition of every payment, not just the first.",
+     "Ask what your security is worth if the state cancels the contract."
+    ],
+    "source": [
+     "https://minedocs.com/31/First-Quantum-AIF-12312025.pdf"
     ]
    }
   ]
