@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Mining deals</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#16130f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mining deals">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+/* One mineral colour per mine, edge to edge; the drill core is the picture: newest rock on top. Fixed palette in both themes. */
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+@supports(height:100dvh){html,body{height:100dvh}}
+body{margin:0;color-scheme:dark;background:#16130f;color:#fff;font:16px/1.5 Archivo,"Arial Narrow",Arial,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+a,button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{display:flex;align-items:center;gap:12px;padding:calc(6px + env(safe-area-inset-top,0px)) max(16px,3vw) 6px;background:#16130f}
+h1{margin:0;font-size:18px;font-weight:800;font-stretch:85%;white-space:nowrap}
+header select{margin-left:auto;height:44px;max-width:52vw;padding:0 12px;border:1px solid #6b6256;border-radius:6px;background:#2a251e;font-size:16px;text-overflow:ellipsis}
+#back{display:inline-flex;align-items:center;height:44px;padding:0 14px 0 0;font-weight:700;text-decoration:none;white-space:nowrap}
+#count{font-size:14px;color:#cfc6b8;white-space:nowrap}
+@media(max-width:480px){#count{display:none}}
+</style>
+<header><h1 id="name">Mining deals</h1><a id="back" href="#" hidden>‹ All deals</a><select id="view" aria-label="What to read"><option value="">All deals, shuffled</option></select><span id="count" role="status"></span></header>
+<style>
+main{position:relative}
+.feed{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;outline-offset:-4px}
+.card{position:relative;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:var(--f);color:var(--i);display:grid;grid-template-columns:minmax(0,1fr) clamp(56px,24vw - 30px,290px);gap:clamp(16px,5vw,72px);padding-left:max(20px,calc((100% - 1160px)/2),5vw);padding-right:max(16px,calc((100% - 1160px)/2),5vw)}
+.txt{display:flex;flex-direction:column;padding:clamp(20px,5vh,56px) 0 calc(clamp(20px,5vh,56px) + env(safe-area-inset-bottom,0px))}
+.card h2{margin:0;font-size:clamp(34px,7vw,52px);line-height:1;font-weight:850;font-stretch:72%}
+.date{margin:6px 0 0;font-size:18px;font-weight:600}
+.fact{margin:auto 0;padding:24px 0;max-width:30em;font-size:clamp(20px,2.9vw,31px);line-height:1.34;font-weight:500;text-wrap:pretty}
+.fact.long{font-size:clamp(18px,2.4vw,26px)}
+.fact b{font-weight:800;white-space:nowrap}
+.fact a,.holders a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:.18em;text-decoration-color:color-mix(in srgb,currentColor 50%,transparent)}
+.before{display:block;margin-bottom:18px;font-size:16px;line-height:1.45;font-weight:400}
+.holders{list-style:none;margin:auto 0;padding:20px 0;display:grid;gap:18px;max-width:38em;font-size:17px;line-height:1.42}
+.holders strong{display:block;font-size:22px;font-weight:800;font-stretch:85%}
+.about{margin:0 0 12px;font-size:15px;max-width:36em}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:15px}
+.act a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.act .go{padding:0 18px;border-radius:6px;background:var(--i);color:var(--f);font-weight:700;text-decoration:none}
+.core{position:relative}
+.core svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.end{align-content:center;grid-template-columns:minmax(0,1fr);--f:#16130f;--i:#fff}
+.end p{max-width:32em;font-size:20px}
+#msg{padding:40px 20px;font-size:18px}
+</style>
+<main><p id="msg">Loading your deals…</p><div class="feed" id="all" tabindex="0" aria-label="All deals" hidden></div><div class="feed" id="one" tabindex="0" aria-label="One story" hidden></div></main>
+<script type="module">
+const $=i=>document.getElementById(i), all=$('all'), one=$('one'), view=$('view');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// field, ink: gold, azurite, cinnabar, malachite, sulphur, amethyst, turquoise, bornite, galena
+const ORE=[['#e8b21c','#1d1503'],['#1c3f9e','#fff'],['#b92c1a','#fff'],['#0b5c49','#fff'],['#efe04c','#1d1a03'],['#56358a','#fff'],['#4cc4bb','#04211f'],['#98275f','#fff'],['#36424d','#fff']];
+let D,P,cards=[],seen=new Set();
+try{seen=new Set(JSON.parse(localStorage.getItem('seen')||'[]'))}catch{}
+const plain=s=>s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(_,i,n)=>n||P[i]?.name||i);
+function rich(s){
+  return s.split(/(\[\[[^\]]+\]\])/).map(t=>{
+    const m=t.match(/^\[\[([^\]|]+)(?:\|([^\]]+))?\]\]$/);
+    if(m)return P[m[1]]?`<a href="#${esc(m[1])}">${esc(m[2]||P[m[1]].name)}</a>`:esc(m[2]||m[1]);
+    return esc(t).replace(/(?:US|C)\$[\d.,]*\d(?:[MB]\b)?/g,'<b>$&</b>');
+  }).join('');
+}
+const up=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function build(){
+  D.deals.forEach((d,di)=>{
+    const evs=d.timeline.flatMap(t=>t.events.map(e=>({...e,when:t.when})));
+    evs.forEach((e,n)=>{
+      const m=e.text.match(/^([A-Z][a-z]+(?: and [A-Z][a-z]+)?): /);
+      const body=up(m?e.text.slice(m[0].length):e.text);
+      const prev=/^In the same|^\[\[[^\]]+\]\] then /.test(body)&&n?evs[n-1].text:'';
+      cards.push({key:d.id+e.when+e.text.slice(0,50),d,di,n,evs,raw:e.text,date:(m?m[1]+' ':'')+e.when,body,prev,source:e.source||[]});
+    });
+    if(d.streams?.length)cards.push({key:d.id+'streams',d,di,n:-1,evs,raw:d.streams.map(s=>`[[${s.party}]] `+s.text).join(' '),holders:d.streams,source:[]});
+  });
+}
+// Drill core: one piece per event, oldest at the bottom, this card's piece carries the vein.
+function core(c){
+  let r=7+c.di*97;const R=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<4;i++)R();
+  const N=c.evs.length,H=1000,h=H/N,id='g'+(core.k=(core.k||0)+1),tone=['#8f8778','#a59a86','#7b766d','#b3a78f','#93836c'];
+  let s=`<svg viewBox="0 0 200 ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient></defs>`;
+  for(let i=0;i<N;i++){
+    const y=H-(i+1)*h,on=i===c.n,a=R()*14,b=R()*14,t=y+3,u=y+h-3;
+    s+=`<path d="M0 ${t+a}Q100 ${t-4} 200 ${t+b}V${u}Q100 ${u+6} 0 ${u}Z" fill="${on?'#fff6dc':tone[Math.floor(R()*5)]}"/>`;
+    for(let k=0;k<Math.min(16,h/7);k++)s+=`<ellipse cx="${10+R()*180}" cy="${t+16+R()*Math.max(1,h-30)}" rx="${2+R()*8}" ry="${1+R()*4}" fill="${R()>.5?'#3a342b':'#e6dcc6'}" opacity=".55"/>`;
+    if(on){const q=x=>t+h*(.25+R()*.5);s+=`<path d="M0 ${q()}C60 ${q()} 90 ${q()} 200 ${q()}M0 ${q()}C70 ${q()} 130 ${q()} 200 ${q()}" fill="none" stroke="#d08c00" stroke-width="${Math.min(13,h/6)}"/>`}
+  }
+  return s+`<rect width="200" height="${H}" fill="url(#${id})"/></svg>`;
+}
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return ''}};
+function html(c,solo){
+  const [f,i]=ORE[c.di%ORE.length],src=c.source.filter(u=>/^https:\/\//.test(u));
+  return `<article class="card" data-k="${esc(c.key)}" style="--f:${f};--i:${i}"><div class="txt"><h2>${esc(c.d.name)}</h2>`+
+  (c.holders?`<p class="date">Who has held a stream</p><ul class="holders">${c.holders.map(s=>`<li><strong><a href="#${esc(s.party)}">${esc(P[s.party]?.name||s.party)}</a>${s.held==='now'?', still holds it':', past holder'}</strong>${rich(s.text)}</li>`).join('')}</ul>`
+  :`<p class="date">${esc(c.date)}</p><p class="fact${c.body.length>190||c.prev?' long':''}">${c.prev?`<span class="before">Just before: ${rich(c.prev)}</span>`:''}${rich(c.body)}</p>`)+
+  `<p class="about">${rich(c.d.intro)}.</p><div class="act">${solo==='deal'?'':`<a class="go" href="#deal-${esc(c.d.id)}">Full story</a>`}${src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</div></div><div class="core">${core(c)}</div></article>`;
+}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  for(let i=1;i<a.length;i++)if(a[i].d===a[i-1].d){const j=a.findIndex((c,k)=>k>i&&c.d!==a[i-1].d);if(j>0)[a[i],a[j]]=[a[j],a[i]]}return a};
+let queue=[],byKey={};
+function more(){
+  let out='';
+  for(let i=0;i<8;i++){
+    if(!queue.length){
+      out+=`<section class="card end"><div><h2>That’s every deal</h2><p>You’ve read all ${cards.length} cards. A good place to stop. Scroll on and they start again in a new order.</p></div></section>`;
+      queue=shuffle(cards);
+    }
+    out+=html(queue.shift());
+  }
+  all.insertAdjacentHTML('beforeend',out);watch(all);
+}
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){
+  const k=e.target.dataset.k;
+  if(k){if(seen.size>=cards.length)seen.clear();seen.add(k);try{localStorage.setItem('seen',JSON.stringify([...seen]))}catch{}count()}
+  if(e.target.parentNode===all&&all.scrollHeight-all.scrollTop<all.clientHeight*4)more();
+}},{threshold:.55});
+const watch=el=>el.querySelectorAll('.card:not([data-w])').forEach(c=>{c.dataset.w=1;io.observe(c)});
+const count=()=>$('count').textContent=`${seen.size} of ${cards.length} read`;
+let pos=0,cur='';
+function route(){
+  const id=decodeURIComponent(location.hash.slice(1)),deal=id.startsWith('deal-')&&D.deals.find(d=>d.id===id.slice(5)),p=!deal&&Object.hasOwn(P,id)&&P[id];
+  if(!cur)pos=all.scrollTop;
+  cur=deal||p?id:'';view.value=cur;$('back').hidden=!cur;$('name').hidden=!!cur;one.hidden=!cur;all.hidden=!!cur;
+  if(!cur){all.scrollTop=pos;all.focus({preventScroll:true});return}
+  const yr=c=>c.n<0?9999:+c.evs[c.n].when;
+  const list=cards.filter(c=>deal?c.d===deal:c.raw.includes(`[[${id}]]`)||c.raw.includes(`[[${id}|`)||(c.n<0&&(c.d.intro.includes(`[[${id}]]`)||c.d.id===id))).sort((a,b)=>yr(a)-yr(b));
+  one.innerHTML=list.map(c=>html(c,deal?'deal':'')).join('')+`<section class="card end"><div><h2>End of ${esc((deal||p).name)}</h2><p>${list.length} cards, oldest first.</p><div class="act"><a class="go" href="#">Back to all deals</a></div></div></section>`;
+  one.scrollTop=0;watch(one);one.focus({preventScroll:true});
+}
+view.onchange=()=>location.hash=view.value;
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{
+  if(e.target===view||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key===' '&&e.target.closest?.('a'))return;
+  const step=['ArrowDown','j',' ','PageDown'].includes(e.key)?1:['ArrowUp','k','PageUp'].includes(e.key)?-1:0;if(!step)return;
+  const f=cur?one:all,cs=[...f.children],at=cs.findLastIndex(c=>c.offsetTop<=f.scrollTop+4),c=cs[at];
+  if(step>0&&c.offsetTop+c.offsetHeight>f.scrollTop+f.clientHeight+8)return;
+  e.preventDefault();cs[at+step]?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+});
+try{
+  const r=await fetch('deals.json');if(!r.ok)throw 0;
+  const raw=await r.text();D=JSON.parse(raw);
+P=Object.fromEntries(D.parties.map(p=>[p.id,p]));build();
+  const keys=new Set(cards.map(c=>c.key));seen=new Set([...seen].filter(k=>keys.has(k)));if(seen.size===cards.length)seen.clear();
+  const opt=(v,n)=>`<option value="${esc(v)}">${esc(n)}</option>`,az=(a,b)=>a.name.localeCompare(b.name);
+  view.insertAdjacentHTML('beforeend',`<optgroup label="Full stories">${D.deals.map(d=>opt('deal-'+d.id,d.name)).join('')}</optgroup>`+[['financiers','Financiers'],['companies','Companies'],['countries','Countries']].map(([k,l])=>`<optgroup label="${l}">${D.parties.filter(p=>p.floor===k).sort(az).map(p=>opt(p.id,p.name)).join('')}</optgroup>`).join(''));
+  // mines reached by tapping a name but not listed as a story still need a value to show
+  view.insertAdjacentHTML('beforeend',`<optgroup label="Mines">${D.parties.filter(p=>p.floor==='mines').sort(az).map(p=>opt(p.id,p.name)).join('')}</optgroup>`);
+  queue=shuffle(cards.filter(c=>!seen.has(c.key)));
+  // Phones keep the app alive in the background: when it comes back after 30 minutes, pick up new deals.
+  let left=0;
+  document.addEventListener('visibilitychange',async()=>{
+    if(document.hidden){left=Date.now();return}
+    if(!left||Date.now()-left<18e5)return;
+    try{const n=await fetch('deals.json');if(n.ok&&await n.text()!==raw)location.reload()}catch{}
+  });
+  $('msg').remove();all.hidden=false;count();more();route();
+}catch(e){console.error(e);$('msg').textContent='The deals didn’t load. Check your connection, then close and reopen the app.'}
+navigator.serviceWorker?.register('sw.js').catch(console.error);
+</script></body></html>

@@ -1,0 +1,6 @@
+# Mining deals
+
+A scrollable feed of mining deals that installs to a phone's Home Screen. Plain HTML, no build step.
+
+- `deals.json` is the database. Its `howToUpdate` line explains the format. Changing this file is all it takes to add a deal.
+- `index.html` is the app, `sw.js` makes it work offline, `manifest.webmanifest` and the icons make it installable.
