@@ -1159,6 +1159,340 @@
      "https://republicofmining.com/2011/05/01/for-barrick-a-golden-opportunity-to-expand-into-copper-by-brenda-bouw-and-david-ebner-globe-and-mail-april-30-2011"
     ]
    }
+  ],
+  "cote-gosselin": [
+   {
+    "kind": "The deal",
+    "head": "[[iamgold]] bought [[cote-gosselin]] early, then sold part to help build it",
+    "points": [
+     "**2012:** it paid about C$608M in cash for [[trelawney]], which had found the deposit.",
+     "**2017:** [[sumitomo]] paid it US$195M in cash for 30%.",
+     "**2022:** [[sumitomo]] put in US$250M more for another 9.7%, when [[iamgold]] was short of money.",
+     "**2024:** [[iamgold]] bought that 9.7% back for about US$377M."
+    ],
+    "source": [
+     "https://s202.q4cdn.com/468687163/files/pdf/NR-15-12-Trelawney-acquisition-FINAL.pdf",
+     "https://www.sec.gov/Archives/edgar/data/0001203464/000127956917001216/ex991.htm",
+     "https://www.sec.gov/Archives/edgar/data/1203464/000162828025006844/q42024managementdiscussion.htm"
+    ]
+   },
+   {
+    "kind": "The mine",
+    "head": "Two low-grade pits, 13.6M oz of reserves and a 35-year plan",
+    "points": [
+     "[[cote-gosselin]] is a large open-pit gold mine in northern Ontario, [[canada]].",
+     "**When bought (2012):** no reserves, and 6.9M oz of resources, mostly inferred.",
+     "**2025:** 399,800 oz at US$1,636 an ounce.",
+     "**Now:** 13.6M oz at 0.84 grams a tonne, of which Gosselin is 5.4M. Mining at Gosselin starts in 2037 and still needs permits."
+    ],
+    "source": [
+     "https://s202.q4cdn.com/468687163/files/pdf/NR-15-12-Trelawney-acquisition-FINAL.pdf",
+     "https://www.sec.gov/Archives/edgar/data/1203464/000162828026008683/q42025mda.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001203464/000106299326006477/exhibit99-1.htm"
+    ]
+   },
+   {
+    "kind": "Why they did it",
+    "head": "[[iamgold]] wanted a big Canadian mine and needed a partner to pay",
+    "points": [
+     "[[iamgold]] wanted a large mine in [[canada]] to balance those it had elsewhere.",
+     "[[sumitomo]] wanted a share of a long-life mine that someone else would run.",
+     "[[trelawney]]'s owners took a 36.6% cash premium and left before the building risk."
+    ],
+    "source": [
+     "https://s202.q4cdn.com/468687163/files/pdf/NR-15-12-Trelawney-acquisition-FINAL.pdf",
+     "https://www.sec.gov/Archives/edgar/data/0001203464/000127956917001216/ex991.htm"
+    ]
+   },
+   {
+    "kind": "The terms",
+    "head": "The buyback right on the 9.7% saved [[iamgold]]'s 70%",
+    "points": [
+     "**Funding:** [[sumitomo]] paid US$250M of [[iamgold]]'s share of costs in December 2022.",
+     "**In return:** 9.7% of [[cote-gosselin]], taking [[iamgold]] down to 60.3%.",
+     "**Buyback:** about US$377M in November 2024, including US$23.7M of option fees.",
+     "That was US$127M more than the money it brought in, 23 months later."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/1203464/000162828025006844/q42024managementdiscussion.htm"
+    ]
+   },
+   {
+    "kind": "The royalty",
+    "head": "[[iamgold]] paid to halve a 7.5% royalty on [[cote-gosselin]]",
+    "points": [
+     "[[franco-nevada]] bought it from a private owner in 2025 for US$1.05B. It is paid after cash operating costs only.",
+     "The owners got the right to buy back half, in two steps.",
+     "[[iamgold]] used it in December 2026, at an estimated US$525M. [[sumitomo]] did not take part.",
+     "[[iamgold]]'s royalty falls from 7.5% to 3.75%."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/1456346/000155837025008143/fnv-20250527xex99d1.htm",
+     "https://www.sec.gov/Archives/edgar/data/1203464/000162828026071169/q32026mda.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001203464/000106299326006477/exhibit99-1.htm"
+    ]
+   },
+   {
+    "kind": "The bet",
+    "head": "At the final cost, the first plan took 14 years to pay back",
+    "points": [
+     "The 2020 plan was 367,000 oz a year at US$771 an ounce, with gold at US$1,350. That is about US$210M a year (estimate).",
+     "A US$1.3B build would pay back in about six years (estimate).",
+     "At US$3.0B it would take about 14 (estimate). The higher gold price is what rescued [[cote-gosselin]]'s return."
+    ],
+    "source": [
+     "https://www.iamgold.com/English/investors/news-releases/news-releases-details/2020/IAMGOLD-to-Proceed-with-Construction-of-the-Ct-Gold-Project-in-Ontario-Canada/default.aspx",
+     "https://www.stocktitan.net/news/IAG/iamgold-reports-first-quarter-2024-amv2ogbznqh0.html"
+    ]
+   },
+   {
+    "kind": "Plan against result",
+    "head": "[[cote-gosselin]] cost more than twice its 2020 budget",
+    "points": [
+     "**Cost:** about US$1.3B planned, about US$3.0B actual.",
+     "**Commercial production:** second half of 2023 planned, August 2024 actual.",
+     "**Output:** 367,000 oz a year planned, 399,800 oz in 2025.",
+     "**All-in cost:** US$771 an ounce planned, US$1,636 in 2025."
+    ],
+    "source": [
+     "https://www.iamgold.com/English/investors/news-releases/news-releases-details/2020/IAMGOLD-to-Proceed-with-Construction-of-the-Ct-Gold-Project-in-Ontario-Canada/default.aspx",
+     "https://www.stocktitan.net/news/IAG/iamgold-reports-first-quarter-2024-amv2ogbznqh0.html",
+     "https://www.sec.gov/Archives/edgar/data/1203464/000162828026008683/q42025mda.htm"
+    ]
+   },
+   {
+    "kind": "The lesson",
+    "head": "Ask whether the owner can still pay if the cost doubles",
+    "points": [
+     "[[iamgold]] could not, and gave up 9.7% of [[cote-gosselin]] when it had little choice. Test the balance sheet at twice the budget.",
+     "If you must sell a stake to finish building, ask for the right to buy it back.",
+     "Check the ground next door. Gosselin is now 40% of reserves and will use the same mill."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/1203464/000162828025006844/q42024managementdiscussion.htm",
+     "https://www.sec.gov/Archives/edgar/data/1203464/000106299322017191/exhibit99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001203464/000106299326006477/exhibit99-1.htm"
+    ]
+   }
+  ],
+  "essakane": [
+   {
+    "kind": "The deal",
+    "head": "[[iamgold]] bought a permitted mine its owner couldn't fund",
+    "points": [
+     "**December 2008:** it offered [[orezone]]'s owners [[iamgold]] shares worth about US$139M, a 91% premium to the 30-day average.",
+     "It also paid about C$20M in cash for new [[orezone]] shares, whether or not the takeover went ahead.",
+     "It took on a US$40M bank loan and the rest of the build at [[essakane]]."
+    ],
+    "source": [
+     "https://s202.q4cdn.com/468687163/files/Documents_news/PR%2050%20-%20IAMGOLD%20Orezone%20transaction.pdf",
+     "https://sec.gov/Archives/edgar/data/1203464/000119907309000136/ex99_1.htm"
+    ]
+   },
+   {
+    "kind": "The mine",
+    "head": "An open pit in the Sahel with about four years of reserves left",
+    "points": [
+     "[[essakane]] is in northern [[burkina-faso]], where drought can limit water for the mill.",
+     "**When bought (2009):** 2.81M oz of reserves for [[iamgold]]'s 90%, and a plan for 315,000 oz a year.",
+     "**2025:** 427,200 oz at US$1,888 an ounce.",
+     "**Reserves now:** 1.68M oz at 0.91 grams a tonne."
+    ],
+    "source": [
+     "https://s202.q4cdn.com/468687163/files/doc_financials/2009/annual/AR_2009.pdf",
+     "https://www.sec.gov/Archives/edgar/data/1203464/000162828026008683/q42025mda.htm",
+     "https://s202.q4cdn.com/468687163/files/doc_news/2026/02/IAG260217_2025YE-MRMR-Update_v1-4.pdf"
+    ]
+   },
+   {
+    "kind": "Why they did it",
+    "head": "The financial crisis left [[orezone]] with permits and no money",
+    "points": [
+     "[[orezone]] said it needed [[iamgold]]'s money to finish [[essakane]] in difficult markets.",
+     "[[iamgold]] had cash, little debt and mines in West Africa already.",
+     "[[orezone]]'s team kept its other projects, including Bomboré, in a new company."
+    ],
+    "source": [
+     "https://s202.q4cdn.com/468687163/files/Documents_news/PR%2050%20-%20IAMGOLD%20Orezone%20transaction.pdf",
+     "https://sec.gov/Archives/edgar/data/1203464/000119907309000136/ex99_1.htm"
+    ]
+   },
+   {
+    "kind": "The bet",
+    "head": "About US$240 an ounce to buy and build [[essakane]]",
+    "points": [
+     "[[iamgold]] recorded the purchase at US$238.1M, or about US$85 an ounce of reserves (estimate).",
+     "Building cost US$443M in total. Together that is about US$240 an ounce (estimate).",
+     "With operating costs of about US$400, it needed gold above roughly US$640 to break even (estimate). Gold was already higher."
+    ],
+    "source": [
+     "https://s202.q4cdn.com/468687163/files/doc_financials/2009/annual/AR_2009.pdf"
+    ]
+   },
+   {
+    "kind": "Plan against result",
+    "head": "[[essakane]] opened early and has outproduced its first plan",
+    "points": [
+     "**Opening:** late 2010 planned, July 2010 actual, on budget.",
+     "**Output:** about 315,000 oz a year planned, 427,200 oz in 2025.",
+     "**Life:** at least nine years planned, still running after 16.",
+     "**[[iamgold]]'s share:** 90% at the start, 85% now."
+    ],
+    "source": [
+     "https://s202.q4cdn.com/468687163/files/Documents_news/PR%2050%20-%20IAMGOLD%20Orezone%20transaction.pdf",
+     "https://www.canadianminingjournal.com/news/gold-mining-essakane-mine-reaches-commercial-production/",
+     "https://s202.q4cdn.com/468687163/files/doc_financials/2009/annual/AR_2009.pdf",
+     "https://www.sec.gov/Archives/edgar/data/1203464/000162828026008683/q42025mda.htm"
+    ]
+   },
+   {
+    "kind": "The state's share",
+    "head": "[[burkina-faso]] took another 5% after the mine was built",
+    "points": [
+     "In June 2025 a new mining code raised the state's share of [[essakane]] from 10% to 15%.",
+     "In October 2026 it ordered miners to refine gold in the country from November 1. [[iamgold]] has a temporary exemption.",
+     "Royalties added about US$336 an ounce to cash costs in 2025 (estimate)."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/1203464/000162828026008683/q42025mda.htm",
+     "https://www.sec.gov/Archives/edgar/data/1203464/000162828026071169/q32026mda.htm"
+    ]
+   },
+   {
+    "kind": "Who made money",
+    "head": "US$681M reached [[iamgold]] from one [[essakane]] dividend",
+    "points": [
+     "In June 2025 the mine paid out all its undistributed profit up to 2024, about US$855M.",
+     "[[iamgold]]'s share after tax was US$680.7M. It took about a year to arrive in full.",
+     "About US$400M more is due from the 2026 dividend, paid in instalments."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/1203464/000162828026071169/q32026mda.htm"
+    ]
+   },
+   {
+    "kind": "The lesson",
+    "head": "Ask how the cash gets out of the country",
+    "points": [
+     "At [[essakane]], profit counts for [[iamgold]] only once the dividend leaves [[burkina-faso]]. Ask how long the last one took.",
+     "Run the numbers with a larger state share and a higher royalty.",
+     "Good projects with a funding gap give the buyer the upper hand, as [[orezone]] found."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/1203464/000162828026071169/q32026mda.htm",
+     "https://s202.q4cdn.com/468687163/files/Documents_news/PR%2050%20-%20IAMGOLD%20Orezone%20transaction.pdf"
+    ]
+   }
+  ],
+  "westwood": [
+   {
+    "kind": "The deal",
+    "head": "[[iamgold]] got [[westwood]] inside a US$1.1B takeover",
+    "points": [
+     "In November 2006 it bought [[cambior]] for its own shares: 0.42 of an [[iamgold]] share for each one, a 31% premium.",
+     "[[cambior]]'s owners ended up with about 43% of the larger company.",
+     "[[westwood]] was an exploration project then. The announcement did not mention it."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001203464/000119907306000655/ex99_1.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001203464/000119907307000242/ex99_2.htm"
+    ]
+   },
+   {
+    "kind": "The mine",
+    "head": "Ten times the grade of an open pit, but deep and under stress",
+    "points": [
+     "[[westwood]] is an underground gold mine in Quebec, [[canada]], 2.5 km from the old Doyon mine.",
+     "**2009 study:** 3.4M oz of inferred resources at 11.4 grams a tonne.",
+     "**2025:** 113,900 oz at US$2,117 an ounce.",
+     "**Reserves now:** 1.08M oz underground at 9.72 grams, plus a small open pit, Grand Duc."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001203464/000119907307000242/ex99_2.htm",
+     "https://www.iamgold.com/English/investors/news-releases/news-releases-details/2009/IAMGOLD-Releases-Updated-Preliminary-Assessment-Study-on-Westwood-Project/default.aspx",
+     "https://www.sec.gov/Archives/edgar/data/1203464/000162828026008683/q42025mda.htm",
+     "https://s202.q4cdn.com/468687163/files/doc_news/2026/02/IAG260217_2025YE-MRMR-Update_v1-4.pdf"
+    ]
+   },
+   {
+    "kind": "Why they did it",
+    "head": "[[iamgold]] wanted a million ounces a year by 2008",
+    "points": [
+     "[[cambior]] brought mines in the Americas and a team that could build and run them.",
+     "[[iamgold]]'s own mines were in Mali, Ghana and Botswana.",
+     "[[cambior]]'s owners wanted the premium and shares in a company with a stronger balance sheet."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001203464/000119907306000655/ex99_1.htm"
+    ]
+   },
+   {
+    "kind": "The bet",
+    "head": "The [[westwood]] plan rested almost entirely on inferred ounces",
+    "points": [
+     "The 2009 study used US$850 gold and US$358 cash cost, so about US$490 an ounce of margin (estimate).",
+     "On 186,000 oz a year, the US$401M build pays back in over four years (estimate).",
+     "At the 91,000 oz produced in 2019 it would take about nine (estimate)."
+    ],
+    "source": [
+     "https://www.iamgold.com/English/investors/news-releases/news-releases-details/2009/IAMGOLD-Releases-Updated-Preliminary-Assessment-Study-on-Westwood-Project/default.aspx",
+     "https://s202.q4cdn.com/468687163/files/doc_news/2020/02/NR-08-20_Q4-Financial-Results_EN.pdf"
+    ]
+   },
+   {
+    "kind": "What went wrong",
+    "head": "Ground stress, not grade, set the pace at [[westwood]]",
+    "points": [
+     "Rock at depth is under heavy load and can burst, so some areas could not be mined as planned.",
+     "In August 2020 [[iamgold]] cut reserves by 48% to 618,000 oz.",
+     "On October 30, 2020 a seismic event stopped underground mining. Nobody was hurt."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/1203464/000106299320005386/exhibit99-1.htm"
+    ]
+   },
+   {
+    "kind": "Plan against result",
+    "head": "[[westwood]] has never reached its planned output",
+    "points": [
+     "**Opening:** early 2013 planned, July 2014 actual.",
+     "**Output:** 186,000 oz a year planned, 134,000 oz in its best year, 2024.",
+     "**Cash cost:** US$358 an ounce planned, US$1,530 in 2025."
+    ],
+    "source": [
+     "https://www.iamgold.com/English/investors/news-releases/news-releases-details/2009/IAMGOLD-Releases-Updated-Preliminary-Assessment-Study-on-Westwood-Project/default.aspx",
+     "https://prnewswire.com/news-releases/iamgold-declares-commercial-production-at-westwood-mine-269360151.html",
+     "https://www.sec.gov/Archives/edgar/data/1203464/000162828025006844/q42024managementdiscussion.htm",
+     "https://www.sec.gov/Archives/edgar/data/1203464/000162828026008683/q42025mda.htm"
+    ]
+   },
+   {
+    "kind": "The result",
+    "head": "A US$395M write-off, then a US$455.5M reversal",
+    "points": [
+     "[[iamgold]] wrote off US$395M on [[westwood]] for 2019, when output fell 29%.",
+     "It changed the mining order and pace, and seismic activity fell by about half.",
+     "In 2024 it reversed US$455.5M of write-downs. Both are accounting entries, not cash."
+    ],
+    "source": [
+     "https://s202.q4cdn.com/468687163/files/doc_news/2020/02/NR-08-20_Q4-Financial-Results_EN.pdf",
+     "https://www.sec.gov/Archives/edgar/data/1203464/000106299325000625/exhibit99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/1203464/000162828025006844/q42024managementdiscussion.htm"
+    ]
+   },
+   {
+    "kind": "The lesson",
+    "head": "Ask what limits the mining rate, not just the grade",
+    "points": [
+     "At [[westwood]] it was ground stress. Ask for the seismic history of nearby mines at the same depth.",
+     "Ask how much of the first five years is reserves. Here almost all of it was inferred.",
+     "Check what feeds the mill if mining stops. [[westwood]] had stockpiles and the Grand Duc pit."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/1203464/000106299320005386/exhibit99-1.htm",
+     "https://www.iamgold.com/English/investors/news-releases/news-releases-details/2009/IAMGOLD-Releases-Updated-Preliminary-Assessment-Study-on-Westwood-Project/default.aspx"
+    ]
+   }
   ]
  }
 }
