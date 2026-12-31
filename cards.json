@@ -1211,7 +1211,7 @@
      "**Funding:** [[sumitomo]] paid US$250M of [[iamgold]]'s share of costs in December 2022.",
      "**In return:** 9.7% of [[cote-gosselin]], taking [[iamgold]] down to 60.3%.",
      "**Buyback:** about US$377M in November 2024, including US$23.7M of option fees.",
-     "That was US$127M more than the money it brought in, 23 months later."
+     "That repaid all [[sumitomo]] had put in for [[iamgold]], less gold it had received."
     ],
     "source": [
      "https://www.sec.gov/Archives/edgar/data/1203464/000162828025006844/q42024managementdiscussion.htm"
@@ -1223,7 +1223,7 @@
     "points": [
      "[[franco-nevada]] bought it from a private owner in 2025 for US$1.05B. It is paid after cash operating costs only.",
      "The owners got the right to buy back half, in two steps.",
-     "[[iamgold]] used it in December 2026, at an estimated US$525M. [[sumitomo]] did not take part.",
+     "[[iamgold]] used it in December 2026. The lowest price allowed was US$525M, and the final one isn't public. [[sumitomo]] did not take part.",
      "[[iamgold]]'s royalty falls from 7.5% to 3.75%."
     ],
     "source": [
@@ -1540,7 +1540,7 @@
     "points": [
      "**Shares:** 0.0185 of an [[alamos]] share each, a 34% premium.",
      "**Hedges:** 329,417 oz promised at about US$1,821 to US$1,860 an ounce.",
-     "[[alamos]] spent US$227.9M in the first nine months of 2026 to get rid of what was left.",
+     "[[alamos]] spent US$227.9M in the first nine months of 2026 to cancel most of the rest.",
      "**Left out:** [[argonaut]]'s US and Mexican mines went to its owners in a new company."
     ],
     "source": [
@@ -2711,12 +2711,13 @@
     "kind": "The deal",
     "head": "[[b2gold]] sold two mines for US$100M, half of it in cash",
     "points": [
-     "In 2019 [[calibre]] agreed to pay US$40M in cash, US$10M a year later, US$40M in its own shares and a US$10M note.",
+     "In October 2019 [[calibre]] paid US$40M in cash, with US$10M due a year later, US$40M in its own shares and a US$10M note.",
      "In June 2025 [[equinox]] bought [[calibre]] for about US$1.97B in shares.",
      "That price also covered the Valentine mine in [[canada]]."
     ],
     "source": [
      "https://www.sec.gov/Archives/edgar/data/1429937/000127956919001466/ex991.htm",
+     "https://www.sec.gov/Archives/edgar/data/1429937/000142993719000008/exhibit991-93019.htm",
      "https://www.sec.gov/Archives/edgar/data/1756607/000175660725000004/eqx-20250630financialstate.htm"
     ]
    },
@@ -2751,12 +2752,13 @@
     "kind": "The terms",
     "head": "[[b2gold]] took shares, so it gained when output rose",
     "points": [
-     "Its stake in [[calibre]] went from about 12% to about 31%.",
+     "Its stake in [[calibre]] went from about 12% to about 30%.",
      "The US$10M note paid 2% and could become more shares.",
      "Only US$40M was due in cash on the day, so the mines could help pay for themselves."
     ],
     "source": [
-     "https://www.sec.gov/Archives/edgar/data/1429937/000127956919001466/ex991.htm"
+     "https://www.sec.gov/Archives/edgar/data/1429937/000127956919001466/ex991.htm",
+     "https://www.sec.gov/Archives/edgar/data/1429937/000142993719000008/exhibit991-93019.htm"
     ]
    },
    {
@@ -3252,12 +3254,12 @@
     "kind": "The deal",
     "head": "[[orla]] bought the easy top of a deep deposit",
     "points": [
-     "In November 2017 it got [[camino-rojo]] from [[goldcorp]], which kept a 2% royalty. We could not confirm the price.",
+     "In November 2017 it got [[camino-rojo]] from [[goldcorp]] for 31.9M of its own shares, 19.9% of [[orla]], and a 2% royalty.",
      "It then agreed to pay a neighbour, [[fresnillo]], US$62.8M to widen the pit.",
      "[[equinox]] got the mine by buying [[orla]] in July 2026."
     ],
     "source": [
-     "https://www.sec.gov/Archives/edgar/data/1680056/000110465920132519/tm2034111d1_ex99-03.htm",
+     "https://www.juniorminingnetwork.com/junior-miner-news/press-releases/1439-tsx/ola/37993-orla-mining-announces-completion-of-acquisition-of-camino-rojo-project-from-goldcorp.html",
      "https://www.sec.gov/Archives/edgar/data/1680056/000127956921000240/ex991.htm",
      "https://www.sec.gov/Archives/edgar/data/0001756607/000175660726000013/eqx-20260930financialstate.htm"
     ]
