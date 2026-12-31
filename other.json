@@ -1,12 +1,255 @@
 {
- "howToUpdate": "The Other tab. A tree: an entry with items is a door that opens onto more entries, and an entry with text is something to read. Every id must be unique, lower case with hyphens. text is a list of stanzas or paragraphs; use \\n for line breaks in a poem. kind is poem or passage. This file is public: only add works that are out of copyright, or that the owner wrote.",
- "items": [
-  {"id": "literature", "name": "Literature", "items": [
-   {"id": "poems", "name": "Poems", "items": [
-    {"id": "ozymandias", "name": "Ozymandias", "by": "Percy Bysshe Shelley", "year": "1818", "kind": "poem", "text": [
-     "I met a traveller from an antique land,\nWho said—“Two vast and trunkless legs of stone\nStand in the desert. . . . Near them, on the sand,\nHalf sunk a shattered visage lies, whose frown,\nAnd wrinkled lip, and sneer of cold command,\nTell that its sculptor well those passions read\nWhich yet survive, stamped on these lifeless things,\nThe hand that mocked them, and the heart that fed;\nAnd on the pedestal, these words appear:\nMy name is Ozymandias, King of Kings;\nLook on my Works, ye Mighty, and despair!\nNothing beside remains. Round the decay\nOf that colossal Wreck, boundless and bare\nThe lone and level sands stretch far away.”"]}
-   ]},
-   {"id": "passages", "name": "Passages from books", "items": []}
-  ]}
- ]
+  "howToUpdate": "The Other tab. A tree: an entry with items is a door that opens onto more entries, and an entry with text is something to read. Every id must be unique, lower case with hyphens. text is a list of stanzas or paragraphs; use \\n for line breaks in a poem. kind is poem or passage. This file is public: only add works that are out of copyright, or that the owner wrote. Optional fields: lang (e.g. zh-Hans), note, variants, translation (list of stanzas), summary (list of paragraphs), sources (list of objects with name and HTTPS url). For a text not cleared for public reproduction, externalText may be true with text: [] and the first source linking to the original.",
+  "items": [
+    {
+      "id": "literature",
+      "name": "Literature",
+      "items": [
+        {
+          "id": "poems",
+          "name": "Poems",
+          "items": [
+            {
+              "id": "ozymandias",
+              "name": "Ozymandias",
+              "by": "Percy Bysshe Shelley",
+              "year": "1818",
+              "kind": "poem",
+              "text": [
+                "I met a traveller from an antique land,\nWho said—“Two vast and trunkless legs of stone\nStand in the desert. . . . Near them, on the sand,\nHalf sunk a shattered visage lies, whose frown,\nAnd wrinkled lip, and sneer of cold command,\nTell that its sculptor well those passions read\nWhich yet survive, stamped on these lifeless things,\nThe hand that mocked them, and the heart that fed;\nAnd on the pedestal, these words appear:\nMy name is Ozymandias, King of Kings;\nLook on my Works, ye Mighty, and despair!\nNothing beside remains. Round the decay\nOf that colossal Wreck, boundless and bare\nThe lone and level sands stretch far away.”"
+              ]
+            },
+            {
+              "id": "yong-yu-le-jingkou",
+              "name": "永遇乐·京口北固亭怀古",
+              "by": "辛弃疾",
+              "year": "1205",
+              "kind": "poem",
+              "lang": "zh-Hans",
+              "text": [
+                "千古江山，\n英雄无觅，\n孙仲谋处。\n舞榭歌台，\n风流总被，\n雨打风吹去。\n斜阳草树，\n寻常巷陌，\n人道寄奴曾住。\n想当年，\n金戈铁马，\n气吞万里如虎。",
+                "元嘉草草，\n封狼居胥，\n赢得仓皇北顾。\n四十三年，\n望中犹记，\n烽火扬州路。\n可堪回首，\n佛狸祠下，\n一片神鸦社鼓。\n凭谁问、\n廉颇老矣，\n尚能饭否？"
+              ],
+              "translation": [
+                "The rivers and mountains endure through the ages;\nyet nowhere can a hero be found\nwhere Sun Zhongmou once held sway.\nDancing terraces and singing halls—\nall their former splendour\nhas been battered away by wind and rain.\nGrasses and trees in the setting sun,\nordinary lanes and alleyways:\nthey say Jinu once lived here.\nThink of those days,\nof gleaming spears and armoured horses,\nof a tiger's spirit that could swallow ten thousand miles.",
+                "In the Yuanjia reign, a reckless campaign\nsought the glory of consecrating Mount Langjuxu,\nbut won only a terrified backward glance to the north.\nForty-three years have passed;\nI still see, in memory,\nthe fires of war across Yangzhou.\nHow can I bear to look back?\nBefore the shrine of Bili,\ncrows feed on offerings and village drums sound.\nWho is there to ask:\nLian Po has grown old—\ncan he still eat a hearty meal?"
+              ],
+              "note": "At Beigu Pavilion in Jingkou (present-day Zhenjiang), Xin looks north in 1205 as the Southern Song prepares another campaign against the Jin. Sun Zhongmou is Sun Quan; Jinu is Liu Yu. Their successes contrast with Liu Yilong’s failed northern expedition. Mount Langjuxu evokes Huo Qubing’s ancient victory; Bili was the Northern Wei ruler Tuoba Tao. The final allusion to the ageing general Lian Po asks whether Xin himself can still serve.",
+              "variants": "The main text follows the widely used reading 烽火扬州路; the anthology 《宋词三百首》 transcribed at Wikisource gives 灯火扬州路 instead. Editions also differ in punctuation around 英雄无觅 and 凭谁问.",
+              "sources": [
+                {
+                  "name": "原文：维基文库《永遇乐·京口北固亭怀古》",
+                  "url": "https://zh.wikisource.org/zh-hans/%E4%BA%AC%E5%8F%A3%E5%8C%97%E5%9B%BA%E4%BA%AD%E6%87%B7%E5%8F%A4"
+                },
+                {
+                  "name": "《宋词三百首》— 维基文库（historical anthology）",
+                  "url": "https://zh.wikisource.org/zh-hans/%E5%AE%8B%E8%A9%9E%E4%B8%89%E7%99%BE%E9%A6%96"
+                },
+                {
+                  "name": "注释：智汇云端教材选文",
+                  "url": "https://www.textbookcenter.cn/unitDetail?id=14699"
+                }
+              ]
+            },
+            {
+              "id": "shui-long-yin-jiankang",
+              "name": "水龙吟·登建康赏心亭",
+              "by": "辛弃疾",
+              "year": "约1174年",
+              "kind": "poem",
+              "lang": "zh-Hans",
+              "text": [
+                "楚天千里清秋，\n水随天去秋无际。\n遥岑远目，\n献愁供恨，\n玉簪螺髻。\n落日楼头，\n断鸿声里，\n江南游子。\n把吴钩看了，\n栏杆拍遍，\n无人会，\n登临意。",
+                "休说鲈鱼堪鲙，\n尽西风，\n季鹰归未？\n求田问舍，\n怕应羞见，\n刘郎才气。\n可惜流年，\n忧愁风雨，\n树犹如此！\n倩何人、\n唤取红巾翠袖，\n揾英雄泪！"
+              ],
+              "translation": [
+                "A thousand miles of clear autumn under the skies of Chu;\nthe waters follow the heavens into the boundless distance.\nMy eyes travel to far-off peaks,\noffering me sorrow and stirring resentment,\nshaped like jade hairpins and coiled tresses.\nThe sun sets over the tower;\na solitary wild goose calls,\nand here stands a wanderer south of the Yangtze.\nI have gazed upon my curved sword,\nstruck every stretch of the railing,\nyet no one understands\nwhy I have climbed here.",
+                "Do not speak to me of the delicious sliced perch.\nNow that the west wind blows,\nhas Jiying gone home?\nTo seek fields and houses for oneself—\nwould that not make one ashamed before\nthe lofty spirit of Liu Bei?\nWhat a waste, these passing years,\nspent anxious over wind and rain;\neven the trees have aged like this!\nWhom can I ask\nto summon a woman in red scarf and green sleeves\nto wipe away a hero's tears?"
+              ],
+              "note": "Written at Shangxin Pavilion in Jiankang (modern Nanjing), the poem expresses the frustration of a northern-born Southern Song official who longed to recover lost territory. The usual dating is 1174, although scholars propose earlier dates. Jiying is Zhang Han, who returned home for familiar food; the reference to Liu Bei rejects private wealth, and the ageing trees recall Huan Wen’s lament over passing time.",
+              "variants": "The linked collected text reads 鲈鱼堪鲙 and 栏杆拍遍; 《宋词三百首》 uses 鲈鱼堪脍 and 栏干拍遍. These are chiefly alternative character forms; the meaning is unchanged. Punctuation and phrase breaks differ slightly between editions.",
+              "sources": [
+                {
+                  "name": "原文：维基文库《水龙吟·登建康赏心亭》",
+                  "url": "https://zh.wikisource.org/zh-hans/%E6%B0%B4%E9%BE%8D%E5%90%9F_%28%E8%BE%9B%E6%A3%84%E7%96%BE%29"
+                },
+                {
+                  "name": "《宋词三百首》— 维基文库（historical anthology）",
+                  "url": "https://zh.wikisource.org/zh-hans/%E5%AE%8B%E8%A9%9E%E4%B8%89%E7%99%BE%E9%A6%96"
+                },
+                {
+                  "name": "赏析：香港教育局《中国文学》资料",
+                  "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/resources/lit/24_3688.pdf"
+                },
+                {
+                  "name": "写作年代考辨：香港教育局资料",
+                  "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/resources/lit/25_3688.pdf"
+                }
+              ]
+            },
+            {
+              "id": "po-zhen-zi-chen-tongfu",
+              "name": "破阵子·为陈同甫赋壮词以寄之",
+              "by": "辛弃疾",
+              "year": "南宋",
+              "kind": "poem",
+              "lang": "zh-Hans",
+              "text": [
+                "醉里挑灯看剑，\n梦回吹角连营。\n八百里分麾下炙，\n五十弦翻塞外声，\n沙场秋点兵。",
+                "马作的卢飞快，\n弓如霹雳弦惊。\n了却君王天下事，\n赢得生前身后名，\n可怜白发生。"
+              ],
+              "translation": [
+                "Drunk, I trim the lamp and gaze at my sword;\nin dreams I return to the camps where bugles sound.\nRoasted beef is shared among the men under my banner;\nthe fifty strings ring out with frontier songs;\non the autumn battlefield, the troops assemble.",
+                "Horses fly as swift as Dilu;\nbowstrings crack like sudden thunder.\nTo fulfil the sovereign's great unfinished task,\nto win a name in life and after death—\nalas, my hair has already turned white."
+              ],
+              "note": "Addressed to Chen Tongfu (Chen Liang), a friend who shared Xin’s opposition to abandoning the northern territories. Their political friendship included a meeting in 1188 and exchanges of poetry. Xin imagines military victory, only to return to the reality of age and unrealised ambition. 八百里 evokes a famous ox; 的卢 is the legendary horse associated with Liu Bei.",
+              "variants": "The title appears as 为陈同甫赋壮词以寄之 in the linked Wikisource and school editions; another textual tradition titles it 为陈同甫赋壮语以寄. 梦回 and 梦迴 are alternate written forms. No major difference in the poem’s body is used here.",
+              "sources": [
+                {
+                  "name": "原文：维基文库《破阵子》",
+                  "url": "https://zh.wikisource.org/zh-hans/%E7%A0%B4%E9%99%A3%E5%AD%90_%28%E8%BE%9B%E6%A3%84%E7%96%BE%29"
+                },
+                {
+                  "name": "注释及异题：中国古诗文精读",
+                  "url": "https://www.classicalchineseliterature.org/article.php?article=%E7%A0%B4%E9%99%A3%E5%AD%90%EF%BC%88%E9%86%89%E8%A3%8F%E6%8C%91%E7%87%88%E7%9C%8B%E5%8A%8D%EF%BC%89&class=0&lang=cs&p=0"
+                },
+                {
+                  "name": "历史背景：文史广东《辛弃疾与陈亮“鹅湖之会”》",
+                  "url": "https://www.gdwsw.gov.cn/wsbl/content/post_38151.html"
+                }
+              ]
+            },
+            {
+              "id": "jiang-jin-jiu",
+              "name": "将进酒",
+              "by": "李白",
+              "year": "唐代",
+              "kind": "poem",
+              "lang": "zh-Hans",
+              "text": [
+                "君不见，\n黄河之水天上来，\n奔流到海不复回！\n君不见，\n高堂明镜悲白发，\n朝如青丝暮成雪！\n人生得意须尽欢，\n莫使金樽空对月。\n天生我材必有用，\n千金散尽还复来。",
+                "烹羊宰牛且为乐，\n会须一饮三百杯。\n岑夫子，\n丹丘生，\n将进酒，\n杯莫停。\n与君歌一曲，\n请君为我倾耳听。",
+                "钟鼓馔玉不足贵，\n但愿长醉不复醒。\n古来圣贤皆寂寞，\n惟有饮者留其名。\n陈王昔时宴平乐，\n斗酒十千恣欢谑。",
+                "主人何为言少钱？\n径须沽取对君酌。\n五花马，\n千金裘，\n呼儿将出换美酒，\n与尔同销万古愁。"
+              ],
+              "translation": [
+                "Do you not see?\nThe waters of the Yellow River descend from heaven,\nrushing to the sea, never to return!\nDo you not see?\nIn the great hall's bright mirror, we grieve at our white hair,\nblack as silk at dawn, snow by evening.\nWhen life favours you, savour joy to the full;\nnever let a golden cup stand empty beneath the moon.\nHeaven gave me talents that must have a purpose;\nthough I spend a thousand pieces of gold, they will come again.",
+                "Let us cook sheep and slaughter cattle for our feast;\nwe ought to drink three hundred cups at a sitting.\nMaster Cen,\nmy friend Danqiu,\nbring on the wine—\nlet the cups never rest.\nI shall sing you a song;\nplease listen closely to me.",
+                "The drums, bells and delicacies of the wealthy are worth little;\nI wish only to remain drunk and never wake.\nSince antiquity, sages and worthies have languished in obscurity;\nonly the drinkers have left their names.\nOnce the Prince of Chen feasted at Pingle Palace,\nspending ten thousand coins on a measure of wine, reveling without restraint.",
+                "Why, host, do you speak of having too little money?\nGo straight out, buy wine, and drink with me.\nMy fine dappled horse,\nmy thousand-gold fur cloak—\ntell the boy to take them and exchange them for good wine,\nand together we shall dissolve the sorrows of all the ages."
+              ],
+              "note": "Li Bai reworks an old Yuefu song title into a poem about fleeting time, friendship, talent and frustrated ambition. He addresses Cen Xun and Yuan Danqiu; the Prince of Chen refers to the poet Cao Zhi. The precise composition date is disputed. The text here follows a commonly transmitted received version, rather than the substantially different early Dunhuang manuscripts.",
+              "variants": "The Dunhuang manuscript is titled 惜樽空 (also written 惜罇空), has 天生吾徒有俊才 instead of 天生我材必有用, and lacks 将进酒，杯莫停. The received text also circulates with 不愿醒 instead of 不复醒, and 消/销 in the final line. These are documented textual alternatives, not corrections to the version shown.",
+              "sources": [
+                {
+                  "name": "原文及校异：维基文库《将进酒》",
+                  "url": "https://zh.wikisource.org/zh/%E5%B0%87%E9%80%B2%E9%85%92_%28%E6%9D%8E%E7%99%BD%29"
+                },
+                {
+                  "name": "敦煌本：维基文库《惜罇空》",
+                  "url": "https://zh.wikisource.org/wiki/%E6%83%9C%E7%BD%87%E7%A9%BA"
+                },
+                {
+                  "name": "版本研究：全国哲学社会科学工作办公室",
+                  "url": "https://www.nopss.gov.cn/n1/2022/0711/c431454-32472193.html"
+                }
+              ]
+            },
+            {
+              "id": "qin-yuan-chun-xue",
+              "name": "沁园春·雪",
+              "by": "毛泽东",
+              "year": "1936",
+              "kind": "poem",
+              "lang": "zh-Hans",
+              "text": [],
+              "externalText": true,
+              "note": "Written in northern Shaanxi in February 1936 after the Long March. Mao circulated the poem during the Chongqing negotiations in 1945; its appearance in the Xinmin Evening News that November brought it to a broad audience. It uses the classical ci form to connect the Chinese landscape, imperial history and modern political change.",
+              "variants": "Published transcriptions differ in the character 蜡 versus 腊 in the elephant image. The People's Daily Party History article uses 蜡, while an earlier People's Daily account uses 腊.",
+              "summary": [
+                "The poem presents a vast winter landscape as a setting for historical reflection. It weighs past rulers against the possibilities of the present, shifting from the beauty of the country to a confident assertion of a new political generation."
+              ],
+              "sources": [
+                {
+                  "name": "原文及背景：人民网党史《纵横捭阖：欲与天公试比高》",
+                  "url": "https://dangshi.people.com.cn/n1/2021/0706/c436975-32149756.html"
+                },
+                {
+                  "name": "初次发表：人民网《新闻战线》",
+                  "url": "https://paper.people.com.cn/xwzx/html/2019-08/01/content_1944585.htm"
+                },
+                {
+                  "name": "异文参照：人民网《毛泽东重庆谈判珍贵照片》",
+                  "url": "https://military.people.com.cn/n/2014/0828/c1011-25558565.html"
+                }
+              ]
+            },
+            {
+              "id": "shui-diao-ge-tou-swimming",
+              "name": "水调歌头·游泳",
+              "by": "毛泽东",
+              "year": "1956",
+              "kind": "poem",
+              "lang": "zh-Hans",
+              "text": [],
+              "externalText": true,
+              "note": "Composed after Mao swam across the Yangtze at Wuhan in June 1956, while the first Wuhan Yangtze River Bridge was under construction. The poem was published in the inaugural issue of 《诗刊》 in January 1957. Its mixture of personal experience, classical references and anticipation of large-scale engineering reflects the industrial-development ambitions of the period.",
+              "variants": "A December 1956 manuscript sent to Huang Yanpei used the particle 乎 where Mao later explicitly requested 夫 in the Confucian quotation. The later published form follows that correction.",
+              "summary": [
+                "Swimming across the river becomes an emblem of confidence amid change. The poem links the current of time to human efforts to overcome geographical barriers and transform the landscape through infrastructure."
+              ],
+              "sources": [
+                {
+                  "name": "原文及注释：新乡市纪委监委转载《毛泽东诗词鉴赏》（河北人民出版社，1996）",
+                  "url": "https://www.xxjjjcw.gov.cn/sitesources/xxjjjcw/page_pc/ctwh/wxzpzs/article82f54aae5c3c4e878c568b5af3058ca1.html"
+                },
+                {
+                  "name": "背景：人民网《毛泽东诗词中的江》",
+                  "url": "https://dangshi.people.com.cn/n1/2019/0322/c85037-30989353.html"
+                },
+                {
+                  "name": "手稿校订：中国共产党新闻网",
+                  "url": "https://cpc.people.com.cn/n1/2023/1230/c443712-40149832.html"
+                }
+              ]
+            },
+            {
+              "id": "qin-yuan-chun-changsha",
+              "name": "沁园春·长沙",
+              "by": "毛泽东",
+              "year": "1925",
+              "kind": "poem",
+              "lang": "zh-Hans",
+              "text": [],
+              "externalText": true,
+              "note": "Written during a return to Orange Isle in the Xiang River in Changsha in 1925, when the young Mao was engaged in revolutionary politics. It recalls his formative student years in Hunan. Research in People's Daily notes a 1949 appearance in Xiao San’s biography, before the poem's inclusion in 《诗刊》 in 1957.",
+              "variants": "Modern transcriptions vary in punctuation, including the final sentence-ending mark. No substantive alternative wording was confirmed in the sources linked here.",
+              "summary": [
+                "An autumn view of the Xiang River prompts the speaker to consider who will determine the country's future. Memories of youthful intellectual and political activism answer that question with a vision of collective agency."
+              ],
+              "sources": [
+                {
+                  "name": "原文及背景：人民网文化频道",
+                  "url": "https://culture.people.com.cn/n/2014/0504/c87423-24971699.html"
+                },
+                {
+                  "name": "发表史：人民网理论频道《毛泽东诗词是如何发表的》",
+                  "url": "https://theory.people.com.cn/n1/2025/1215/c415239-40624246.html"
+                },
+                {
+                  "name": "注释：中共湖南省委老干部局",
+                  "url": "https://www.hnlgbj.gov.cn/lgbj/25/content_11936.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "passages",
+          "name": "Passages from books",
+          "items": []
+        }
+      ]
+    }
+  ]
 }
