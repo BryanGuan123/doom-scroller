@@ -72,6 +72,8 @@ export function initMap({D, P, esc, rich, host}) {
   const src = l => [].concat(l.source || []).filter(u => /^https:\/\//.test(u)).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('');
   const onMap = s => rich(s).replaceAll('href="#', 'href="#map-');
   const story = d => `<a class="go" href="#deal-${esc(d.id)}">Read the story</a>`;
+  // A mine opens its deal's cards in the feed; name the deal only if the mine is in several.
+  const stories = id => { const ds = [...dealsOf(id)].map(d => byId[d]).filter(Boolean); return ds.map(d => `<a class="go" href="#deal-${esc(d.id)}">${ds.length > 1 ? 'Read ' + esc(d.name) : 'Read the story'}</a>`).join(''); };
   const dealRow = d => `<li><b>${esc(d.name)}</b><p>${onMap(d.intro)}.</p><div class="lk">${story(d)}${view === 'deal' ? '' : `<a href="#map-deal-${esc(d.id)}">Map of this deal</a>`}</div></li>`;
   const other = (l, id) => P[l.from === id ? l.to : l.from];
   const linkRow = (l, head) => `<li><b>${esc(head)}</b><p>${esc(l.text)}</p><div class="lk">${src(l)}</div></li>`;
@@ -80,7 +82,7 @@ export function initMap({D, P, esc, rich, host}) {
     sel = s; let on = null, h = '';
     if (s?.p) {
       const p = P[s.p]; on = links.filter(l => touches(l, s.p));
-      h = `<h2>${esc(p.name)}</h2>${s.p === focus ? '' : `<div class="lk"><a class="go" href="#map-${esc(s.p)}">See everyone linked to ${esc(p.name)}</a></div>`}<ul>${on.map(l => linkRow(l, other(l, s.p).name)).join('')}</ul>`;
+      h = `<h2>${esc(p.name)}</h2>${s.p === focus && p.floor !== 'mines' ? '' : `<div class="lk">${p.floor === 'mines' ? stories(s.p) : `<a class="go" href="#map-${esc(s.p)}">See everyone linked to ${esc(p.name)}</a>`}</div>`}<ul>${on.map(l => linkRow(l, other(l, s.p).name)).join('')}</ul>`;
     } else if (s) {
       const l = L[s.l]; on = [l]; h = `<h2>${esc(P[l.from].name)} and ${esc(P[l.to].name)}</h2><ul>${linkRow(l, l.ds.map(d => byId[d]?.name || d).join(', '))}</ul>`;
     } else if (view === 'all') h = '<h2>Every deal</h2><p>Tap a bubble or line for details. Drag to move, pinch to zoom.</p>';
