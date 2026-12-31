@@ -44,7 +44,7 @@ header select{margin-left:auto;height:44px;max-width:52vw;padding:0 12px;border:
 #count{font-size:14px;color:var(--soft);white-space:nowrap}
 @media(max-width:480px){#count{display:none}}
 </style>
-<header><h1 id="name">Mining deals</h1><a id="back" href="#" hidden>‹ All deals</a><select id="view" aria-label="What to read"><option value="">All deals, shuffled</option></select><select id="item" aria-label="Show on the map" hidden></select><span id="count" role="status"></span></header>
+<header><h1 id="name">Mining deals</h1><a id="back" href="#" hidden>‹ All deals</a><a id="swap" href="#list">List</a><select id="view" aria-label="What to read"><option value="">All deals, shuffled</option></select><select id="item" aria-label="Show on the map" hidden></select><span id="count" role="status"></span></header>
 <style>
 main{position:relative}
 .feed{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;outline-offset:-4px}
@@ -155,9 +155,21 @@ main{position:relative}
 .opts .idk{grid-column:1/-1;border-color:transparent;background:none;color:var(--soft);min-height:44px}
 .opts button.yes{background:var(--ink);color:var(--bg);border-color:var(--ink)}.opts .yes::before{content:"✓ "}
 .lit .idk{display:none}.opts button.no{text-decoration:line-through}.opts button.off{opacity:.45}
+#list{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
+#list table{border-collapse:separate;border-spacing:0;width:max-content;font-size:15px;line-height:1.36}
+#list th,#list td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+#list td{width:228px;max-width:228px}#list td.s{width:150px;max-width:150px}
+#list thead th{position:sticky;top:0;z-index:1;padding:8px 14px;background:var(--bg);font-size:14px;color:var(--soft)}
+#list tr>:first-child{position:sticky;left:0;z-index:1;width:118px;max-width:118px}#list thead tr>:first-child{z-index:2}
+#list tbody th{background:color-mix(in srgb,var(--o) var(--mix),var(--base))}
+#list tbody th a{display:block;font-size:17px;line-height:1.2;font-weight:800;font-stretch:85%;text-underline-offset:.16em;text-decoration-thickness:1px}
+#list tbody tr{cursor:pointer}
+#swap{margin-left:auto;display:inline-flex;align-items:center;height:44px;padding:0 13px;border:1px solid var(--edge);border-radius:6px;background:var(--ctl);font-weight:700;text-decoration:none}
+#swap+select{margin-left:0;flex:0 1 auto}
 .none{padding:32px 20px;font:500 18px/1.5 Archivo,Arial,sans-serif}
 </style>
 <section id="other" aria-label="Other" hidden></section>
+<section id="list" tabindex="0" aria-label="List of deals" hidden></section>
 <section id="quiz" aria-label="Quiz" hidden></section>
 <section id="settings" aria-label="Settings" hidden><label><b>Dark mode</b><small>Light text on dark backgrounds</small><input id="dark" type="checkbox" role="switch"></label></section></main>
 <style>
@@ -244,27 +256,41 @@ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){
 }},{threshold:.55});
 const watch=el=>el.querySelectorAll('.card:not([data-w])').forEach(c=>{c.dataset.w=1;io.observe(c)});
 const count=()=>$('count').textContent=`${seen.size} of ${feed.length} read`;
-let pos=0,cur='',inMap=false,openMap,openQuiz,shown=null;
+let pos=0,cur='',inMap=false,openMap,openQuiz,home='#',shown=null;
 const openOther=initOther({esc}),TABS=['tfeed','tmap','tquiz','tother','tset'];
 function route(){
-  const id=decodeURIComponent(location.hash.slice(1)),map=id==='map'||id.startsWith('map-'),oth=id==='other'||id.startsWith('other-'),set=id==='settings',quiz=id==='quiz',tab=map?'tmap':quiz?'tquiz':oth?'tother':set?'tset':'tfeed';
+  const id=decodeURIComponent(location.hash.slice(1)),map=id==='map'||id.startsWith('map-'),oth=id==='other'||id.startsWith('other-'),set=id==='settings',quiz=id==='quiz',menu=id==='list',tab=map?'tmap':quiz?'tquiz':oth?'tother':set?'tset':'tfeed';
   if(!inMap&&!cur)pos=all.scrollTop;
-  inMap=map||oth||set||quiz;$('quiz').hidden=!quiz;openQuiz(quiz);$('settings').hidden=!set;$('mapv').hidden=$('item').hidden=!map;$('other').hidden=!oth;view.hidden=$('count').hidden=inMap;
+  inMap=map||oth||set||quiz||menu;$('list').hidden=!menu;$('quiz').hidden=!quiz;openQuiz(quiz);$('settings').hidden=!set;$('mapv').hidden=$('item').hidden=!map;$('other').hidden=!oth;view.hidden=$('count').hidden=inMap;
   for(const t of TABS)t===tab?$(t).setAttribute('aria-current','page'):$(t).removeAttribute('aria-current');
   $(tab).href=location.hash||'#';
   const title=(name,back,label)=>{$('name').textContent=name;$('name').hidden=!!back;$('back').hidden=!back;if(back){$('back').href=back;$('back').textContent='‹ '+label}};
   if(oth){all.hidden=one.hidden=true;const h=location.hash;openOther(id.slice(6)).then(o=>{if(location.hash===h)title(o.name,o.back,o.backName)});return}
+  $('swap').hidden=!(menu||id==='');$('swap').href=menu?'#':'#list';$('swap').textContent=menu?'Cards':'List';if(menu||id==='')home='#'+id;
+  if(menu){all.hidden=one.hidden=true;title('All deals');return}
   if(quiz){all.hidden=one.hidden=true;title('Quiz');return}
   if(set){all.hidden=one.hidden=true;title('Settings');return}
   title('Mining deals');
   if(map){all.hidden=one.hidden=$('back').hidden=true;$('name').hidden=false;openMap(id.slice(4));return}
   const deal=id.startsWith('deal-')&&D.deals.find(d=>d.id===id.slice(5)),p=!deal&&Object.hasOwn(P,id)&&P[id];
-  cur=deal||p?id:'';view.value=cur;title('Mining deals',cur&&'#','All deals');one.hidden=!cur;all.hidden=!!cur;if(cur&&cur===shown)return;shown=cur;
+  cur=deal||p?id:'';view.value=cur;title('Mining deals',cur&&home,'All deals');one.hidden=!cur;all.hidden=!!cur;if(cur&&cur===shown)return;shown=cur;
   if(!cur){all.scrollTop=pos;all.focus({preventScroll:true});return}
   const yr=c=>c.story?0:c.n<0?9999:+c.evs[c.n].when;
   const list=cards.filter(c=>deal?c.d===deal:c.raw.includes(`[[${id}]]`)||c.raw.includes(`[[${id}|`)||(c.n<0&&(c.d.intro.includes(`[[${id}]]`)||c.d.id===id))).sort((a,b)=>yr(a)-yr(b));
   one.innerHTML=list.map(c=>html(c,deal?'deal':'')).join('')+`<section class="card end"><div><h2>End of ${esc((deal||p).name)}</h2><p>${list.length} cards.</p><div class="act"><a class="go" href="#">Back to all deals</a></div></div></section>`;
   one.scrollTop=0;watch(one);one.focus({preventScroll:true});
+}
+// One row per deal, built from the cards and links, so a new deal gets its row by itself.
+function table(){
+  const row=(d,di)=>{
+    const head=(...ks)=>{for(const k of ks){const c=(T[d.id]||[]).find(c=>c.kind===k);if(c)return esc(plain(c.head))}return ''};
+    const ls=D.links.filter(l=>l.deals.split(',').some(x=>x.trim()===d.id)),mine=P[d.id]?.floor==='mines'?d.id:ls.flatMap(l=>[l.from,l.to]).find(i=>P[i].floor==='mines');
+    const near=f=>[...new Set(ls.filter(l=>!l.past&&(l.from===mine||l.to===mine)).map(l=>l.from===mine?l.to:l.from).filter(i=>P[i].floor===f))].map(i=>esc(P[i].name)).join(', ');
+    const own=near('companies'),st=['now','past'].map(h=>[h,(d.streams||[]).filter(s=>s.held===h).map(s=>esc(P[s.party]?.name||s.party))]).filter(x=>x[1].length).map(([h,n])=>(h==='now'?'Now: ':'Past: ')+n.join(', ')).join('<br>');
+    const yrs=d.timeline.map(t=>t.when),name=P[mine]&&P[mine].name!==d.name?`${d.name} (${P[mine].name})`:d.name;
+    return [name,`<tr style="--o:${ORE[di%ORE.length]}" data-id="${esc(d.id)}"><th scope="row"><a href="#deal-${esc(d.id)}">${esc(name)}</a></th><td>${head('The deal')||esc(plain(d.intro))}</td><td>${head('What went wrong','Plan against result','What happened')}</td><td>${head('Who made money','The result')}</td><td class="s">${near('countries')}</td><td class="s">${own}</td><td class="s">${st||'None'}</td><td class="s">${esc(yrs[0])} to ${esc(yrs.at(-1))}</td></tr>`]};
+  $('list').innerHTML='<table><thead><tr><th scope="col">Mine</th><th scope="col">The deal</th><th scope="col">What happened</th><th scope="col">Who won or lost</th><th scope="col">Country</th><th scope="col">Owner now</th><th scope="col">Streams</th><th scope="col">Years</th></tr></thead><tbody>'+D.deals.map(row).sort((a,b)=>a[0].localeCompare(b[0])).map(x=>x[1]).join('')+'</tbody></table>';
+  $('list').onclick=e=>{const t=e.target.closest('tr[data-id]');if(t&&!e.target.closest('a'))location.hash='deal-'+t.dataset.id};
 }
 $('dark').checked=document.documentElement.dataset.theme==='dark';
 $('dark').onchange=e=>{setTheme(e.target.checked);try{localStorage.setItem('theme',e.target.checked?'dark':'light')}catch{}};
@@ -287,7 +313,7 @@ P=Object.fromEntries(D.parties.map(p=>[p.id,p]));build();feed=cards.filter(c=>c.
   view.insertAdjacentHTML('beforeend',`<optgroup label="Full stories">${D.deals.map(d=>opt('deal-'+d.id,d.name)).join('')}</optgroup>`+[['financiers','Financiers'],['companies','Companies'],['countries','Countries']].map(([k,l])=>`<optgroup label="${l}">${D.parties.filter(p=>p.floor===k).sort(az).map(p=>opt(p.id,p.name)).join('')}</optgroup>`).join(''));
   // mines reached by tapping a name but not listed as a story still need a value to show
   view.insertAdjacentHTML('beforeend',`<optgroup label="Mines">${D.parties.filter(p=>p.floor==='mines').sort(az).map(p=>opt(p.id,p.name)).join('')}</optgroup>`);
-  openMap=initMap({D,P,esc,rich,host});openQuiz=initQuiz({D,P,ORE,esc,plain});
+  openMap=initMap({D,P,esc,rich,host});table();openQuiz=initQuiz({D,P,ORE,esc,plain});
   queue=shuffle(feed.filter(c=>!seen.has(c.key)));
   // Phones keep the app alive in the background: when it comes back after 30 minutes, pick up new deals.
   let left=0;
