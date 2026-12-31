@@ -1,0 +1,12 @@
+{
+ "howToUpdate": "The Other tab. A tree: an entry with items is a door that opens onto more entries, and an entry with text is something to read. Every id must be unique, lower case with hyphens. text is a list of stanzas or paragraphs; use \\n for line breaks in a poem. kind is poem or passage. This file is public: only add works that are out of copyright, or that the owner wrote.",
+ "items": [
+  {"id": "literature", "name": "Literature", "items": [
+   {"id": "poems", "name": "Poems", "items": [
+    {"id": "ozymandias", "name": "Ozymandias", "by": "Percy Bysshe Shelley", "year": "1818", "kind": "poem", "text": [
+     "I met a traveller from an antique land,\nWho said—“Two vast and trunkless legs of stone\nStand in the desert. . . . Near them, on the sand,\nHalf sunk a shattered visage lies, whose frown,\nAnd wrinkled lip, and sneer of cold command,\nTell that its sculptor well those passions read\nWhich yet survive, stamped on these lifeless things,\nThe hand that mocked them, and the heart that fed;\nAnd on the pedestal, these words appear:\nMy name is Ozymandias, King of Kings;\nLook on my Works, ye Mighty, and despair!\nNothing beside remains. Round the decay\nOf that colossal Wreck, boundless and bare\nThe lone and level sands stretch far away.”"]}
+   ]},
+   {"id": "passages", "name": "Passages from books", "items": []}
+  ]}
+ ]
+}
