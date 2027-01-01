@@ -1,0 +1,381 @@
+{
+ "about": "Timeline mode: one entry per deal id, drawn by timeline.js. Amounts are US$ millions. raised is money from outside (shares, loans, leases). mine is operating cash flow. spent is capital, purchase payments and capitalised exploration. Every year needs text and a source. note says what a figure leaves out. tag is a short label on the chart. Facts come from the case study in Google Drive.",
+ "timelines": {
+  "mulatos": {
+   "name": "Mulatos complex",
+   "covers": "Mulatos, La Yaqui Grande and PDA",
+   "intro": [
+    "Until 2006 investors paid for everything. Since 2007 the mine has mostly paid for itself.",
+    "Money raised later for the whole company is not in the bars. Small years are drawn slightly taller so that they show."
+   ],
+   "years": [
+    {
+     "year": 2001,
+     "raised": 0.6,
+     "mine": 0,
+     "spent": 0.5,
+     "tag": "Bought",
+     "note": "Alamos Minerals’ side only. National Gold’s spending is not included.",
+     "text": [
+      "**Mulatos:** National Gold agrees to buy it for C$11.7M plus a royalty, paid in stages to 2003.",
+      "Alamos Minerals joins as partner and sells US$0.6M of shares."
+     ],
+     "source": [
+      "https://s24.q4cdn.com/779615370/files/doc_financials/annual/Annual_Report_2001.pdf",
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000113717105000413/main40f.htm"
+     ]
+    },
+    {
+     "year": 2002,
+     "raised": 2.7,
+     "mine": 0,
+     "spent": 2.1,
+     "note": "Alamos Minerals’ side only. National Gold’s spending is not included.",
+     "text": [
+      "**Mulatos:** Alamos Minerals sells US$2.7M of shares. It spends US$1.7M on the project and lends National Gold US$0.5M."
+     ],
+     "source": [
+      "https://s24.q4cdn.com/779615370/files/doc_financials/annual/Annual_Report_2002.pdf"
+     ]
+    },
+    {
+     "year": 2003,
+     "raised": 18.5,
+     "mine": 0,
+     "spent": 6.7,
+     "note": "Spending includes a US$1.8M note left from 2002.",
+     "text": [
+      "The partners merge in February to form Alamos.",
+      "It raises US$14.7M in shares and borrows US$3.8M at 12% to finish paying for the mine."
+     ],
+     "source": [
+      "https://s24.q4cdn.com/779615370/files/doc_financials/annual/Annual_Report_2004.pdf",
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000113717105000413/main40f.htm"
+     ]
+    },
+    {
+     "year": 2004,
+     "raised": 51.8,
+     "mine": 0,
+     "spent": 28.7,
+     "text": [
+      "Two share sales raise US$44.1M. Warrants and options bring the rest.",
+      "**Mulatos:** construction starts. The 12% loan is repaid in December."
+     ],
+     "source": [
+      "https://s24.q4cdn.com/779615370/files/doc_financials/annual/Annual_Report_2004.pdf",
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000113717105000413/main40f.htm"
+     ]
+    },
+    {
+     "year": 2005,
+     "raised": 49.8,
+     "mine": 0,
+     "spent": 57.9,
+     "tag": "Mine built",
+     "note": "Start-up also used US$12.7M of operating cash, not in the bar.",
+     "text": [
+      "A convertible bond raises US$40.3M. Leases, a bank loan and shares add US$9.5M.",
+      "**Mulatos:** most of the US$74M mine is built, and ore stacking begins."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000113717107000351/newsrelease.htm",
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000113717107000351/mda.htm",
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000119312515114382/d898339dex991.htm"
+     ]
+    },
+    {
+     "year": 2006,
+     "raised": 23.3,
+     "mine": 0,
+     "spent": 22.1,
+     "note": "Operations used US$0.7M of cash, not in the bar.",
+     "text": [
+      "Warrants and options bring US$18.9M, and equipment leases US$4.4M.",
+      "About 97% of the bond turns into shares in June.",
+      "**Mulatos:** commercial production from April."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000113717107000351/newsrelease.htm",
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000113717107000351/mda.htm",
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000119312515114382/d898339dex991.htm"
+     ]
+    },
+    {
+     "year": 2007,
+     "raised": 0,
+     "mine": 20.9,
+     "spent": 14.9,
+     "note": "Mine cash is the whole company’s, after tax and head office. Mulatos was its only mine.",
+     "text": [
+      "The mine starts to pay its own way.",
+      "A bank loan, drawn to US$7M during the year, is fully repaid by December. It is not in the bar."
+     ],
+     "source": [
+      "https://s24.q4cdn.com/779615370/files/doc_financials/annual/Annual_Report_2007.pdf"
+     ]
+    },
+    {
+     "year": 2008,
+     "raised": 0,
+     "mine": 65.8,
+     "spent": 25.0,
+     "note": "Mine cash is the whole company’s, after tax and head office. Mulatos was its only mine.",
+     "text": [
+      "Cash from the mine triples.",
+      "Alamos pays off US$8.6M of equipment leases."
+     ],
+     "source": [
+      "https://s24.q4cdn.com/779615370/files/doc_financials/2009/q4/AGI-Q4-09-FS-FINAL.pdf"
+     ]
+    },
+    {
+     "year": 2009,
+     "raised": 0,
+     "mine": 95.6,
+     "spent": 36.6,
+     "note": "Mine cash is the whole company’s, after tax and head office. Mulatos was its only mine. Spending is also company-wide.",
+     "text": [
+      "Alamos sells US$62.2M of shares. That is left out of the bar, as the filings we read do not tie it to Mulatos."
+     ],
+     "source": [
+      "https://s24.q4cdn.com/779615370/files/doc_financials/2009/q4/AGI-Q4-09-FS-FINAL.pdf",
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000119312513013178/d467792dex995.htm"
+     ]
+    },
+    {
+     "year": 2010,
+     "raised": 0,
+     "mine": 89.6,
+     "spent": 52.0,
+     "note": "Mine cash is the whole company’s, after tax and head office. Mulatos was its only mine.",
+     "text": [
+      "**Escondida:** US$19.6M goes on digging down to this high-grade zone.",
+      "**Mulatos:** leach pad US$12.1M, crusher US$7.7M."
+     ],
+     "source": [
+      "https://s24.q4cdn.com/779615370/files/doc_financials/2010/q4/AGI-Q4-10-MDA-FINAL.pdf"
+     ]
+    },
+    {
+     "year": 2011,
+     "raised": 0,
+     "mine": 106.5,
+     "spent": 67.6,
+     "tag": "Escondida",
+     "note": "Company-wide mine cash, as in 2010.",
+     "text": [
+      "**Escondida:** US$31.2M of digging and US$17.3M for a small mill to treat its richer ore."
+     ],
+     "source": [
+      "https://s24.q4cdn.com/779615370/files/doc_financials/2011/q4/2011-MDA_FINAL.pdf"
+     ]
+    },
+    {
+     "year": 2012,
+     "raised": 0,
+     "mine": 184.6,
+     "spent": 38.2,
+     "note": "Company-wide mine cash, as in 2010.",
+     "text": [
+      "**Escondida:** finished, for about US$61M since 2009.",
+      "Mine cash jumps to US$184.6M."
+     ],
+     "source": [
+      "https://s24.q4cdn.com/779615370/files/doc_financials/2012/q4/Q4-2012-MDA_FINAL.pdf",
+      "https://www.sec.gov/Archives/edgar/data/1178819/000119312514124304/d701192dex991.htm"
+     ]
+    },
+    {
+     "year": 2013,
+     "raised": 0,
+     "mine": 86.6,
+     "spent": 39.6,
+     "note": "Company-wide mine cash, as in 2010.",
+     "text": [
+      "Mine cash falls by more than half.",
+      "**Victor and San Carlos:** US$5.6M on the next deposits to be mined."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000119312514124304/d701192dex992.htm"
+     ]
+    },
+    {
+     "year": 2014,
+     "raised": 0,
+     "mine": 32.8,
+     "spent": 51.9,
+     "note": "Company-wide mine cash, as in 2010.",
+     "text": [
+      "Spending passes mine cash for the first time since 2006.",
+      "**San Carlos and Victor:** US$10.9M, plus US$3.3M for a bridge."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000119312515114382/d898339dex992.htm"
+     ]
+    },
+    {
+     "year": 2015,
+     "raised": 0,
+     "mine": 0,
+     "spent": 45.0,
+     "note": "Mine cash was about zero: US$0.5M company-wide to June, then minus US$0.7M at the mine.",
+     "text": [
+      "Alamos merges with AuRico in July and is no longer a one-mine company."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000117881916000068/ex99212312015mda.htm",
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000119312515287440/d60232dex993.htm"
+     ]
+    },
+    {
+     "year": 2016,
+     "raised": 0,
+     "mine": 59.7,
+     "spent": 32.9,
+     "text": [
+      "Mine cash recovers to US$59.7M. From here the figures are for Mulatos alone."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000117881917000025/ex992.htm"
+     ]
+    },
+    {
+     "year": 2017,
+     "raised": 0,
+     "mine": 64.3,
+     "spent": 43.9,
+     "text": [
+      "**La Yaqui Phase I:** finished for US$12.5M this year. Commercial production starts in September."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/1178819/000117881918000019/ex99312312017q4mdausingq3f.htm"
+     ]
+    },
+    {
+     "year": 2018,
+     "raised": 0,
+     "mine": 71.0,
+     "spent": 35.3,
+     "text": [
+      "Growth spending is US$25.2M, and upkeep US$7.2M."
+     ],
+     "source": [
+      "https://s24.q4cdn.com/779615370/files/doc_financials/2019/q4/MD-A-Q4-2019-FINAL.pdf"
+     ]
+    },
+    {
+     "year": 2019,
+     "raised": 0,
+     "mine": 41.5,
+     "spent": 54.2,
+     "text": [
+      "**Cerro Pelon:** built, and opens late in the year.",
+      "**Mulatos:** the royalty ends in March, at 2M oz."
+     ],
+     "source": [
+      "https://s24.q4cdn.com/779615370/files/doc_financials/2019/q4/MD-A-Q4-2019-FINAL.pdf",
+      "https://www.sec.gov/Archives/edgar/data/1178819/000117881921000019/ex992managementdiscussiona.htm"
+     ]
+    },
+    {
+     "year": 2020,
+     "raised": 0,
+     "mine": 110.5,
+     "spent": 42.1,
+     "text": [
+      "**La Yaqui Grande:** Alamos goes ahead in the third quarter, at a planned US$137M. The first US$12.0M is spent."
+     ],
+     "source": [
+      "https://s24.q4cdn.com/779615370/files/doc_financials/2020/q4/MD-A-Q4-2020-FINAL.pdf",
+      "https://www.sec.gov/Archives/edgar/data/1178819/000117881921000019/ex992managementdiscussiona.htm"
+     ]
+    },
+    {
+     "year": 2021,
+     "raised": 0,
+     "mine": 32.1,
+     "spent": 128.3,
+     "tag": "La Yaqui Grande built",
+     "text": [
+      "**La Yaqui Grande:** the main building year. Growth spending across the district is US$103.7M.",
+      "The mine pays for a quarter of it. The rest comes from the company’s other cash."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/1178819/000117881923000015/ex99212312022mda.htm"
+     ]
+    },
+    {
+     "year": 2022,
+     "raised": 0,
+     "mine": 25.9,
+     "spent": 62.7,
+     "text": [
+      "**La Yaqui Grande:** finished for US$161M, against the US$137M planned."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/1178819/000117881923000015/ex99212312022mda.htm",
+      "https://www.sec.gov/Archives/edgar/data/1178819/000117881921000019/ex992managementdiscussiona.htm"
+     ]
+    },
+    {
+     "year": 2023,
+     "raised": 0,
+     "mine": 172.5,
+     "spent": 30.4,
+     "text": [
+      "**La Yaqui Grande:** its first full year lifts mine cash to US$172.5M.",
+      "**Mulatos:** new ore stops at the main pile in December."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/1178819/000117881924000028/ex99212312023mda.htm",
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000117881926000094/ex991alamosgoldq32026earni.htm"
+     ]
+    },
+    {
+     "year": 2024,
+     "raised": 0,
+     "mine": 260.0,
+     "spent": 20.1,
+     "text": [
+      "The best year so far: US$239.9M left after spending.",
+      "**PDA:** the plan for a US$165M underground mine and mill is published."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/1178819/000117881926000032/ex99212312025mda.htm",
+      "https://bnamericas.com/en/news/alamos-gold-announces-development-plan-for-puerto-del-aire-outlining-an-attractive-high-return-project"
+     ]
+    },
+    {
+     "year": 2025,
+     "raised": 0,
+     "mine": 251.6,
+     "spent": 30.1,
+     "text": [
+      "**PDA:** growth spending rises to US$15.1M, ahead of the main PDA build.",
+      "**La Yaqui Grande:** 143,000 oz left at year end."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/1178819/000117881926000032/ex99212312025mda.htm",
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000117881926000026/ex991alamosgoldreportsmine.htm"
+     ]
+    },
+    {
+     "year": 2026,
+     "raised": 0,
+     "mine": 230.4,
+     "spent": 69.7,
+     "tag": "PDA",
+     "note": "Nine months, to the end of September.",
+     "text": [
+      "**PDA:** US$72.9M of the US$165M has been spent. The mill is due in mid-2027.",
+      "**La Yaqui Grande:** mining ends in the first half of 2027."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/0001178819/000117881926000094/ex991alamosgoldq32026earni.htm"
+     ]
+    }
+   ]
+  }
+ }
+}

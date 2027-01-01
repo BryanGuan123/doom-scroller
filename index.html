@@ -204,11 +204,12 @@ main{position:relative}
 import {initMap} from "./map.js";
 import {initOther} from "./other.js";
 import {initQuiz} from "./quiz.js";
+import {initTimeline} from "./timeline.js";
 const $=i=>document.getElementById(i), all=$('all'), one=$('one'), view=$('view');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // gold, azurite, cinnabar, malachite, sulphur, amethyst, turquoise, bornite, galena
 const ORE=['#e8b21c','#1c3f9e','#b92c1a','#0b5c49','#efe04c','#56358a','#4cc4bb','#98275f','#36424d'];
-let D,P,T={},feed=[],cards=[],seen=new Set();
+let D,P,T={},TL={},feed=[],cards=[],seen=new Set();
 try{seen=new Set(JSON.parse(localStorage.getItem('seen')||'[]'))}catch{}
 const plain=s=>s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(_,i,n)=>n||P[i]?.name||i);
 function rich(s){
@@ -250,7 +251,7 @@ function core(c){
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return ''}};
 function html(c,solo){
   const o=ORE[c.di%ORE.length],src=c.source.filter(u=>/^https:\/\//.test(u));
-  if(c.story)return `<article class="card story" data-k="${esc(c.key)}" style="--o:${o}"><div class="txt"><h2>${esc(c.d.name)}</h2><p class="date">${esc(c.story.kind)}</p><h3>${rich(c.story.head)}</h3><ul class="points">${c.story.points.map(p=>`<li>${rich(p)}</li>`).join('')}</ul><div class="act">${solo==='deal'?'':`<a class="go" href="#deal-${esc(c.d.id)}">Full story</a>`}<a href="#map-deal-${esc(c.d.id)}">See on map</a>${src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</div></div><div class="core">${core(c)}</div></article>`;
+  if(c.story)return `<article class="card story" data-k="${esc(c.key)}" style="--o:${o}"><div class="txt"><h2>${esc(c.d.name)}</h2><p class="date">${esc(c.story.kind)}</p><h3>${rich(c.story.head)}</h3><ul class="points">${c.story.points.map(p=>`<li>${rich(p)}</li>`).join('')}</ul><div class="act">${c.n===0&&Object.hasOwn(TL,c.d.id)?`<a class="go" href="#time-${esc(c.d.id)}">Timeline mode</a>`:''}${solo==='deal'?'':`<a class="go" href="#deal-${esc(c.d.id)}">Full story</a>`}<a href="#map-deal-${esc(c.d.id)}">See on map</a>${src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('')}</div></div><div class="core">${core(c)}</div></article>`;
   return `<article class="card" data-k="${esc(c.key)}" style="--o:${o}"><div class="txt"><h2>${esc(c.d.name)}</h2>`+
   (c.holders?`<p class="date">Who has held a stream</p><ul class="holders">${c.holders.map(s=>`<li><strong><a href="#${esc(s.party)}">${esc(P[s.party]?.name||s.party)}</a>${s.held==='now'?', still holds it':', past holder'}</strong>${rich(s.text)}</li>`).join('')}</ul>`
   :`<p class="date">${esc(c.date)}</p><p class="fact${c.body.length>190||c.prev?' long':''}">${c.prev?`<span class="before">Just before: ${rich(c.prev)}</span>`:''}${rich(c.body)}</p>`)+
@@ -277,10 +278,13 @@ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){
 }},{threshold:.55});
 const watch=el=>el.querySelectorAll('.card:not([data-w])').forEach(c=>{c.dataset.w=1;io.observe(c)});
 const count=()=>$('count').textContent=`${seen.size} of ${feed.length} read`;
-let pos=0,cur='',inMap=false,openMap,openQuiz,home='#',shown=null;
+let pos=0,cur='',inMap=false,openMap,openQuiz,openTime,home='#',shown=null,under=null;
 const openOther=initOther({esc}),TABS=['tfeed','tmap','tquiz','tother','tset'];
 function route(){
-  const id=decodeURIComponent(location.hash.slice(1)),map=id==='map'||id.startsWith('map-'),oth=id==='other'||id.startsWith('other-'),set=id==='settings',ql=id==='quiz-list',qm=id==='quiz-mines',quiz=id==='quiz'||ql||qm,menu=id==='list',tab=map?'tmap':quiz?'tquiz':oth?'tother':set?'tset':'tfeed';
+  // Timeline mode lies over the page it was opened from, so that page is left as it is. Opened by its own link, it lies over the full story.
+  let id=decodeURIComponent(location.hash.slice(1));const time=id.startsWith('time-')?id.slice(5):'';
+  if(openTime(time)){if(under!==null)return;id='deal-'+time}else under=location.hash;
+  const map=id==='map'||id.startsWith('map-'),oth=id==='other'||id.startsWith('other-'),set=id==='settings',ql=id==='quiz-list',qm=id==='quiz-mines',quiz=id==='quiz'||ql||qm,menu=id==='list',tab=map?'tmap':quiz?'tquiz':oth?'tother':set?'tset':'tfeed';
   if(!inMap&&!cur)pos=all.scrollTop;
   inMap=map||oth||set||quiz||menu;$('list').hidden=!menu;$('quiz').hidden=!quiz;openQuiz(ql?'list':qm?'mines':quiz?'ask':'');$('settings').hidden=!set;$('mapv').hidden=$('item').hidden=!map;$('other').hidden=!oth;view.hidden=$('count').hidden=inMap;
   for(const t of TABS)t===tab?$(t).setAttribute('aria-current','page'):$(t).removeAttribute('aria-current');
@@ -326,8 +330,8 @@ addEventListener('keydown',e=>{
   e.preventDefault();cs[at+step]?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 });
 try{
-  const load=async()=>Promise.all(['deals.json','cards.json'].map(async f=>{const r=await fetch(f);if(!r.ok)throw 0;return r.text()}));
-  const raw=await load();D=JSON.parse(raw[0]);T=JSON.parse(raw[1]).cards;
+  const load=async()=>Promise.all(['deals.json','cards.json','timelines.json'].map(async f=>{const r=await fetch(f);if(!r.ok)throw 0;return r.text()}));
+  const raw=await load();D=JSON.parse(raw[0]);T=JSON.parse(raw[1]).cards;TL=JSON.parse(raw[2]).timelines;
 P=Object.fromEntries(D.parties.map(p=>[p.id,p]));build();feed=cards.filter(c=>c.feed);
   const keys=new Set(feed.map(c=>c.key));seen=new Set([...seen].filter(k=>keys.has(k)));if(seen.size===feed.length)seen.clear();
   const opt=(v,n)=>`<option value="${esc(v)}">${esc(n)}</option>`,az=(a,b)=>a.name.localeCompare(b.name);
@@ -335,6 +339,7 @@ P=Object.fromEntries(D.parties.map(p=>[p.id,p]));build();feed=cards.filter(c=>c.
   // mines reached by tapping a name but not listed as a story still need a value to show
   view.insertAdjacentHTML('beforeend',`<optgroup label="Mines">${D.parties.filter(p=>p.floor==='mines').sort(az).map(p=>opt(p.id,p.name)).join('')}</optgroup>`);
   openMap=initMap({D,P,esc,rich,host});table();openQuiz=initQuiz({D,P,ORE,esc,plain});
+  openTime=initTimeline({T:TL,esc,host,onClose:()=>under===null?location.replace('#deal-'+location.hash.slice(6)):history.back()});
   queue=shuffle(feed.filter(c=>!seen.has(c.key)));
   // Phones keep the app alive in the background: when it comes back after 30 minutes, pick up new deals.
   let left=0;
