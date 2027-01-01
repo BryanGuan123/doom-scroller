@@ -373,6 +373,18 @@
 {"deal": "south-railroad", "q": "How long is South Railroad planned to run?", "a": "10 years", "wrong": ["Eight years", "18 years", "20 years"], "why": "Eight years was the 2022 plan."},
 {"deal": "south-railroad", "q": "What return does South Railroad's study show at US$2,000 gold?", "a": "10% a year after tax", "wrong": ["48% a year after tax", "95% a year after tax", "26% a year after tax"], "why": "48% is at US$3,100, and 95% is at US$4,500."},
 {"deal": "south-railroad", "q": "What did the 2022 South Railroad plan leave out?", "a": "Crushing the ore", "wrong": ["Mining equipment", "A power line", "A leach pad"], "why": "The 2026 plan crushes the ore in two stages."},
-{"deal": "south-railroad", "q": "How is Equinox paying to build South Railroad?", "a": "From its cash flow and credit", "wrong": ["With a gold stream", "With a bank loan on the project", "By selling a stake"], "why": "The build is put at US$395M."}
+{"deal": "south-railroad", "q": "How is Equinox paying to build South Railroad?", "a": "From its cash flow and credit", "wrong": ["With a gold stream", "With a bank loan on the project", "By selling a stake"], "why": "The build is put at US$395M."},
+{"deal": "amulsar", "q": "Residents blocked its roads for two years when it was about 75% built", "why": "They feared for the water around Jermuk, a spa town. Its owner had no other mine and ran out of money."},
+{"deal": "amulsar", "q": "A court told the police to clear the protesters, and they did not", "why": "That was April 2019. The permits and the court win did not reopen the road."},
+{"deal": "amulsar", "q": "Being shut out cost its owner about US$9M a month", "why": "US$137M of stoppage costs over two years, plus US$35M to US$40M a year of interest."},
+{"deal": "amulsar", "q": "A streamer bought into it 11 months before the roads were blocked", "why": "Osisko bought Orion’s share in 2017, then cut the value of its contracts from about US$84M to US$22M."},
+{"deal": "amulsar", "q": "Its lenders took it over about ten weeks before access came back", "why": "They took over in July 2020. Shareholders got nothing."},
+{"deal": "amulsar", "q": "The state holds 12.5% and guaranteed up to US$150M of its bank loans", "why": "Armenia did this for United Gold, which bought the project in 2025."},
+{"deal": "amulsar", "q": "Its building cost went from US$370M to more than US$750M", "why": "US$370M was the 2015 study. Officials gave the higher figure in 2026."},
+{"deal": "amulsar", "q": "Who funded the construction of Amulsar in 2015?", "a": "Orion and Resource Capital Funds", "wrong": ["Orion and Blackstone", "Sprott and Nebari", "Wheaton and Orion"], "why": "Orion and Blackstone were at Fruta del Norte."},
+{"deal": "amulsar", "q": "Why did Lydian fail at Amulsar?", "a": "Roads were blocked and its money ran out", "wrong": ["The ore was poorer than planned", "The gold price collapsed", "The state cancelled its permits"], "why": "Poor ore sank Pure Gold at Madsen."},
+{"deal": "amulsar", "q": "What share of the gold did the original Amulsar stream take?", "a": "6.75%", "wrong": ["4.15%", "10.55%", "7.75%"], "why": "4.15% was Goose, 10.55% Eskay Creek and 7.75% Fruta del Norte."},
+{"deal": "amulsar", "q": "Who owns most of Amulsar now?", "a": "United Gold", "wrong": ["Orion", "Lydian", "Osisko"], "why": "It bought the project in 2025 and holds 87.5%."},
+{"deal": "amulsar", "q": "When did Amulsar pour its first gold?", "a": "October 2026", "wrong": ["September 2018", "July 2020", "June 2025"], "why": "The blockade began in June 2018 and ended in September 2020."}
 ]
 }
