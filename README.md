@@ -3,7 +3,8 @@
 A scrollable feed of mining deals that installs to a phone's Home Screen. Plain HTML, no build step.
 
 - `deals.json` is the database. Its `howToUpdate` line explains the format. Changing this file is all it takes to add a deal.
-- `cards.json` holds the written story cards for the shuffled feed. Deals without story cards show their dated events instead.
+- The Feed tab opens on a grid with one post per deal, titled by the first card in `cards.json`. Tapping a post opens that deal's cards. A new deal gets its post by itself.
+- `cards.json` holds the written story cards. “All cards, shuffled” in the menu mixes every deal's cards. Deals without story cards show their dated events instead.
 - `timelines.json` holds the yearly money in and out for Timeline mode, and its `about` line explains the format. `timeline.js` draws it on its side, so the phone can stay upright. A deal listed there gets a Timeline mode button on its first card and in the map's panel.
 - `map.js` draws the map from `deals.json`.
 - `other.json` holds the Other tab: doors that open onto more doors or something to read. `other.js` draws it. Book passages are plain text files in `passages/`; paste over the bracket, with a blank line between paragraphs.
