@@ -3,7 +3,7 @@ const FL = [['financiers', 'Financiers'], ['companies', 'Mining companies'], ['m
 const VIEWS = [['deal', 'Deal'], ['countries', 'Country'], ['mines', 'Mine'], ['companies', 'Company'], ['financiers', 'Financier'], ['all', 'All']];
 const $ = i => document.getElementById(i);
 
-export function initMap({D, P, esc, rich, host}) {
+export function initMap({D, P, TL, esc, rich, host}) {
   const box = $('mapbox'), svg = $('map'), info = $('info'), kinds = $('kinds'), item = $('item');
   const L = D.links.filter(l => P[l.from] && P[l.to]).map((l, i) => ({...l, i, ds: l.deals.split(',').map(s => s.trim())}));
   const az = (a, b) => a.name.localeCompare(b.name), byId = Object.fromEntries(D.deals.map(d => [d.id, d]));
@@ -71,9 +71,11 @@ export function initMap({D, P, esc, rich, host}) {
 
   const src = l => [].concat(l.source || []).filter(u => /^https:\/\//.test(u)).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join('');
   const onMap = s => rich(s).replaceAll('href="#', 'href="#map-');
-  const story = d => `<a class="go" href="#deal-${esc(d.id)}">Read the story</a>`;
+  // Deals with yearly figures in timelines.json also get a Timeline mode button, named like the story button beside it.
+  const time = (d, name) => Object.hasOwn(TL, d.id) ? `<a class="go" href="#time-${esc(d.id)}">${name ? esc(d.name) + ' timeline' : 'Timeline mode'}</a>` : '';
+  const story = d => `<a class="go" href="#deal-${esc(d.id)}">Read the story</a>` + time(d);
   // A mine opens its deal's cards in the feed; name the deal only if the mine is in several.
-  const stories = id => { const ds = [...dealsOf(id)].map(d => byId[d]).filter(Boolean); return ds.map(d => `<a class="go" href="#deal-${esc(d.id)}">${ds.length > 1 ? 'Read ' + esc(d.name) : 'Read the story'}</a>`).join(''); };
+  const stories = id => { const ds = [...dealsOf(id)].map(d => byId[d]).filter(Boolean); return ds.map(d => `<a class="go" href="#deal-${esc(d.id)}">${ds.length > 1 ? 'Read ' + esc(d.name) : 'Read the story'}</a>` + time(d, ds.length > 1)).join(''); };
   const dealRow = d => `<li><b>${esc(d.name)}</b><p>${onMap(d.intro)}.</p><div class="lk">${story(d)}${view === 'deal' ? '' : `<a href="#map-deal-${esc(d.id)}">Map of this deal</a>`}</div></li>`;
   const other = (l, id) => P[l.from === id ? l.to : l.from];
   const linkRow = (l, head) => `<li><b>${esc(head)}</b><p>${esc(l.text)}</p><div class="lk">${src(l)}</div></li>`;

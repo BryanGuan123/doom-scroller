@@ -338,7 +338,7 @@ P=Object.fromEntries(D.parties.map(p=>[p.id,p]));build();feed=cards.filter(c=>c.
   view.insertAdjacentHTML('beforeend',`<optgroup label="Full stories">${D.deals.map(d=>opt('deal-'+d.id,d.name)).join('')}</optgroup>`+[['financiers','Financiers'],['companies','Companies'],['countries','Countries']].map(([k,l])=>`<optgroup label="${l}">${D.parties.filter(p=>p.floor===k).sort(az).map(p=>opt(p.id,p.name)).join('')}</optgroup>`).join(''));
   // mines reached by tapping a name but not listed as a story still need a value to show
   view.insertAdjacentHTML('beforeend',`<optgroup label="Mines">${D.parties.filter(p=>p.floor==='mines').sort(az).map(p=>opt(p.id,p.name)).join('')}</optgroup>`);
-  openMap=initMap({D,P,esc,rich,host});table();openQuiz=initQuiz({D,P,ORE,esc,plain});
+  openMap=initMap({D,P,TL,esc,rich,host});table();openQuiz=initQuiz({D,P,ORE,esc,plain});
   openTime=initTimeline({T:TL,esc,host,onClose:()=>under===null?location.replace('#deal-'+location.hash.slice(6)):history.back()});
   queue=shuffle(feed.filter(c=>!seen.has(c.key)));
   // Phones keep the app alive in the background: when it comes back after 30 minutes, pick up new deals.
