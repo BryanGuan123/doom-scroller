@@ -44,7 +44,7 @@ header select{margin-left:auto;height:44px;max-width:52vw;padding:0 12px;border:
 #count{font-size:14px;color:var(--soft);white-space:nowrap}
 @media(max-width:480px){#count{display:none}}
 </style>
-<header><h1 id="name">Mining deals</h1><a id="back" href="#" hidden>‹ All deals</a><a id="swap" href="#list">List</a><select id="view" aria-label="What to read"><option value="">All deals, shuffled</option></select><select id="item" aria-label="Show on the map" hidden></select><span id="count" role="status"></span></header>
+<header><h1 id="name">Mining deals</h1><a id="back" href="#" hidden>‹ All deals</a><a id="swap" href="#list">List</a><select id="view" aria-label="What to read"><option value="">All deals</option><option value="shuffle">All cards, shuffled</option></select><select id="item" aria-label="Show on the map" hidden></select><span id="count" role="status"></span></header>
 <style>
 main{position:relative}
 .feed{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;outline-offset:-4px}
@@ -76,9 +76,19 @@ main{position:relative}
 .end{align-content:center;grid-template-columns:minmax(0,1fr);background:var(--bg)}
 .end p{max-width:32em;font-size:20px}
 #msg{padding:40px 20px;font-size:18px}
+/* The feed opens here: one post per deal, two across and three down on a phone, with the next row peeking in. */
+#grid{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(max(168px,calc(100%/3.16)),auto);gap:3px;outline:none}
+.tile{position:relative;display:flex;flex-direction:column;gap:8px;padding:13px 34px 13px 13px;overflow:hidden;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--o) var(--mix),var(--base))}
+.tile b{font-size:14px;line-height:1.2;font-weight:650;font-stretch:88%}
+.tile span{margin:auto 0;font-size:clamp(19px,5.3vw,25px);line-height:1.1;font-weight:850;font-stretch:76%;text-wrap:balance;overflow-wrap:break-word}
+.tile .core{position:absolute;inset:0 0 0 auto;width:22px}
+.tile:active{filter:brightness(.94)}
+.tile:focus-visible{outline-offset:-5px}
+@media(min-width:700px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{padding:20px 52px 20px 20px}.tile .core{width:34px}}
+@media(min-width:1100px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <main><p id="msg">Loading your deals…</p>
-<div class="feed" id="all" tabindex="0" aria-label="All deals" hidden></div><div class="feed" id="one" tabindex="0" aria-label="One story" hidden></div>
+<div id="grid" tabindex="0" aria-label="All deals" hidden></div><div class="feed" id="all" tabindex="0" aria-label="All cards, shuffled" hidden></div><div class="feed" id="one" tabindex="0" aria-label="One story" hidden></div>
 <style>
 #mapv{position:absolute;inset:0;display:grid;grid-template:auto minmax(0,1fr) fit-content(34%)/minmax(0,1fr)}
 #kinds{display:flex;gap:5px;overflow-x:auto;padding:0 max(12px,3vw) 6px;scrollbar-width:none}
@@ -165,7 +175,7 @@ main{position:relative}
 #list tbody th a{display:block;font-size:17px;line-height:1.2;font-weight:800;font-stretch:85%;text-underline-offset:.16em;text-decoration-thickness:1px}
 #list tbody tr{cursor:pointer}
 #swap{margin-left:auto;display:inline-flex;align-items:center;height:44px;padding:0 13px;border:1px solid var(--edge);border-radius:6px;background:var(--ctl);font-weight:700;text-decoration:none}
-#swap+select{margin-left:0;flex:0 1 auto}
+#swap+select{margin-left:0;flex:0 1 auto;width:auto}@media(max-width:480px){#swap+select{max-width:40vw}}
 .menu{gap:0}
 .mines{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:8px;padding:0 12px;border:1px solid var(--edge);border-radius:6px;background:var(--ctl);font-size:15px;font-weight:650;text-decoration:none}
 .mines span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mines b{font-weight:650;text-decoration:underline;text-underline-offset:.16em}
@@ -205,7 +215,7 @@ import {initMap} from "./map.js";
 import {initOther} from "./other.js";
 import {initQuiz} from "./quiz.js";
 import {initTimeline} from "./timeline.js";
-const $=i=>document.getElementById(i), all=$('all'), one=$('one'), view=$('view');
+const $=i=>document.getElementById(i), grid=$('grid'), all=$('all'), one=$('one'), view=$('view');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // gold, azurite, cinnabar, malachite, sulphur, amethyst, turquoise, bornite, galena
 const ORE=['#e8b21c','#1c3f9e','#b92c1a','#0b5c49','#efe04c','#56358a','#4cc4bb','#98275f','#36424d'];
@@ -259,6 +269,12 @@ function html(c,solo){
 }
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
   for(let i=1;i<a.length;i++)if(a[i].d===a[i-1].d){const j=a.findIndex((c,k)=>k>i&&c.d!==a[i-1].d);if(j>0)[a[i],a[j]]=[a[j],a[i]]}return a};
+// One post per deal, showing its first card's title. New order each time the app opens, with colours kept apart where possible.
+function posts(){
+  const left=shuffle(D.deals.map(d=>feed.find(c=>c.d===d)).filter(Boolean)),out=[],ore=c=>c.di%ORE.length;
+  while(left.length){const near=out.slice(-2).map(ore),j=left.findIndex(c=>!near.includes(ore(c)));out.push(left.splice(Math.max(j,0),1)[0])}
+  grid.innerHTML=out.map(c=>`<a class="tile" href="#deal-${esc(c.d.id)}" style="--o:${ORE[ore(c)]}"><b>${esc(c.d.name)}</b><span>${esc(plain(c.story?c.story.head:c.body||c.d.intro))}</span><div class="core">${core(c)}</div></a>`).join('');
+}
 let queue=[],byKey={};
 function more(){
   let out='';
@@ -278,27 +294,28 @@ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){
 }},{threshold:.55});
 const watch=el=>el.querySelectorAll('.card:not([data-w])').forEach(c=>{c.dataset.w=1;io.observe(c)});
 const count=()=>$('count').textContent=`${seen.size} of ${feed.length} read`;
-let pos=0,cur='',inMap=false,openMap,openQuiz,openTime,home='#',shown=null,under=null;
+let pos=0,gpos=0,cur='',inMap=false,openMap,openQuiz,openTime,home='#',shown=null,under=null;
 const openOther=initOther({esc}),TABS=['tfeed','tmap','tquiz','tother','tset'];
 function route(){
   // Timeline mode lies over the page it was opened from, so that page is left as it is. Opened by its own link, it lies over the full story.
   let id=decodeURIComponent(location.hash.slice(1));const time=id.startsWith('time-')?id.slice(5):'';
   if(openTime(time)){if(under!==null)return;id='deal-'+time}else under=location.hash;
   const map=id==='map'||id.startsWith('map-'),oth=id==='other'||id.startsWith('other-'),set=id==='settings',ql=id==='quiz-list',qm=id==='quiz-mines',quiz=id==='quiz'||ql||qm,menu=id==='list',tab=map?'tmap':quiz?'tquiz':oth?'tother':set?'tset':'tfeed';
-  if(!inMap&&!cur)pos=all.scrollTop;
+  if(!all.hidden)pos=all.scrollTop;if(!grid.hidden)gpos=grid.scrollTop;all.hidden=one.hidden=grid.hidden=true;
   inMap=map||oth||set||quiz||menu;$('list').hidden=!menu;$('quiz').hidden=!quiz;openQuiz(ql?'list':qm?'mines':quiz?'ask':'');$('settings').hidden=!set;$('mapv').hidden=$('item').hidden=!map;$('other').hidden=!oth;view.hidden=$('count').hidden=inMap;
   for(const t of TABS)t===tab?$(t).setAttribute('aria-current','page'):$(t).removeAttribute('aria-current');
-  $(tab).href=location.hash||'#';
+  if(tab!=='tfeed')$(tab).href=location.hash; // the Feed tab always opens the grid
   const title=(name,back,label)=>{$('name').textContent=name;$('name').hidden=!!back;$('back').hidden=!back;if(back){$('back').href=back;$('back').textContent='‹ '+label}};
-  if(oth){all.hidden=one.hidden=true;const h=location.hash;openOther(id.slice(6)).then(o=>{if(location.hash===h)title(o.name,o.back,o.backName)});return}
-  const [to,say]=ql||qm?['#quiz','Quiz']:quiz?['#quiz-list','Questions']:menu?['#','Cards']:['#list','List'];$('swap').hidden=!(menu||quiz||id==='');$('swap').href=to;$('swap').textContent=say;if(menu||quiz||id==='')home='#'+id;
-  if(menu){all.hidden=one.hidden=true;title('All deals');return}
-  if(quiz){all.hidden=one.hidden=true;title(ql?'Questions':qm?'Choose mines':'Quiz');return}
-  if(set){all.hidden=one.hidden=true;title('Settings');return}
+  if(oth){const h=location.hash;openOther(id.slice(6)).then(o=>{if(location.hash===h)title(o.name,o.back,o.backName)});return}
+  const [to,say]=ql||qm?['#quiz','Quiz']:quiz?['#quiz-list','Questions']:menu?['#','Grid']:['#list','List'];$('swap').hidden=!(menu||quiz||id==='');$('swap').href=to;$('swap').textContent=say;if(menu||quiz||id===''||id==='shuffle')home='#'+id;
+  if(menu){title('All deals');return}
+  if(quiz){title(ql?'Questions':qm?'Choose mines':'Quiz');return}
+  if(set){title('Settings');return}
   title('Mining deals');
-  if(map){all.hidden=one.hidden=$('back').hidden=true;$('name').hidden=false;openMap(id.slice(4));return}
+  if(map){$('back').hidden=true;$('name').hidden=false;openMap(id.slice(4));return}
   const deal=id.startsWith('deal-')&&D.deals.find(d=>d.id===id.slice(5)),p=!deal&&Object.hasOwn(P,id)&&P[id];
-  cur=deal||p?id:'';view.value=cur;title('Mining deals',cur&&home,home.startsWith('#quiz')?'Quiz':'All deals');one.hidden=!cur;all.hidden=!!cur;if(cur&&cur===shown)return;shown=cur;
+  cur=deal||p?id:'';const mix=id==='shuffle';view.value=mix?id:cur;title('Mining deals',mix?'#':cur&&home,mix?'All deals':home.startsWith('#quiz')?'Quiz':home==='#shuffle'?'Shuffled':'All deals');(cur?one:mix?all:grid).hidden=false;if(cur&&cur===shown)return;shown=cur;
+  if(!cur&&!mix){grid.scrollTop=gpos;grid.focus({preventScroll:true});return}
   if(!cur){all.scrollTop=pos;all.focus({preventScroll:true});return}
   const yr=c=>c.story?0:c.n<0?9999:+c.evs[c.n].when;
   const list=cards.filter(c=>deal?c.d===deal:c.raw.includes(`[[${id}]]`)||c.raw.includes(`[[${id}|`)||(c.n<0&&(c.d.intro.includes(`[[${id}]]`)||c.d.id===id))).sort((a,b)=>yr(a)-yr(b));
@@ -319,10 +336,12 @@ function table(){
 }
 $('dark').checked=document.documentElement.dataset.theme==='dark';
 $('dark').onchange=e=>{setTheme(e.target.checked);try{localStorage.setItem('theme',e.target.checked?'dark':'light')}catch{}};
+// Already on the grid: the Feed tab goes back to the top, as in other feeds.
+$('tfeed').onclick=()=>{if(!grid.hidden)grid.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 view.onchange=()=>location.hash=view.value;
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{
-  if(inMap||e.target===view||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(inMap||!grid.hidden||e.target===view||e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.key===' '&&e.target.closest?.('a'))return;
   const step=['ArrowDown','j',' ','PageDown'].includes(e.key)?1:['ArrowUp','k','PageUp'].includes(e.key)?-1:0;if(!step)return;
   const f=cur?one:all,cs=[...f.children],at=cs.findLastIndex(c=>c.offsetTop<=f.scrollTop+4),c=cs[at];
@@ -348,7 +367,7 @@ P=Object.fromEntries(D.parties.map(p=>[p.id,p]));build();feed=cards.filter(c=>c.
     if(!left||Date.now()-left<18e5)return;
     try{if((await load()).join()!==raw.join())location.reload()}catch{}
   });
-  $('msg').remove();all.hidden=false;count();more();route();
+  $('msg').remove();posts();count();more();route();
 }catch(e){console.error(e);$('msg').textContent='The deals didn’t load. Check your connection, then close and reopen the app.'}
 navigator.serviceWorker?.register('sw.js').catch(console.error);
 </script></body></html>
