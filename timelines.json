@@ -1292,6 +1292,781 @@
      ]
     }
    ]
+  },
+  "skouries": {
+   "name": "Skouries",
+   "covers": "Skouries since Eldorado bought its owner in 2012",
+   "intro": [
+    "Eldorado paid for everything itself until the bank loan started in 2023, so most years show no money raised.",
+    "No cash has come from the mine yet."
+   ],
+   "years": [
+    {
+     "year": 2012,
+     "raised": 0,
+     "mine": 0,
+     "spent": 20.6,
+     "tag": "Bought",
+     "note": "Eldorado paid from its own cash until 2023.",
+     "text": [
+      "**February:** Eldorado buys the owner, European Goldfields, for about US$2.4B of its own shares. No cash goes to the sellers, so it is not in the bar.",
+      "Site clearing, drilling and roads start."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/918608/000113717113000073/mda.htm"
+     ]
+    },
+    {
+     "year": 2013,
+     "raised": 0,
+     "mine": 0,
+     "spent": 51.5,
+     "text": [
+      "A contractor starts work, and a tunnel is driven 324 metres towards the ore."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/918608/000113717114000037/mda.htm"
+     ]
+    },
+    {
+     "year": 2014,
+     "raised": 0,
+     "mine": 0,
+     "spent": 108.2,
+     "text": [
+      "The plant foundations go in and the open pit is stripped. More than 80% of the design is done."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/918608/000113717115000023/newsrelease.htm"
+     ]
+    },
+    {
+     "year": 2015,
+     "raised": 0,
+     "mine": 0,
+     "spent": 112.9,
+     "text": [
+      "The busiest year before the stoppages.",
+      "Eldorado writes off US$739.9M on Skouries. That is an accounting loss, not cash."
+     ],
+     "source": [
+      "https://newswire.ca/news-releases/eldorado-reports-2015-year-end-and-fourth-quarter-financial-and-operational-results-573284731.html"
+     ]
+    },
+    {
+     "year": 2016,
+     "raised": 0,
+     "mine": 0,
+     "spent": 43.5,
+     "tag": "Stopped",
+     "text": [
+      "**January:** Eldorado stops work because permits are missing. It starts again around June."
+     ],
+     "source": [
+      "https://newswire.ca/news-releases/eldorado-reports-2016-year-end-and-fourth-quarter-financial-and-operational-results-614656814.html"
+     ]
+    },
+    {
+     "year": 2017,
+     "raised": 0,
+     "mine": 0,
+     "spent": 73.2,
+     "text": [
+      "**November:** work stops a second time, after the permit for the plant is not issued."
+     ],
+     "source": [
+      "https://s2.q4cdn.com/536453762/files/doc_financials/2017/annual/2017-Eldorado-Gold-Financials.pdf"
+     ]
+    },
+    {
+     "year": 2018,
+     "raised": 0,
+     "mine": 0,
+     "spent": 23,
+     "text": [
+      "The site is made safe and closed up while Eldorado and the government argue."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/918608/000091860819000008/managementsdiscussionandan.htm"
+     ]
+    },
+    {
+     "year": 2019,
+     "raised": 0,
+     "mine": 0,
+     "spent": 0.8,
+     "note": "Another US$7.9M went on looking after the idle site. It is not in the bar.",
+     "text": [
+      "Almost nothing is built."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/918608/000091860820000006/managementsdiscussionandan.htm"
+     ]
+    },
+    {
+     "year": 2020,
+     "raised": 0,
+     "mine": 0,
+     "spent": 2.6,
+     "note": "Another US$8.9M went on looking after the idle site. It is not in the bar.",
+     "text": [
+      "A second year with almost no building."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/918608/000091860821000007/managementsdiscussionandan.htm"
+     ]
+    },
+    {
+     "year": 2021,
+     "raised": 0,
+     "mine": 0,
+     "spent": 12.3,
+     "text": [
+      "**December:** a new study says US$845M is still needed to finish the mine."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/918608/000091860822000008/managementsdiscussionandan.htm"
+     ]
+    },
+    {
+     "year": 2022,
+     "raised": 0,
+     "mine": 0,
+     "spent": 42.3,
+     "text": [
+      "**December:** two Greek banks agree to lend €680M. None of it arrives this year."
+     ],
+     "source": [
+      "https://www.eldoradogold.com/sites/eldorado-gold/files/eldorado/agm/2023-management-discussion-analysis.pdf"
+     ]
+    },
+    {
+     "year": 2023,
+     "raised": 228,
+     "mine": 0,
+     "spent": 153.8,
+     "tag": "Bank loan",
+     "note": "A US$101.1M share sale in June was for the whole company, so it is not in the bar.",
+     "text": [
+      "The first bank money arrives: €153.2M, or US$166.7M.",
+      "The European Bank for Reconstruction and Development buys US$61.3M of Eldorado shares to help pay for Skouries."
+     ],
+     "source": [
+      "https://www.eldoradogold.com/sites/eldorado-gold/files/eldorado/agm/2023-management-discussion-analysis.pdf"
+     ]
+    },
+    {
+     "year": 2024,
+     "raised": 310.9,
+     "mine": 0,
+     "spent": 331.8,
+     "note": "Spending includes US$7.0M of early operating work.",
+     "text": [
+      "The banks pay out €288.3M. Building speeds up."
+     ],
+     "source": [
+      "https://www.eldoradogold.com/sites/eldorado-gold/files/2025-04/Q4%202024%20Annual%20MDA%20Final.pdf"
+     ]
+    },
+    {
+     "year": 2025,
+     "raised": 278.5,
+     "mine": 0,
+     "spent": 561.3,
+     "note": "Spending includes US$86.1M of early operating work.",
+     "text": [
+      "The banks pay out €238.8M. Spending is twice that, and Eldorado covers the rest."
+     ],
+     "source": [
+      "https://www.eldoradogold.com/sites/eldorado-gold/files/2026-05/2025%20YE%20-%20MDA_Final.pdf"
+     ]
+    },
+    {
+     "year": 2026,
+     "raised": 68,
+     "mine": 0,
+     "spent": 591.4,
+     "tag": "First output",
+     "note": "Nine months to September. Money raised is an estimate: the last €60.0M of the loan at the filing’s exchange rate. Spending includes US$192.5M of early operating work.",
+     "text": [
+      "**September:** the first concentrate is made.",
+      "The cost to finish is now about US$1.425B, and the bank loan is used up."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/918608/000091860826000025/eldoradogoldreportsq32026f.htm"
+     ]
+    }
+   ]
+  },
+  "fruta-del-norte": {
+   "name": "Fruta del Norte",
+   "covers": "Fruta del Norte since Lundin Gold bought it in 2014",
+   "intro": [
+    "Investors and lenders paid until the mine opened. Since 2021 it has paid for itself many times over.",
+    "Money spent by Kinross before 2014 is not covered."
+   ],
+   "years": [
+    {
+     "year": 2014,
+     "raised": 217.5,
+     "mine": 0,
+     "spent": 150,
+     "tag": "Bought",
+     "note": "Money raised is converted from C$ at the year’s average rate.",
+     "text": [
+      "**December:** Lundin Gold buys it from Kinross for US$150M in cash and US$90M in shares.",
+      "Shares and convertible notes bring about C$240M."
+     ],
+     "source": [
+      "https://lundingold.com/news/lundin-gold-closes-acquisition-of-fruta-del-norte-122571/",
+      "https://fred.stlouisfed.org/data/AEXCAUS"
+     ]
+    },
+    {
+     "year": 2015,
+     "raised": 0,
+     "mine": 0,
+     "spent": 46.9,
+     "note": "Includes head office.",
+     "text": [
+      "Lundin Gold studies the mine plan and lives on cash raised in 2014."
+     ],
+     "source": [
+      "https://lundingold.com/news/lundin-gold-inc-reports-2015-results-122547/"
+     ]
+    },
+    {
+     "year": 2016,
+     "raised": 72.6,
+     "mine": 0,
+     "spent": 82.6,
+     "note": "Spending is an estimate from the change in cash, so it includes head office.",
+     "text": [
+      "Shares bring C$94.9M.",
+      "Spending includes US$25M of royalties paid to Ecuador in advance."
+     ],
+     "source": [
+      "https://lundingold.com/news/lundin-gold-inc-reports-2016-results-122515/",
+      "https://fred.stlouisfed.org/data/AEXCAUS"
+     ]
+    },
+    {
+     "year": 2017,
+     "raised": 190,
+     "mine": 0,
+     "spent": 126.5,
+     "tag": "Deal",
+     "text": [
+      "Orion and Blackstone agree to lend US$300M, repaid in amounts tied to the gold price. US$190M arrives this year.",
+      "Building starts."
+     ],
+     "source": [
+      "https://lundingold.com/news/lundin-gold-reports-year-end-2017-results-122490/"
+     ]
+    },
+    {
+     "year": 2018,
+     "raised": 506.4,
+     "mine": 0,
+     "spent": 280.2,
+     "text": [
+      "**March:** Newcrest, Orion and the Lundin family buy US$400M of new shares.",
+      "The last US$110M arrives from Orion and Blackstone."
+     ],
+     "source": [
+      "https://lundingold.com/site/assets/files/65920/lug_annual_report_2018_final_with_letter.pdf"
+     ]
+    },
+    {
+     "year": 2019,
+     "raised": 389.5,
+     "mine": 0,
+     "spent": 408.6,
+     "tag": "First gold",
+     "note": "Spending is after taking off early gold sales.",
+     "text": [
+      "The biggest building year. Seven banks lend US$350M, and share and option sales bring about US$40M."
+     ],
+     "source": [
+      "https://lundingold.com/site/assets/files/109601/lundin_gold_2019_annual_report_final.pdf"
+     ]
+    },
+    {
+     "year": 2020,
+     "raised": 41.4,
+     "mine": 113.6,
+     "spent": 79.6,
+     "note": "Mine cash is for the whole company. This is its only mine. Leaves out US$77.7M of debt payments.",
+     "text": [
+      "**February:** full production is declared. Covid-19 then stops the mine for part of the year.",
+      "Shares bring US$41.4M in June."
+     ],
+     "source": [
+      "https://lundingold.com/news/lundin-gold-reports-fourth-quarter-and-full-year-r-122645/",
+      "https://minedocs.com/21/Lundin_AR_2020.pdf"
+     ]
+    },
+    {
+     "year": 2021,
+     "raised": 0,
+     "mine": 417.8,
+     "spent": 63.1,
+     "note": "Mine cash is for the whole company. This is its only mine.",
+     "text": [
+      "First full year of mining. Outside money is no longer needed."
+     ],
+     "source": [
+      "https://lundingold.com/news/lundin-gold-reports-fourth-quarter-and-full-year-r-122678/"
+     ]
+    },
+    {
+     "year": 2022,
+     "raised": 0,
+     "mine": 426.1,
+     "spent": 60.1,
+     "note": "Mine cash is for the whole company. This is its only mine.",
+     "text": [
+      "The mine brings in about seven times what is spent on it."
+     ],
+     "source": [
+      "https://lundingold.com/site/assets/files/111106/lug-2023-annual-report-final-revised.pdf"
+     ]
+    },
+    {
+     "year": 2023,
+     "raised": 0,
+     "mine": 519.4,
+     "spent": 53.5,
+     "note": "Debt payments are not in the bar. Mine cash is for the whole company. This is its only mine.",
+     "text": [
+      "Mine cash goes to lenders. Lundin Gold pays US$207.5M to clear one gold-linked loan early, and the last US$72.2M to the banks."
+     ],
+     "source": [
+      "https://lundingold.com/site/assets/files/111106/lug-2023-annual-report-final-revised.pdf"
+     ]
+    },
+    {
+     "year": 2024,
+     "raised": 0,
+     "mine": 662.4,
+     "spent": 93.5,
+     "note": "The Newmont payment is not in the bar. Mine cash is for the whole company. This is its only mine.",
+     "text": [
+      "Lundin Gold pays Newmont US$330M to end the last gold-linked loan and the right to buy its gold.",
+      "US$38.8M goes on making the plant bigger."
+     ],
+     "source": [
+      "https://lundingold.com/site/assets/files/111335/2024_annual_report.pdf"
+     ]
+    },
+    {
+     "year": 2025,
+     "raised": 0,
+     "mine": 1023,
+     "spent": 97.2,
+     "note": "Mine cash is for the whole company. This is its only mine.",
+     "text": [
+      "Mine cash passes US$1B for the first time. Lundin Gold pays US$664M of dividends."
+     ],
+     "source": [
+      "https://thelundingroup.com/lundin-group-of-companies/lundin-gold-inc/news-releases/lundin-gold-reports-fourth-quarter-and-full-year-2-122834/"
+     ]
+    },
+    {
+     "year": 2026,
+     "raised": 0,
+     "mine": 872.1,
+     "spent": 90.3,
+     "note": "Nine months to September. Mine cash is for the whole company. This is its only mine.",
+     "text": [
+      "**May:** Lundin Gold sells a silver stream to LunR for shares and passes them to its own shareholders. No cash came in, so it is not in the bar."
+     ],
+     "source": [
+      "https://lundingold.com/site/assets/files/111855/q3_2026_shareholder_report.pdf"
+     ]
+    }
+   ]
+  },
+  "madsen": {
+   "name": "Madsen",
+   "covers": "the Madsen mine under Pure Gold and then West Red Lake Gold Mines, in C$",
+   "currency": "C$",
+   "intro": [
+    "Pure Gold raised money every year until the mine shut in 2022. West Red Lake then reopened it.",
+    "Some early years run from April to March."
+   ],
+   "years": [
+    {
+     "year": 2014,
+     "raised": 18.6,
+     "mine": 0,
+     "spent": 13.3,
+     "tag": "Bought",
+     "note": "Exploration is for the year to March 2015.",
+     "text": [
+      "**March:** Laurentian Goldfields, later renamed Pure Gold, buys Madsen from Claude Resources for C$8.75M in cash and 9.8M shares.",
+      "It sells C$18.6M of shares and spends C$4.5M on exploration."
+     ],
+     "source": [
+      "https://www.rohstoff-welt.de/news/167908--Laurentian-Goldfields-Announces-Closing-of-C18.6-Million-Private-Placement-Financing-and-Acquisition-of-Madsen-Gold-Project.html",
+      "https://www.streetinsider.com/Press+Releases/Pure+Gold+Reports+Year-End+Financial+Results/10628026.html"
+     ]
+    },
+    {
+     "year": 2015,
+     "raised": 5.7,
+     "mine": 0,
+     "spent": 4.2,
+     "note": "Spending is for the year to March 2016.",
+     "text": [
+      "A small share sale keeps exploration going."
+     ],
+     "source": [
+      "https://www.streetinsider.com/Press+Releases/Pure+Gold+Reports+Year-End+Financial+Results/10628026.html",
+      "https://www.globenewswire.com/news-release/2017/06/20/1135838/0/en/Pure-Gold-Reports-Fiscal-2017-Financial-Results.html"
+     ]
+    },
+    {
+     "year": 2016,
+     "raised": 38.5,
+     "mine": 0,
+     "spent": 22.9,
+     "note": "Both figures are for the year to March 2017.",
+     "text": [
+      "Shares bring C$19.5M and warrants C$19.0M. Exploration spending jumps to more than five times the year before."
+     ],
+     "source": [
+      "https://www.globenewswire.com/news-release/2017/06/20/1135838/0/en/Pure-Gold-Reports-Fiscal-2017-Financial-Results.html"
+     ]
+    },
+    {
+     "year": 2017,
+     "raised": 19.2,
+     "mine": 0,
+     "spent": 26.3,
+     "note": "Spending is for the year to March 2018.",
+     "text": [
+      "**November:** a share sale brings C$19.2M for more exploration."
+     ],
+     "source": [
+      "https://ca.finance.yahoo.com/news/pure-gold-closes-previously-announced-131600381.html",
+      "https://www.globenewswire.com/news-release/2019/03/22/1759092/0/en/pure-gold-reports-financial-results-for-year-ended-december-31-2018-and-files-technical-report.html"
+     ]
+    },
+    {
+     "year": 2018,
+     "raised": 20.9,
+     "mine": 0,
+     "spent": 19.4,
+     "note": "Spending is April to December.",
+     "text": [
+      "**May:** shares bring C$20.9M, including C$7.9M from AngloGold Ashanti."
+     ],
+     "source": [
+      "https://www.juniorminingnetwork.com/junior-miner-news/press-releases/776-tsx-venture/pgm/47302-pure-gold-closes-previously-announced-bought-deal-private-placement-and-concurrent-non-brokered-private-placement-for-gross-proceeds-of-c-20-9-million.html",
+      "https://www.globenewswire.com/news-release/2019/03/22/1759092/0/en/pure-gold-reports-financial-results-for-year-ended-december-31-2018-and-files-technical-report.html"
+     ]
+    },
+    {
+     "year": 2019,
+     "raised": 94.6,
+     "mine": 0,
+     "spent": 23.1,
+     "tag": "Sprott deal",
+     "note": "Money raised is after costs.",
+     "text": [
+      "**August:** Sprott agrees a US$90M package, and Pure Gold says building is fully funded.",
+      "The first US$39M of that arrives this year. Shares bring C$52.7M."
+     ],
+     "source": [
+      "https://newsroom.prkarma.com/assets/newsroom/documents/495.lk4eawb9.pdf"
+     ]
+    },
+    {
+     "year": 2020,
+     "raised": 108.7,
+     "mine": 0,
+     "spent": 113.9,
+     "tag": "First gold",
+     "note": "Operations used C$18.3M, not in the bar.",
+     "text": [
+      "The building year. Sprott lends C$72.9M more, and shares, warrants and options bring C$35.8M.",
+      "**December:** first gold."
+     ],
+     "source": [
+      "https://minedocs.com/23/Pure-Gold-Mining-CFS-12312021.pdf"
+     ]
+    },
+    {
+     "year": 2021,
+     "raised": 72.8,
+     "mine": 0,
+     "spent": 81,
+     "note": "Operations used C$16.8M, not in the bar.",
+     "text": [
+      "The grade is far below plan, so the mine loses cash and needs new money to keep going.",
+      "Shares, warrants and options bring C$47.8M, and Sprott lends C$25.0M."
+     ],
+     "source": [
+      "https://minedocs.com/23/Pure-Gold-Mining-CFS-12312021.pdf"
+     ]
+    },
+    {
+     "year": 2022,
+     "raised": 70.1,
+     "mine": 0,
+     "spent": 11.5,
+     "tag": "Shut",
+     "note": "Spending is January to June only. Sprott’s US$6M is converted to C$.",
+     "text": [
+      "Two share sales bring C$62.3M and Sprott lends US$6M. Mine losses use it up.",
+      "**October:** the mine shuts and Pure Gold goes into court protection."
+     ],
+     "source": [
+      "https://cdncases.alixpartners.com/docs/default-source/insolvency-case-documents/pure-gold-/ccaa-proceedings/motion-materials/affidavit-of-chris-haubrich-sworn-october-30-2022.pdf?sfvrsn=b6128bc6_3",
+      "https://fred.stlouisfed.org/data/AEXCAUS"
+     ]
+    },
+    {
+     "year": 2023,
+     "raised": 48.4,
+     "mine": 0,
+     "spent": 30.3,
+     "tag": "New owner",
+     "note": "Year to November. Leaves out Sprott’s rescue loans.",
+     "text": [
+      "**June:** West Red Lake Gold Mines buys Madsen. It pays C$7.3M in cash, plus shares, a royalty and a note.",
+      "Shares and warrants bring C$48.4M."
+     ],
+     "source": [
+      "https://westredlakegold.com/wp-content/uploads/2024/04/WRLG-FS-Q4-Version-8-Final-FINAL.pdf"
+     ]
+    },
+    {
+     "year": 2024,
+     "raised": 122.9,
+     "mine": 0,
+     "spent": 91.9,
+     "note": "Thirteen months to December 2024.",
+     "text": [
+      "Shares, warrants and options bring C$68.4M, notes tied to the gold price C$32.9M, and a Nebari loan C$21.6M.",
+      "Most of it goes on preparing to reopen."
+     ],
+     "source": [
+      "https://westredlakegold.com/wp-content/uploads/2025/04/WRLG-Managements-Discussion-Analysis-YE-December-31-2024-FINAL.pdf",
+      "https://westredlakegold.com/wp-content/uploads/2026/04/WRLG-FS-YE-2025-FINAL.pdf"
+     ]
+    },
+    {
+     "year": 2025,
+     "raised": 96,
+     "mine": 2.8,
+     "spent": 73.4,
+     "text": [
+      "More shares, warrants and loans bring C$96.0M.",
+      "The mine brings in cash for the first time, but only just."
+     ],
+     "source": [
+      "https://westredlakegold.com/wp-content/uploads/2026/04/WRLG-FS-YE-2025-FINAL.pdf"
+     ]
+    },
+    {
+     "year": 2026,
+     "raised": 12,
+     "mine": 53.2,
+     "spent": 52.1,
+     "note": "Nine months to September. Mine cash is an estimate. Spending leaves out July to September expansion work.",
+     "text": [
+      "The mine now covers its own spending.",
+      "Warrants and options bring C$12.0M."
+     ],
+     "source": [
+      "https://www.globenewswire.com/news-release/2026/11/27/3411498/0/en/west-red-lake-gold-reports-q3-2026-financial-results-and-continued-positive-free-cash-flow.html",
+      "https://westredlakegold.com/wp-content/uploads/2026/08/WRLG-Q2-2026-MDA-FINAL.pdf",
+      "https://westredlakegold.com/wp-content/uploads/2026/08/WRLG-Q2-2026-FS-FINAL.pdf"
+     ]
+    }
+   ]
+  },
+  "greenstone": {
+   "name": "Greenstone",
+   "covers": "the whole Greenstone mine since Centerra bought half in 2015",
+   "intro": [
+    "The partners paid for most of the building themselves, so little shows as money raised.",
+    "Many figures up to 2023 are estimates."
+   ],
+   "years": [
+    {
+     "year": 2015,
+     "raised": 0,
+     "mine": 0,
+     "spent": 98.3,
+     "tag": "Half sold",
+     "note": "Estimate: twice the half that Centerra’s accounts show as paid for Premier. The purchase itself is a reported figure.",
+     "text": [
+      "Centerra pays Premier US$75.7M for half of the project, and agrees to pay all the early costs.",
+      "About US$23M goes on studies and drilling."
+     ],
+     "source": [
+      "https://s3.amazonaws.com/cg-raw/cg/cg-annual-report-2016.pdf"
+     ]
+    },
+    {
+     "year": 2016,
+     "raised": 0,
+     "mine": 0,
+     "spent": 17.4,
+     "note": "Estimate: twice the half that Centerra’s accounts show as paid for Premier.",
+     "text": [
+      "**November:** the building study is finished."
+     ],
+     "source": [
+      "https://s3.amazonaws.com/cg-raw/cg/cg-annual-report-2016.pdf"
+     ]
+    },
+    {
+     "year": 2017,
+     "raised": 0,
+     "mine": 0,
+     "spent": 10,
+     "note": "Estimate: twice the half that Centerra’s accounts show as paid for Premier.",
+     "text": [
+      "Centerra keeps paying for both partners. Spending is the lowest of any year."
+     ],
+     "source": [
+      "https://www.globenewswire.com/news-release/2019/02/23/1741108/0/en/centerra-gold-records-108-million-net-earnings-and-generates-217-million-cash-from-operations-and-exceeds-2018-consolidated-gold-production-and-cost-guidance.html"
+     ]
+    },
+    {
+     "year": 2018,
+     "raised": 0,
+     "mine": 0,
+     "spent": 20,
+     "note": "Estimate: twice the half that Centerra’s accounts show as paid for Premier.",
+     "text": [
+      "Spending doubles. Centerra still pays for both partners."
+     ],
+     "source": [
+      "https://www.globenewswire.com/news-release/2019/02/23/1741108/0/en/centerra-gold-records-108-million-net-earnings-and-generates-217-million-cash-from-operations-and-exceeds-2018-consolidated-gold-production-and-cost-guidance.html"
+     ]
+    },
+    {
+     "year": 2019,
+     "raised": 0,
+     "mine": 0,
+     "spent": 31.6,
+     "note": "Estimate: twice Premier’s half.",
+     "text": [
+      "**December:** the partners cannot agree on building the mine, and Centerra’s subsidiary goes to court."
+     ],
+     "source": [
+      "https://minedocs.com/21/Premier-Gold-MDA-12312020.pdf",
+      "https://s205.q4cdn.com/276554285/files/doc_financials/2020/q3-20-mda.pdf"
+     ]
+    },
+    {
+     "year": 2020,
+     "raised": 0,
+     "mine": 0,
+     "spent": 17.4,
+     "note": "Estimate: twice Premier’s half.",
+     "text": [
+      "Spending falls while the partners argue.",
+      "**December:** Centerra agrees to sell its half to Orion."
+     ],
+     "source": [
+      "https://minedocs.com/21/Premier-Gold-MDA-12312020.pdf",
+      "https://s205.q4cdn.com/276554285/files/doc_financials/2020/q3-20-mda.pdf"
+     ]
+    },
+    {
+     "year": 2021,
+     "raised": 0,
+     "mine": 0,
+     "spent": 370,
+     "tag": "New owners",
+     "note": "Building cost is an estimate from Equinox’s 60%.",
+     "text": [
+      "Orion buys Centerra’s half for about US$210M. Equinox buys Premier with shares, and pays Orion US$51M for 10%.",
+      "Building starts in October."
+     ],
+     "source": [
+      "https://www.torys.com/work/2021/01/fe386abc-d7c2-4e48-b444-aadbdbbe4e36",
+      "https://www.torys.com/work/2021/04/110d4742-6716-4371-a801-34acee460094",
+      "https://www.sec.gov/Archives/edgar/data/1756607/000162828022007230/eqx-20211231mda.htm"
+     ]
+    },
+    {
+     "year": 2022,
+     "raised": 0,
+     "mine": 0,
+     "spent": 555,
+     "note": "Estimate: 54% of the US$1.23B budget was spent by December, less the 2021 figure.",
+     "text": [
+      "Building now speeds up. Equinox pays 60% and Orion 40%. We found no money raised just for the mine."
+     ],
+     "source": [
+      "https://investingnews.com/equinox-gold-reports-q4-and-fiscal-2022-financial-and-operating-results-provides-2023-production-guidance-of-555000-to-625000-ounces-of-gold/",
+      "https://www.sec.gov/Archives/edgar/data/1756607/000162828022007230/eqx-20211231mda.htm"
+     ]
+    },
+    {
+     "year": 2023,
+     "raised": 52.5,
+     "mine": 0,
+     "spent": 563,
+     "note": "Spending is an estimate for the whole mine, from Equinox’s US$338M for its 60%.",
+     "text": [
+      "**October:** Sandbox, now Versamet, pays Equinox US$52.5M for monthly gold.",
+      "By December US$1,210M of the US$1,225M building budget is spent."
+     ],
+     "source": [
+      "https://versamet.com/news/sandbox-royalties-announces-us100-million-of-fully-funded-acquisitions/",
+      "https://www.equinoxgold.com/wp-content/uploads/2024/02/2023-Q4-EQX-MDA.pdf"
+     ]
+    },
+    {
+     "year": 2024,
+     "raised": 799,
+     "mine": 171.1,
+     "spent": 963.2,
+     "tag": "Mine opens",
+     "note": "Before 13 May, counts only Equinox’s 60%. Mine cash is an estimate: gold sales less cash costs, before tax and head office.",
+     "text": [
+      "**May:** first gold. Equinox buys Orion’s 40% for US$745M and 42M shares.",
+      "It borrows US$500M and sells US$299M of shares to pay. Building takes US$218.2M."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/1756607/000162828025013606/eqx-20241231mda.htm"
+     ]
+    },
+    {
+     "year": 2025,
+     "raised": 0,
+     "mine": 469.2,
+     "spent": 215.9,
+     "note": "Mine cash is an estimate: gold sales less cash costs, before tax and head office.",
+     "text": [
+      "First full year under one owner. The mine makes more than twice what is spent on it, but less gold than planned."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/1756607/000162828026010153/eqx-20251231mda.htm"
+     ]
+    },
+    {
+     "year": 2026,
+     "raised": 0,
+     "mine": 488.6,
+     "spent": 213.6,
+     "note": "Nine months to September. Mine cash is an estimate: gold sales less cash costs, before tax and head office.",
+     "text": [
+      "Nine months already beat all of 2025."
+     ],
+     "source": [
+      "https://www.equinoxgold.com/wp-content/uploads/2026/11/EQX-2026.09.30-MDA.pdf"
+     ]
+    }
+   ]
   }
  }
 }
