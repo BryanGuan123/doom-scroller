@@ -46,15 +46,15 @@ export function initTimeline({T,esc,host,onClose}){
   document.head.insertAdjacentHTML('beforeend',`<style>${CSS}</style>`);
   const box=document.createElement('dialog');box.id='time';document.body.append(box);
   let ys,t,at=-1,most;
-  const $=s=>box.querySelector(s),usd=n=>n>=1000?`US$${(n/1000).toFixed(1)}B`:`US$${n}M`,bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  const $=s=>box.querySelector(s),cur=()=>t.currency||'US$',money=n=>n>=1000?`${cur()}${(n/1000).toFixed(1)}B`:`${cur()}${n}M`,bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   const sum=k=>Math.round(ys.reduce((a,y)=>a+y[k],0));
   function pick(i){
     at=i;const y=ys[i];
     box.querySelectorAll('.cols button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
     $('.prev').disabled=i<0;$('.next').disabled=i===ys.length-1;
     const src=y?[...new Set(y.source.filter(u=>/^https:\/\//.test(u)))]:[];
-    $('.box').innerHTML=y?`<h3><b>${y.year}</b>${KEY.filter(([k])=>y[k]).map(([k,n])=>`<span>${n} <b>${usd(y[k])}</b></span>`).join('')}</h3>${y.text.map(s=>`<p>${bold(s)}</p>`).join('')}<p class="note">${y.note?esc(y.note)+' ':''}${src.map((u,n)=>`<a href="${esc(u)}" target="_blank" rel="noopener">Source${src.length>1?' '+(n+1):''}: ${esc(host(u))}</a>`).join('')}</p>`
-      :`<h3><b>${ys[0].year} to ${ys.at(-1).year}</b>${KEY.map(([k,n])=>`<span>${n} <b>${usd(sum(k))}</b></span>`).join('')}</h3><p>Covers ${esc(t.covers)}. Tap a year, or slide along the bars.</p>${t.intro.map(s=>`<p>${bold(s)}</p>`).join('')}`;
+    $('.box').innerHTML=y?`<h3><b>${y.year}</b>${KEY.filter(([k])=>y[k]).map(([k,n])=>`<span>${n} <b>${money(y[k])}</b></span>`).join('')}</h3>${y.text.map(s=>`<p>${bold(s)}</p>`).join('')}<p class="note">${y.note?esc(y.note)+' ':''}${src.map((u,n)=>`<a href="${esc(u)}" target="_blank" rel="noopener">Source${src.length>1?' '+(n+1):''}: ${esc(host(u))}</a>`).join('')}</p>`
+      :`<h3><b>${ys[0].year} to ${ys.at(-1).year}</b>${KEY.filter(([k])=>sum(k)).map(([k,n])=>`<span>${n} <b>${money(sum(k))}</b></span>`).join('')}</h3><p>Covers ${esc(t.covers)}. Tap a year, or slide along the bars.</p>${t.intro.map(s=>`<p>${bold(s)}</p>`).join('')}`;
     $('.box').scrollTop=0;
   }
   // Labels sit under the bars they belong to. Any that would overlap the one before is left out; its year still has the caption.
@@ -78,9 +78,9 @@ export function initTimeline({T,esc,host,onClose}){
     const step=[1,2,5,10,20,50,100,200,500,1000].find(s=>span/s<=5),lines=[];for(let v=-Math.floor(lo/step)*step;v<=hi;v+=step)lines.push(v);
     box.setAttribute('aria-label',t.name+' timeline');
     box.innerHTML=`<div class="tl"><header><h2>${esc(t.name)}</h2><p class="key">${KEY.map(([k,n])=>`<span><i style="--c:var(--${k})"></i>${n}</span>`).join('')}</p><button type="button" class="x">Close</button></header>
-<div class="plot"><span class="unit">US$M a year</span>${lines.map(v=>`<div class="grid${v?'':' zero'}" style="top:calc(${top} + (100% - 74px)*${(hi-v)/span})"><span>${v<0?'−'+-v:v}</span></div>`).join('')}<div class="cols">${ys.map((y,i)=>{
+<div class="plot"><span class="unit"${best<2?` style="left:${(best+1)*100/ys.length}%"`:''}>${cur()}M a year</span>${lines.map(v=>`<div class="grid${v?'':' zero'}" style="top:calc(${top} + (100% - 74px)*${(hi-v)/span})"><span>${v<0?'−'+-v:v}</span></div>`).join('')}<div class="cols">${ys.map((y,i)=>{
       const up=y.raised+y.mine,bar=(k,from)=>y[k]?`<i class="up" style="--c:var(--${k});bottom:calc(100% - ${zero} + (100% - 74px)*${from/span});height:max(2px,${px(y[k])})"></i>`:'';
-      return `<button type="button" aria-pressed="false" aria-label="${y.year}: ${KEY.filter(([k])=>y[k]).map(([k,n])=>n+' '+usd(y[k])).join(', ')}">${bar('mine',0)}${bar('raised',y.mine)}<i class="down" style="--c:var(--spent);top:calc(${zero} + 1px);height:max(2px,${px(y.spent)})"></i>${i===best?`<span class="v" style="bottom:calc(100% - ${zero} + (100% - 74px)*${up/span})">${Math.round(up)}</span>`:''}${i===most?`<span class="v" style="top:calc(${zero} + (100% - 74px)*${y.spent/span} + 2px)">${Math.round(y.spent)}</span>`:''}<span class="y">’${String(y.year).slice(2)}</span></button>`}).join('')}</div><div class="tags" aria-hidden="true"></div></div>
+      return `<button type="button" aria-pressed="false" aria-label="${y.year}: ${KEY.filter(([k])=>y[k]).map(([k,n])=>n+' '+money(y[k])).join(', ')}">${bar('mine',0)}${bar('raised',y.mine)}<i class="down" style="--c:var(--spent);top:calc(${zero} + 1px);height:${y.spent?`max(2px,${px(y.spent)})`:0}"></i>${i===best?`<span class="v" style="bottom:calc(100% - ${zero} + (100% - 74px)*${up/span})">${Math.round(up)}</span>`:''}${i===most?`<span class="v" style="top:calc(${zero} + (100% - 74px)*${y.spent/span} + 2px)">${Math.round(y.spent)}</span>`:''}<span class="y">’${String(y.year).slice(2)}</span></button>`}).join('')}</div><div class="tags" aria-hidden="true"></div></div>
 <div class="cap"><button type="button" class="prev" aria-label="Year before">‹</button><div class="box" aria-live="polite"></div><button type="button" class="next" aria-label="Year after">›</button></div></div>`;
     $('.x').onclick=onClose;$('.prev').onclick=()=>pick(at-1);$('.next').onclick=()=>pick(at+1);
     const cols=$('.cols'),bs=[...cols.children];
