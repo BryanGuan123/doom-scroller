@@ -385,6 +385,13 @@
 {"deal": "amulsar", "q": "Why did Lydian fail at Amulsar?", "a": "Roads were blocked and its money ran out", "wrong": ["The ore was poorer than planned", "The gold price collapsed", "The state cancelled its permits"], "why": "Poor ore sank Pure Gold at Madsen."},
 {"deal": "amulsar", "q": "What share of the gold did the original Amulsar stream take?", "a": "6.75%", "wrong": ["4.15%", "10.55%", "7.75%"], "why": "4.15% was Goose, 10.55% Eskay Creek and 7.75% Fruta del Norte."},
 {"deal": "amulsar", "q": "Who owns most of Amulsar now?", "a": "United Gold", "wrong": ["Orion", "Lydian", "Osisko"], "why": "It bought the project in 2025 and holds 87.5%."},
-{"deal": "amulsar", "q": "When did Amulsar pour its first gold?", "a": "October 2026", "wrong": ["September 2018", "July 2020", "June 2025"], "why": "The blockade began in June 2018 and ended in September 2020."}
+{"deal": "amulsar", "q": "When did Amulsar pour its first gold?", "a": "September 2026", "wrong": ["September 2018", "July 2020", "June 2025"], "why": "The blockade began in June 2018 and ended in September 2020."},
+{"deal": "salobo", "q": "Its owner sold 75% of the gold in three equal parts, each for less than the last", "why": "Vale took US$1,330M, US$900M and US$800M between 2013 and 2016. Gold was cheaper by 2016, and Vale had debt to cut."},
+{"deal": "salobo", "q": "Its stream buyer needed 13 years to get its money back", "why": "Wheaton’s payments were large next to the yearly gold. It passed the mark in early 2026, helped by higher gold prices."},
+{"deal": "salobo", "q": "An iron ore company sold its gold while paying to build it", "why": "Vale used the 2013 sale to raise cash while still building the first two phases of the mine."},
+{"deal": "salobo", "q": "Its stream buyer paid US$514M more after the plant was enlarged", "why": "Wheaton paid US$370M in 2023 and US$144M in 2025, because a larger plant delivers its gold sooner."},
+{"deal": "salobo", "q": "Who bought 75% of Salobo’s gold?", "a": "Wheaton", "wrong": ["Franco-Nevada", "Osisko", "Orion"], "why": "Franco-Nevada’s big stream is on Cobre Panamá."},
+{"deal": "salobo", "q": "Who owns Salobo?", "a": "Vale", "wrong": ["Lundin Mining", "First Quantum", "Barrick"], "why": "Vale holds it through Vale Base Metals, of which it owns 90%."},
+{"deal": "salobo", "q": "Why was Vale’s price for Salobo gold so much lower in 2016 than in 2013?", "a": "Gold was cheaper and it had debt to cut", "wrong": ["The mine had closed", "Each part was a smaller share", "The state capped the price"], "why": "It accepted about 30% less per ounce of reserves."}
 ]
 }

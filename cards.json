@@ -3487,7 +3487,7 @@
     "points": [
      "[[amulsar]] is an open-pit, heap-leach gold mine in south-central [[armenia]], near the spa town of Jermuk.",
      "**At signing (2015 study):** 2.4M oz at 0.78 grams a tonne. The plan was 211,000 oz a year for 10 years, at US$585 an ounce.",
-     "**Latest:** first gold in October 2026. Officials expect about 210,000 oz a year. [[united-gold]] estimated about 168,000 in 2025."
+     "**Latest:** first gold in September 2026. Officials expect about 210,000 oz a year. [[united-gold]] estimated about 168,000 in 2025."
     ],
     "source": [
      "https://www.globenewswire.com/news-release/2015/11/19/788827/36665/en/lydian-announces-initial-capital-and-operating-cost-reductions-from-the-amulsar-value-engineering-and-optimization-study.html",
@@ -3587,6 +3587,134 @@
      "https://www.alvarezandmarsal.com/sites/default/files/canada/lydian-_application_record_returnable_december_23_2019_part_1_of_3.pdf",
      "https://www.alvarezandmarsal.com/sites/default/files/canada/redacted_re_lydian_international_limited_et_al_-_applicants_motion_record.pdf",
      "https://www.sec.gov/Archives/edgar/data/1627272/000106299320005465/exhibit99-2.htm"
+    ]
+   }
+  ],
+  "salobo": [
+   {
+    "kind": "The deal",
+    "head": "[[wheaton]] paid US$3.5B for 75% of [[salobo]]'s gold",
+    "points": [
+     "[[vale]] sold the gold in three equal parts: US$1,330M in March 2013, US$900M in March 2015 and US$800M in 2016, all in cash.",
+     "[[wheaton]] then paid US$370M in 2023 and US$144M in 2025, because [[vale]] had enlarged the plant.",
+     "The stream lasts as long as the mine, which is expected to run until 2050."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000132340413000008/exhibit99-2.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000132340416000067/slw6kexhibit99-2.htm",
+     "https://s203.q4cdn.com/976005377/files/doc_financials/2025/ar/AIF-for-the-year-ended-December-31-2025-FINAL.pdf"
+    ]
+   },
+   {
+    "kind": "The mine",
+    "head": "[[brazil]]'s largest copper deposit, with gold as a side product",
+    "points": [
+     "[[salobo]] is an open-pit mine in Pará state, northern [[brazil]].",
+     "**At signing (2013):** open for a year. Reserves were over 1 billion tonnes at 0.69% copper and 0.43 grams of gold a tonne.",
+     "**Latest (2025):** 218,700 tonnes of copper, and 296,706 oz of gold for [[wheaton]]'s 75%.",
+     "Gold grade fell from 0.76 grams in 2013 to 0.45 in 2025."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000106299313000597/exhibit99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/917851/000129281426000189/vale20260127_6k.htm",
+     "https://s203.q4cdn.com/976005377/files/doc_financials/2025/ar/AIF-for-the-year-ended-December-31-2025-FINAL.pdf"
+    ]
+   },
+   {
+    "kind": "Why they did it",
+    "head": "[[vale]] needed cash, and gold was not its main business",
+    "points": [
+     "**2013:** [[vale]] was still paying for [[salobo]]'s first two phases, expected to cost US$4.2B.",
+     "**2015:** its iron ore price had fallen 32% in 2014. **2016:** it wanted to cut net debt from over US$27B to US$15B.",
+     "[[wheaton]] wanted decades of gold from a low-cost mine with a strong owner."
+    ],
+    "source": [
+     "https://cdn.financialreports.eu/financialreports/media/filings/30050/2013/ISS/30050_iss_2013-02-06_828360fe-052e-4a16-8840-ef396fc173f8.pdf",
+     "https://www.trefis.com/stock/vale/articles/283768/vale-announces-streaming-agreement-with-silver-wheaton-as-part-of-ongoing-response-to-subdued-commodity-prices/2015-03-05",
+     "https://republicofmining.com/2016/08/02/vale-sells-800-million-of-future-gold-output-to-ease-debt-load-by-danielle-bochove-bloomberg-news-august-2-2016"
+    ]
+   },
+   {
+    "kind": "The terms",
+    "head": "[[wheaton]] gets a share of the gold, not a fixed number of ounces",
+    "points": [
+     "**Price:** US$400 an ounce or the market price, whichever is lower, up 1% a year from 2019. It was US$433 in Q3 2026.",
+     "[[wheaton]] keeps nearly all of any rise in the gold price.",
+     "If output at [[salobo]] falls, [[wheaton]] gets less. [[vale]] guarantees the deliveries."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000106299313000597/exhibit99-1.htm",
+     "https://s203.q4cdn.com/976005377/files/doc_financials/2025/ar/AIF-for-the-year-ended-December-31-2025-FINAL.pdf",
+     "https://s203.q4cdn.com/976005377/files/content_files/Q3-2026-MD_A-Final.pdf"
+    ]
+   },
+   {
+    "kind": "The price",
+    "head": "Each sale brought [[vale]] less for the same 25%",
+    "points": [
+     "**2013:** US$1,330M, or US$350 per ounce of reserves. **2015:** US$900M, or US$269. **2016:** US$800M, or US$246.",
+     "Gold was cheaper by 2016, and [[vale]] had debt to cut.",
+     "The price per ounce is the payment divided by [[wheaton]]'s new share of the gold reserves at [[salobo]] (estimate)."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000106299313000597/exhibit99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000110465915016431/a15-5578_8ex99d1.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000106299316010765/exhibit99-1.htm"
+    ]
+   },
+   {
+    "kind": "The bet",
+    "head": "At 2013 prices, the first payment needed 18 years to earn back",
+    "points": [
+     "[[wheaton]] expected 60,000 oz a year from its first 25% of [[salobo]]. At about US$1,645 gold it would keep US$1,245 an ounce, or US$75M a year (estimate).",
+     "The 2015 payment needed 15 years and the 2016 one 11 (estimates).",
+     "A good return needed a higher gold price, a larger mine, or both."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000106299313000597/exhibit99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000132340413000008/exhibit99-2.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000106299316010765/exhibit99-1.htm"
+    ]
+   },
+   {
+    "kind": "Plan against result",
+    "head": "[[salobo]] made more gold than planned, but the gold price mattered more",
+    "points": [
+     "**Gold in 2025:** about 396,000 oz for the whole mine, against about 240,000 oz implied by the 2013 forecast (estimates).",
+     "**Setbacks:** a fire in 2021 and poorer ore in 2022 cut [[wheaton]]'s gold to about 161,000 oz.",
+     "At early-2013 gold prices, [[wheaton]] would have collected about US$3.3B by now, less than it paid (estimate)."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000106299313000597/exhibit99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/1323404/000119312526104706/d71774dex992.htm",
+     "https://www.sec.gov/Archives/edgar/data/1323404/000119312523088220/d261928dex992.htm"
+    ]
+   },
+   {
+    "kind": "Who made money",
+    "head": "[[wheaton]] took 13 years to get its money back",
+    "points": [
+     "[[wheaton]] paid US$3,544M and had collected US$4,303M by September 2026, after paying for the gold. That is 1.2 times, or about 3% a year (estimate).",
+     "Most of the value is still to come: about 6.0M oz from [[salobo]]'s reserves (estimate).",
+     "[[vale]]'s cash has been cheap so far, but the contract has no end date."
+    ],
+    "source": [
+     "https://s203.q4cdn.com/976005377/files/doc_financials/2025/ar/AIF-for-the-year-ended-December-31-2025-FINAL.pdf",
+     "https://s203.q4cdn.com/976005377/files/content_files/Q3-2026-MD_A-Final.pdf"
+    ]
+   },
+   {
+    "kind": "The lesson",
+    "head": "[[vale]] had a cash problem for a few years and sold gold until 2050",
+    "points": [
+     "We found no end date, ounce limit or buyback right at [[salobo]]. A seller should ask for one.",
+     "A buyer should work out how many years the payment takes to earn back at today's price, not a higher one.",
+     "A strong owner that needs cash will accept less. [[vale]] took about 30% less per ounce in 2016 than in 2013."
+    ],
+    "source": [
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000106299313000597/exhibit99-1.htm",
+     "https://www.sec.gov/Archives/edgar/data/0001323404/000106299316010765/exhibit99-1.htm",
+     "https://s203.q4cdn.com/976005377/files/doc_financials/2025/ar/AIF-for-the-year-ended-December-31-2025-FINAL.pdf"
     ]
    }
   ]

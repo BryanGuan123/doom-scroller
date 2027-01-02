@@ -2067,6 +2067,426 @@
      ]
     }
    ]
+  },
+  "amulsar": {
+   "name": "Amulsar",
+   "covers": "Amulsar since the 2015 financing",
+   "intro": [
+    "The mine was nearly built when the roads were blocked in 2018. It earned nothing until 2026.",
+    "Many figures are estimates, and 2021 to 2025 are not public."
+   ],
+   "years": [
+    {
+     "year": 2015,
+     "raised": 26.1,
+     "mine": 0,
+     "spent": null,
+     "tag": "Deal",
+     "note": "Spending was not found.",
+     "text": [
+      "**December:** Orion and Resource Capital Funds agree a US$325M package. The first US$25M of stream money arrives.",
+      "The World Bank’s investment arm buys about US$1M of shares in March."
+     ],
+     "source": [
+      "https://www.globenewswire.com/news-release/2015/12/01/1067394/0/en/Lydian-Announces-325-Million-Construction-Financing-for-Amulsar-Gold-Project.html",
+      "https://www.cao-ombudsman.org/sites/default/files/downloads/LydianComplianceInvestigationReport-06192017_forwebsite.pdf"
+     ]
+    },
+    {
+     "year": 2016,
+     "raised": 162.2,
+     "mine": 0,
+     "spent": 25,
+     "note": "Spending is at least this much: Lydian’s cash at the start of the year was not found.",
+     "text": [
+      "Shares bring US$127.2M, and the rest of the stream US$35M.",
+      "Building starts in the second half."
+     ],
+     "source": [
+      "https://www.themarketreporter.co.uk/companies/news/126466/lydian-international-closes-80mln-in-financings-126466.html",
+      "https://www.globenewswire.com/news-release/2016/11/14/1067477/0/en/Lydian-Reports-Third-Quarter-2016-Results.html",
+      "https://www.themarketreporter.co.uk/companies/news/187100/lydian-achieved-full-scale-construction-in-armenia-in-the-third-quarter-187100.html"
+     ]
+    },
+    {
+     "year": 2017,
+     "raised": 86.7,
+     "mine": 0,
+     "spent": 151.4,
+     "note": "January to September only. Spending is an estimate from the change in cash, so it includes head office.",
+     "text": [
+      "The first two loan payments bring US$50M, and an equipment loan from ING US$36.7M.",
+      "By September the mine is 60% built."
+     ],
+     "source": [
+      "https://www.themarketreporter.co.uk/companies/news/187100/lydian-achieved-full-scale-construction-in-armenia-in-the-third-quarter-187100.html",
+      "https://www.globenewswire.com/news-release/2017/07/04/1067530/0/en/Lydian-Receives-25-Million-First-Advance-Under-Term-Loan-Facility.html"
+     ]
+    },
+    {
+     "year": 2018,
+     "raised": 139,
+     "mine": 0,
+     "spent": 196,
+     "tag": "Blockade",
+     "note": "Covers October 2017 to December 2018. Both figures are estimates.",
+     "text": [
+      "**June:** residents block the roads, with the mine about 75% built.",
+      "The stoppage uses up cash."
+     ],
+     "source": [
+      "https://www.alvarezandmarsal.com/sites/default/files/canada/lydian-_application_record_returnable_december_23_2019_part_1_of_3.pdf",
+      "https://www.themarketreporter.co.uk/companies/news/187100/lydian-achieved-full-scale-construction-in-armenia-in-the-third-quarter-187100.html",
+      "https://www.themarketreporter.co.uk/companies/news/900672/lydian-international-trying-to-progress-armenia-gold-project-reports-2q-results-900672.html"
+     ]
+    },
+    {
+     "year": 2019,
+     "raised": 12,
+     "mine": 0,
+     "spent": 23,
+     "note": "January to September for spending. Spending is an estimate from the change in cash, so it includes head office and stoppage costs.",
+     "text": [
+      "The lenders put in about US$12M to keep Lydian going.",
+      "**December:** they stop waiting, and Lydian files for court protection."
+     ],
+     "source": [
+      "https://www.alvarezandmarsal.com/sites/default/files/canada/lydian-_application_record_returnable_december_23_2019_part_1_of_3.pdf",
+      "https://www.themarketreporter.co.uk/companies/news/900672/lydian-international-trying-to-progress-armenia-gold-project-reports-2q-results-900672.html"
+     ]
+    },
+    {
+     "year": 2020,
+     "raised": 8,
+     "mine": 0,
+     "spent": null,
+     "tag": "Lenders",
+     "note": "Money raised is rescue loans during the court case. Spending was not found.",
+     "text": [
+      "**July:** Orion, Osisko and RCF take over the company for its debt. Shareholders get nothing.",
+      "The blockade ends about ten weeks later."
+     ],
+     "source": [
+      "https://www.alvarezandmarsal.com/sites/default/files/canada/03._first_affidavit_of_victor_flores.pdf"
+     ]
+    },
+    {
+     "year": 2021,
+     "raised": null,
+     "mine": null,
+     "spent": null,
+     "note": "The mine is privately owned, and no yearly figures were found.",
+     "text": [
+      "The lenders own the mine, and building has not restarted."
+     ],
+     "source": [
+      "https://oc-media.org/explainer-the-controversy-over-the-re-opening-of-armenias-amulsar-mine/"
+     ]
+    },
+    {
+     "year": 2022,
+     "raised": null,
+     "mine": null,
+     "spent": null,
+     "note": "The mine is privately owned, and no yearly figures were found.",
+     "text": [
+      "Still no building. The owners look for money to finish the mine."
+     ],
+     "source": [
+      "https://oc-media.org/explainer-the-controversy-over-the-re-opening-of-armenias-amulsar-mine/"
+     ]
+    },
+    {
+     "year": 2023,
+     "raised": null,
+     "mine": null,
+     "spent": null,
+     "note": "The mine is privately owned, and no yearly figures were found.",
+     "text": [
+      "**February:** the Eurasian Development Bank signs up to lend US$100M. The plan later falls through."
+     ],
+     "source": [
+      "https://oc-media.org/explainer-the-controversy-over-the-re-opening-of-armenias-amulsar-mine/"
+     ]
+    },
+    {
+     "year": 2024,
+     "raised": null,
+     "mine": null,
+     "spent": null,
+     "note": "The mine is privately owned, and no yearly figures were found.",
+     "text": [
+      "The state accepts a free 12.5% stake in the mine."
+     ],
+     "source": [
+      "https://oc-media.org/explainer-the-controversy-over-the-re-opening-of-armenias-amulsar-mine/"
+     ]
+    },
+    {
+     "year": 2025,
+     "raised": null,
+     "mine": null,
+     "spent": null,
+     "tag": "New owner",
+     "note": "The mine is privately owned, and no yearly figures were found.",
+     "text": [
+      "The state agrees to guarantee up to US$150M of bank loans. United Gold buys the project, for a price that is not public."
+     ],
+     "source": [
+      "https://oc-media.org/explainer-the-controversy-over-the-re-opening-of-armenias-amulsar-mine/",
+      "https://www.globenewswire.com/news-release/2025/06/02/3092357/0/en/Positive-Updates-on-Select-Development-Assets-Outside-of-Current-5-Year-Outlook-Acquisition-of-Silver-Stream-on-South-Railroad-Project.html"
+     ]
+    },
+    {
+     "year": 2026,
+     "raised": 150,
+     "mine": null,
+     "spent": null,
+     "tag": "First gold",
+     "note": "Some of the loan may have been paid out in 2025. Other figures were not found.",
+     "text": [
+      "Ameriabank’s loan of about US$150M, guaranteed by the state, helps finish it.",
+      "First gold is cast on September 16. The mine opens on October 10."
+     ],
+     "source": [
+      "https://caucasusbusinessjournal.com/news/amulsar-gold-mine-launch-lydian-armenia-750-million-2026",
+      "https://oc-media.org/explainer-the-controversy-over-the-re-opening-of-armenias-amulsar-mine/"
+     ]
+    }
+   ]
+  },
+  "salobo": {
+   "name": "Salobo",
+   "covers": "Salobo since it opened in 2012",
+   "intro": [
+    "Mine cash is operating profit (EBITDA) as Vale reports it, before tax and upkeep.",
+    "Vale paid for the building itself. Money raised is what Wheaton paid for gold."
+   ],
+   "years": [
+    {
+     "year": 2012,
+     "raised": 0,
+     "mine": null,
+     "spent": 584,
+     "tag": "Mine opens",
+     "note": "Spending is an estimate: US$426M reported to June, then a share of the second phase’s cost.",
+     "text": [
+      "**June:** both production lines of the first phase are running. Work on a second, same-size phase is under way."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/917851/000110465912051199/a12-16120_96k.htm",
+      "https://vale.com/documents/44618/2699492/Newsroom_-_Finance_-_Vale%27s_performance_in_2Q14_ID=50.pdf/e5849fb8-4344-4bb8-a036-a2eebcd92e73?version=1.0&t=1672692580156&download=true"
+     ]
+    },
+    {
+     "year": 2013,
+     "raised": 1330,
+     "mine": null,
+     "spent": 316,
+     "tag": "Gold sale",
+     "note": "Spending is an estimate for the second phase only: half of what it cost from mid-2012 to mid-2014. Mine cash was not found.",
+     "text": [
+      "**March:** Silver Wheaton, now Wheaton, pays US$1,330M for 25% of the gold, for as long as the mine runs."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/0001323404/000132340413000008/exhibit99-2.htm",
+      "https://www.sec.gov/Archives/edgar/data/917851/000110465912051199/a12-16120_96k.htm",
+      "https://vale.com/documents/44618/2699492/Newsroom_-_Finance_-_Vale%27s_performance_in_2Q14_ID=50.pdf/e5849fb8-4344-4bb8-a036-a2eebcd92e73?version=1.0&t=1672692580156&download=true"
+     ]
+    },
+    {
+     "year": 2014,
+     "raised": 0,
+     "mine": 122,
+     "spent": 158,
+     "note": "Mine cash is April to September only. Spending is an estimate, January to June.",
+     "text": [
+      "Vale finishes the second phase. It has cost US$1,220M so far.",
+      "Cash from the mine is still small while output builds up."
+     ],
+     "source": [
+      "https://vale.com/documents/44618/2699492/Newsroom_-_Finance_-_Vale%27s_performance_in_2Q14_ID=50.pdf/e5849fb8-4344-4bb8-a036-a2eebcd92e73?version=1.0&t=1672692580156&download=true",
+      "https://www.sec.gov/Archives/edgar/data/917851/000110465912051199/a12-16120_96k.htm",
+      "https://www.sec.gov/Archives/edgar/data/917851/000110465915072039/a15-21539_16k.htm"
+     ]
+    },
+    {
+     "year": 2015,
+     "raised": 900,
+     "mine": 371,
+     "spent": null,
+     "tag": "Gold sale",
+     "note": "Mine cash leaves out a US$230M accounting gain on the gold sale. Yearly upkeep spending was not found.",
+     "text": [
+      "**March:** Wheaton pays US$900M for another 25% of the gold, after a sharp fall in iron ore prices."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/0001323404/000132340415000016/slw6kexhibit99-2.htm",
+      "https://www.sec.gov/Archives/edgar/data/917851/000110465915031969/a15-7118_46k.htm",
+      "https://www.sec.gov/Archives/edgar/data/917851/000110465917010991/a17-7092_26k.htm"
+     ]
+    },
+    {
+     "year": 2016,
+     "raised": 800,
+     "mine": 586,
+     "spent": null,
+     "tag": "Gold sale",
+     "note": "Mine cash leaves out a US$150M accounting gain on the gold sale. Yearly upkeep spending was not found.",
+     "text": [
+      "**August:** Vale sells a third 25% for US$800M, to help cut its debt."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/0001323404/000132340416000067/slw6kexhibit99-2.htm",
+      "https://www.sec.gov/Archives/edgar/data/917851/000110465917010991/a17-7092_26k.htm"
+     ]
+    },
+    {
+     "year": 2017,
+     "raised": 0,
+     "mine": 924,
+     "spent": null,
+     "note": "Yearly upkeep spending was not found.",
+     "text": [
+      "The mine brings in over half as much again as in 2016."
+     ],
+     "source": [
+      "https://www.bolsasymercados.es/dam/descargas/latibex/informacion-financiera/2019/vale-ifrs-4q18-i-final.pdf"
+     ]
+    },
+    {
+     "year": 2018,
+     "raised": 0,
+     "mine": 882,
+     "spent": 3,
+     "note": "Spending is for the third phase only.",
+     "text": [
+      "Vale approves a third phase, to make the plant half as big again."
+     ],
+     "source": [
+      "https://www.bolsasymercados.es/dam/descargas/latibex/informacion-financiera/2019/vale-ifrs-4q18-i-final.pdf",
+      "https://www.bolsasymercados.es/dam/descargas/latibex/avisos-hr/2020/vale-ifrs-4q19i.pdf"
+     ]
+    },
+    {
+     "year": 2019,
+     "raised": 0,
+     "mine": 877,
+     "spent": 133,
+     "note": "Spending is for the third phase only.",
+     "text": [
+      "Work on the third phase begins."
+     ],
+     "source": [
+      "https://www.bolsasymercados.es/dam/descargas/latibex/avisos-hr/2020/vale-ifrs-4q19i.pdf"
+     ]
+    },
+    {
+     "year": 2020,
+     "raised": 0,
+     "mine": 1030,
+     "spent": 210,
+     "note": "Spending is for the third phase only. It is an estimate from the running total.",
+     "text": [
+      "Mine cash passes US$1B for the first time."
+     ],
+     "source": [
+      "https://www.bolsasymercados.es/dam/descargas/latibex/avisos-hr/2021/vale-ifrs-4q20-i-v20210225-vf.pdf",
+      "https://www.bolsasymercados.es/dam/descargas/latibex/avisos-hr/2020/vale-ifrs-4q19i.pdf"
+     ]
+    },
+    {
+     "year": 2021,
+     "raised": 0,
+     "mine": 1158,
+     "spent": 329,
+     "note": "Spending is for the third phase only.",
+     "text": [
+      "**October:** a fire stops the mine for 18 days. It still has its best year so far."
+     ],
+     "source": [
+      "https://www.bolsasymercados.es/dam/descargas/latibex/avisos-hr/2022/vale-ifrs-4q21-v20220224-vpub.pdf"
+     ]
+    },
+    {
+     "year": 2022,
+     "raised": 0,
+     "mine": 640,
+     "spent": 284,
+     "note": "Mine cash adds up four quarters. Spending is for the third phase, part estimated.",
+     "text": [
+      "Less ore is processed, and it is poorer. Mine cash falls by almost half.",
+      "The third phase starts up late in 2022."
+     ],
+     "source": [
+      "https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/f572a1d3-2441-5a79-54aa-9000a2d14bd9?origin=1",
+      "https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/b3b2786c-902d-2ee3-5beb-4f6349b8776a?origin=1",
+      "https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/a1e2ae36-c4b1-efd8-250e-947e32c05ea0?origin=1",
+      "https://www.bolsasymercados.es/dam/descargas/latibex/avisos-hr/2022/vale-ifrs-4q21-v20220224-vpub.pdf"
+     ]
+    },
+    {
+     "year": 2023,
+     "raised": 370,
+     "mine": 981,
+     "spent": 112,
+     "tag": "Wheaton",
+     "note": "Mine cash adds up the four quarters. Spending is an estimate: what was left of the US$1,056M third-phase budget.",
+     "text": [
+      "**December:** Wheaton pays US$370M more, because the plant passed its first speed test."
+     ],
+     "source": [
+      "https://s203.q4cdn.com/976005377/files/doc_financials/2025/ar/AIF-for-the-year-ended-December-31-2025-FINAL.pdf",
+      "https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/9861b495-05b0-2fec-d9e7-13fc187cc135?origin=1",
+      "https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/7140753b-d3cd-5978-436d-56f2bd510ad0?origin=1",
+      "https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/a1e2ae36-c4b1-efd8-250e-947e32c05ea0?origin=1"
+     ]
+    },
+    {
+     "year": 2024,
+     "raised": 0,
+     "mine": 1391,
+     "spent": null,
+     "note": "Yearly upkeep spending was not found.",
+     "text": [
+      "The third phase keeps building up, and mine cash rises by over 40%."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/917851/000129281426000369/valepr4q25_6k.htm",
+      "https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/9861b495-05b0-2fec-d9e7-13fc187cc135?origin=1",
+      "https://api.mziq.com/mzfilemanager/v2/d/53207d1c-63b4-48f1-96b7-19869fae19fe/7140753b-d3cd-5978-436d-56f2bd510ad0?origin=1"
+     ]
+    },
+    {
+     "year": 2025,
+     "raised": 144,
+     "mine": 2160,
+     "spent": null,
+     "note": "Mine cash counts Wheaton’s gold at market price. Wheaton kept US$911M of that value. Yearly upkeep spending was not found.",
+     "text": [
+      "A record year. Wheaton pays US$144M after the plant passes its second speed test."
+     ],
+     "source": [
+      "https://s203.q4cdn.com/976005377/files/doc_financials/2025/ar/AIF-for-the-year-ended-December-31-2025-FINAL.pdf",
+      "https://www.sec.gov/Archives/edgar/data/917851/000129281426000369/valepr4q25_6k.htm"
+     ]
+    },
+    {
+     "year": 2026,
+     "raised": 0,
+     "mine": 2465,
+     "spent": null,
+     "note": "Nine months to September. Yearly upkeep spending was not found.",
+     "text": [
+      "Nine months already beat all of 2025.",
+      "**August:** Vale approves a project to recover more copper and gold."
+     ],
+     "source": [
+      "https://www.sec.gov/Archives/edgar/data/917851/000129281426005058/vale20261029_6k.htm",
+      "https://valebasemetals.com/news/vale-base-metals-to-proceed-with-coarse-particle-flotation-at-salobo-increasing-and-accelerating-projected-copper-production/"
+     ]
+    }
+   ]
   }
  }
 }
